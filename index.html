@@ -523,7 +523,7 @@
     <div>
       <span id="timer-badge" class="timer-badge">专注执行中</span>
       <div id="timer-title" class="timer-title">任务名称</div>
-      <div id="timer-sub" class="timer-sub">可放心锁屏，计时基于真实时间持续运行</div>
+      <div id="timer-sub" class="timer-sub">可放心锁屏专注，计时基于真实时间持续运行</div>
     </div>
 
     <div>
@@ -572,7 +572,7 @@
           <label>计时模式</label>
           <select id="action-mode">
             <option value="countdown">专注倒计时（走完时间才可结算）</option>
-            <option value="challenge">限时挑战（随时结算，限时内自动得二星）</option>
+            <option value="challenge">限时挑战（达标时长内且未超时自动得二星）</option>
           </select>
         </div>
         <div class="form-group">
@@ -653,7 +653,7 @@
           id: 'a1', title: '背诵英语单词', type: 'positive', icon: '📝',
           mode: 'challenge', durationMin: 30,
           starPoints: [10, 15, 25],
-          starDesc: ['背完今日目标词数', '30 分钟内高效完成（系统自动判定）', '完成今日新词与旧词复习']
+          starDesc: ['背完今日目标词数', '至少达到目标时长一半（15 分钟）且 30 分钟内完成（系统自动判定）', '完成今日新词与旧词复习']
         },
         {
           id: 'a2', title: '考研深度专注', type: 'positive', icon: '📚',
@@ -845,10 +845,13 @@
           }
         } else {
           // challenge 限时挑战模式
+          const minRequiredSec = Math.floor(t.durationSec * 0.5);
           if (remainSec >= 0) {
             clockEl.className = 'timer-clock';
             clockEl.textContent = formatClock(remainSec);
-            statusEl.textContent = `剩余时间内完成可自动获得 ⭐⭐ 效率星`;
+            statusEl.textContent = elapsedSec >= minRequiredSec
+              ? `已达有效时长且未超时，结算可得 ⭐⭐ 效率星`
+              : `至少达到一半时长（${Math.ceil(minRequiredSec / 60)} 分钟）才可解锁 ⭐⭐`;
           } else {
             clockEl.className = 'timer-clock overtime';
             clockEl.textContent = formatClock(remainSec);
@@ -929,7 +932,9 @@
       if (!action) return;
 
       const elapsedSec = Math.floor((Date.now() - t.startTime) / 1000);
-      const withinTime = elapsedSec <= t.durationSec;
+      // 限时挑战：要求至少达到目标时长的 50%（防秒点完成），且不超过目标时长
+      const minRequiredSec = Math.floor(t.durationSec * 0.5);
+      const withinTime = elapsedSec >= minRequiredSec && elapsedSec <= t.durationSec;
 
       state.activeTimer = null;
       clearInterval(timerInterval);
@@ -962,7 +967,7 @@
           <input type="checkbox" id="chk-s2" ${s2Checked ? 'checked' : ''} ${isChallenge ? 'disabled' : ''} onchange="updateSettlementPreview()" />
           <div>
             <div class="star-opt-title">⭐⭐ 二星（效率/质量进阶）</div>
-            <div class="star-opt-desc">${escapeHtml(action.starDesc[1])}${s2Locked ? '（本次已超时，未达成）' : ''}</div>
+            <div class="star-opt-desc">${escapeHtml(action.starDesc[1])}${s2Locked ? '（未达有效时长或已超时，未达成）' : ''}</div>
           </div>
         </label>
         <label class="star-option">
@@ -1112,6 +1117,7 @@
         const p2 = Math.max(p1, parseInt(document.getElementById('action-p2').value, 10) || 20);
         const p3 = Math.max(p2, parseInt(document.getElementById('action-p3').value, 10) || 30);
         const s3 = document.getElementById('action-s3').value.trim() || '高质量完成并做好复盘总结';
+        const halfMin = Math.ceil(durationMin * 0.5);
 
         state.actions.push({
           id: 'act_' + Date.now(),
@@ -1120,7 +1126,7 @@
           starPoints: [p1, p2, p3],
           starDesc: [
             `完成基本目标（${durationMin} 分钟）`,
-            mode === 'challenge' ? `${durationMin} 分钟内高效完成（自动判定）` : '全程专注未分心',
+            mode === 'challenge' ? `至少达到 ${halfMin} 分钟且在 ${durationMin} 分钟内完成（自动判定）` : '全程专注未分心',
             s3
           ]
         });
