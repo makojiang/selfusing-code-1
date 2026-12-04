@@ -757,4 +757,1529 @@
       </g>
       <g id="ic-gear" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="12" cy="12" r="3"/>
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.42 1.15H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </g>
+      <g id="ic-back" fill="none" stroke="currentColor" stroke-width="2.4">
+        <polyline points="15 18 9 12 15 6"/>
+      </g>
+      <g id="ic-contrast" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- ==================== 视图 1：方舟磁贴主大厅 ==================== -->
+  <div id="screen-lobby" class="screen active">
+    <div class="top-bar">
+      <div class="res-strip">
+        <div class="res-cell">
+          <span class="res-lbl">可用积分</span>
+          <span id="lobby-pts" class="res-val mono">0</span>
+        </div>
+        <div class="res-cell">
+          <span class="res-lbl">连续自律</span>
+          <span id="lobby-streak" class="res-val mono">00</span>
+        </div>
+        <div class="res-cell">
+          <span class="res-lbl">今日净赚</span>
+          <span id="lobby-today" class="res-val mono">+0</span>
+        </div>
+      </div>
+      <button class="top-tool-btn" onclick="toggleTheme()" title="切换日夜主题">
+        <svg class="svg-icon"><use href="#ic-contrast"></use></svg>
+      </button>
+    </div>
+
+    <div class="lobby-brand">
+      <div class="lobby-brand-title mono">RHODES TERMINAL // <span>V7.1</span></div>
+      <div id="lobby-clock" class="lobby-brand-title mono">--:--</div>
+    </div>
+
+    <div class="tile-grid">
+      <!-- 大白块：当前锁定终端 -->
+      <div id="tile-terminal" class="tile tile-terminal" onclick="openCategory('schedule')">
+        <svg class="tile-watermark"><use href="#ic-terminal"></use></svg>
+        <div class="term-top">
+          <div>
+            <div class="term-title">锁定终端</div>
+            <div class="term-sub-en mono">SCHEDULE LOCKDOWN</div>
+          </div>
+          <div id="term-cd-box" class="term-countdown-box">
+            <div id="term-cd-lbl" class="term-cd-lbl">距离汇报截止</div>
+            <div id="term-cd-val" class="term-cd-val mono">--</div>
+          </div>
+        </div>
+        <div class="term-bottom">
+          <span id="term-pill" class="term-pill mono">检测当前时段中...</span>
+          <span class="mono" style="font-size:12px; font-weight:800;">进入终端 &gt;</span>
+        </div>
+      </div>
+
+      <!-- 双白块：考研专注 & 健身训练 -->
+      <div class="tile-row-2">
+        <div class="tile tile-white" onclick="openCategory('study')">
+          <svg class="tile-watermark"><use href="#ic-target"></use></svg>
+          <div>
+            <div class="tile-title-lg">考研专注</div>
+            <div class="tile-en mono">// STUDY OPS</div>
+          </div>
+          <div id="tile-study-badge" class="tile-badge-dark mono">今日 0 次</div>
+        </div>
+
+        <div class="tile tile-white" onclick="openCategory('gym')">
+          <svg class="tile-watermark"><use href="#ic-gym"></use></svg>
+          <div>
+            <div class="tile-title-lg">健身训练</div>
+            <div class="tile-en mono">// GYM & CARDIO</div>
+          </div>
+          <div id="tile-gym-badge" class="tile-badge-dark mono">今日 0 项</div>
+        </div>
+      </div>
+
+      <!-- 罗德岛蓝横块：特权商店 -->
+      <div class="tile tile-blue" onclick="openCategory('store')">
+        <svg class="tile-watermark"><use href="#ic-store"></use></svg>
+        <div>
+          <div class="tile-title-lg">特权商店</div>
+          <div class="tile-en mono">// REWARD ARMORY</div>
+        </div>
+        <div class="mono" style="font-size:13px; font-weight:800; z-index:1;">兑换娱乐 &gt;</div>
+      </div>
+
+      <!-- 底部三色块：破戒红线 / 账本复盘 / 系统设置 -->
+      <div class="tile-row-3">
+        <div class="tile tile-sm tile-red" onclick="openCategory('penalty')">
+          <svg class="tile-watermark"><use href="#ic-alert"></use></svg>
+          <div>
+            <div class="tile-title-sm">破戒<br>红线</div>
+            <div class="tile-en mono">// PENALTY</div>
+          </div>
+        </div>
+
+        <div class="tile tile-sm tile-ledger" onclick="openCategory('ledger')">
+          <svg class="tile-watermark"><use href="#ic-ledger"></use></svg>
+          <div>
+            <div class="tile-title-sm">账本<br>复盘</div>
+            <div class="tile-en mono">// LOG</div>
+          </div>
+        </div>
+
+        <div class="tile tile-sm tile-charcoal" onclick="openCategory('settings')">
+          <svg class="tile-watermark"><use href="#ic-gear"></use></svg>
+          <div>
+            <div class="tile-title-sm">系统<br>配置</div>
+            <div class="tile-en mono">// SYSTEM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 视图 2：二级分类列表 ==================== -->
+  <div id="screen-category" class="screen">
+    <div class="nav-header">
+      <button class="back-btn" onclick="goLobby()">
+        <svg class="svg-icon-sm"><use href="#ic-back"></use></svg>
+        <span>返回大厅</span>
+      </button>
+      <div class="nav-title-group">
+        <div id="cat-code" class="nav-code mono">SECTOR</div>
+        <div id="cat-title" class="nav-title">分类标题</div>
+      </div>
+    </div>
+    <div id="cat-body" style="flex:1;"></div>
+  </div>
+
+  <!-- ==================== 视图 3：单任务专属作战页 ==================== -->
+  <div id="screen-mission" class="screen">
+    <div class="nav-header">
+      <button class="back-btn" onclick="exitMission()">
+        <svg class="svg-icon-sm"><use href="#ic-back"></use></svg>
+        <span id="mission-back-lbl">返回列表</span>
+      </button>
+      <div class="nav-title-group">
+        <div id="mission-code" class="nav-code mono">MISSION // ACTIVE</div>
+        <div class="nav-title">单任务作战台</div>
+      </div>
+    </div>
+    <div id="mission-body" style="flex:1;"></div>
+  </div>
+
+  <!-- ==================== 逾期拦截强弹窗 ==================== -->
+  <div id="modal-overdue" class="modal-mask">
+    <div class="modal-box" style="border-top-color: var(--ak-red);">
+      <div class="mono" style="color:var(--ak-red); font-size:11px; font-weight:800; letter-spacing:0.1em;">OVERDUE ALERT // 逾期汇报拦截</div>
+      <h2 id="overdue-title" style="margin:6px 0 10px; font-size:20px;">时段已截止，请立即汇报</h2>
+      <p id="overdue-desc" style="font-size:13px; color:var(--text-sub-dark); line-height:1.5; margin:0 0 14px;"></p>
+      <div class="form-group">
+        <label>诚实汇报状态</label>
+        <select id="overdue-status">
+          <option value="success">圆满完成（补交汇报）</option>
+          <option value="partial">部分完成 / 空闲已合理安排</option>
+          <option value="fail">未完成 / 摸鱼超时（自省扣 15 分）</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>时段去向说明</label>
+        <input id="overdue-note" type="text" placeholder="写明这段时间实际做了什么..." />
+      </div>
+      <button class="tac-btn tac-btn-blue" onclick="submitOverdueReport()">确认提交并解锁终端</button>
+    </div>
+  </div>
+
+  <!-- ==================== 新增项目弹窗 ==================== -->
+  <div id="modal-add" class="modal-mask">
+    <div class="modal-box">
+      <h2 style="margin:0 0 14px; font-size:18px;">新增战术项目</h2>
+      <div class="form-group">
+        <label>项目类型</label>
+        <select id="add-type" onchange="onAddTypeChange()">
+          <option value="positive">考研专注（计时 + 三星结算）</option>
+          <option value="gym_sets">健身力量（多组数 Set 打卡）</option>
+          <option value="gym_cardio">有氧阶梯（按时长阶梯计分）</option>
+          <option value="schedule">时段锁定（到点强制汇报）</option>
+          <option value="penalty">破戒红线（违规扣分）</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>名称</label>
+        <input id="add-title" type="text" placeholder="例如：高数强化刷题 / 哑铃推肩" />
+      </div>
+
+      <div id="add-fields-positive">
+        <div class="form-group">
+          <label>计时模式</label>
+          <select id="add-mode">
+            <option value="countdown">专注倒计时（走完时间结算）</option>
+            <option value="challenge">限时挑战（达标不超时自动二星）</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>目标时长（分钟）</label>
+          <input id="add-dur" type="number" value="45" min="1" />
+        </div>
+        <div class="form-group">
+          <label>1星 / 2星 / 3星 分值</label>
+          <div class="form-row-3">
+            <input id="add-p1" type="number" value="10" />
+            <input id="add-p2" type="number" value="20" />
+            <input id="add-p3" type="number" value="30" />
+          </div>
+        </div>
+      </div>
+
+      <div id="add-fields-gym-sets" style="display:none;">
+        <div class="form-group">
+          <label>总组数 (Sets)</label>
+          <input id="add-sets" type="number" value="4" min="1" />
+        </div>
+        <div class="form-group">
+          <label>单组规格（如 12 reps / 40kg）</label>
+          <input id="add-set-desc" type="text" value="10 reps" />
+        </div>
+        <div class="form-group">
+          <label>全部完成奖励积分（建议 5~10 分）</label>
+          <input id="add-gym-pts" type="number" value="8" min="1" />
+        </div>
+      </div>
+
+      <div id="add-fields-gym-cardio" style="display:none;">
+        <div class="form-group">
+          <label>阶梯规则默认：10分钟 +5分 / 20分钟 +15分 / 30分钟 +35分</label>
+        </div>
+      </div>
+
+      <div id="add-fields-schedule" style="display:none;">
+        <div class="form-group">
+          <label>开始小时 (0-23) 与 结束小时 (1-24)</label>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <input id="add-sc-start" type="number" value="8" min="0" max="23" />
+            <input id="add-sc-end" type="number" value="12" min="1" max="24" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>按时汇报奖励分</label>
+          <input id="add-sc-pts" type="number" value="15" min="1" />
+        </div>
+      </div>
+
+      <div id="add-fields-penalty" style="display:none;">
+        <div class="form-group">
+          <label>扣除分值（填正数）</label>
+          <input id="add-pen-pts" type="number" value="30" min="1" />
+        </div>
+      </div>
+
+      <button class="tac-btn tac-btn-blue" onclick="saveNewItem()">确认添加</button>
+      <button class="tac-btn tac-btn-ghost" onclick="closeModals()">取消</button>
+    </div>
+  </div>
+
+  <!-- ==================== 新增特权奖励弹窗 ==================== -->
+  <div id="modal-add-reward" class="modal-mask">
+    <div class="modal-box">
+      <h2 style="margin:0 0 14px; font-size:18px;">新增特权奖励</h2>
+      <div class="form-group">
+        <label>奖励名称</label>
+        <input id="rew-title" type="text" placeholder="例如：看一集番剧" />
+      </div>
+      <div class="form-group">
+        <label>消耗积分</label>
+        <input id="rew-cost" type="number" value="30" min="1" />
+      </div>
+      <div class="form-group">
+        <label>限时分钟（0 表示无倒计时）</label>
+        <input id="rew-dur" type="number" value="25" min="0" />
+      </div>
+      <div class="form-group">
+        <label>收心提示</label>
+        <input id="rew-hint" type="text" value="看完立刻回到学习状态" />
+      </div>
+      <button class="tac-btn tac-btn-blue" onclick="saveNewReward()">保存奖励</button>
+      <button class="tac-btn tac-btn-ghost" onclick="closeModals()">取消</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'kaoyan_discipline_pwa_v2';
+    const THEME_KEY = 'kaoyan_discipline_theme';
+    const DIAL_CIRC = 2 * Math.PI * 104;
+
+    const DEFAULT_DATA = {
+      actions: [
+        { id: 'sc1', title: '上午黄金锁定', startHour: 8, endHour: 12, rangeStr: '08:00 - 12:00', points: 15, type: 'schedule' },
+        { id: 'sc2', title: '下午攻坚锁定', startHour: 14, endHour: 18, rangeStr: '14:00 - 18:00', points: 15, type: 'schedule' },
+        { id: 'sc3', title: '晚上复盘锁定', startHour: 19, endHour: 22, rangeStr: '19:00 - 22:00', points: 15, type: 'schedule' },
+        {
+          id: 'a1', title: '背诵英语单词', type: 'positive', mode: 'challenge', durationMin: 30,
+          starPoints: [10, 15, 25],
+          starDesc: ['背完今日目标词数', '至少达到 15 分钟且 30 分钟内完成（系统自动判定）', '完成今日新词与旧词复习']
+        },
+        {
+          id: 'a2', title: '考研深度专注', type: 'positive', mode: 'countdown', durationMin: 60,
+          starPoints: [15, 25, 35],
+          starDesc: ['坚持走完 60 分钟专注', '全程未看手机 / 未分心', '攻克难点或完成复盘笔记']
+        },
+        {
+          id: 'gym_run', title: '阶梯有氧跑步', type: 'gym_cardio',
+          tiers: [
+            { min: 10, pts: 5, label: '基础热身档 · 10 分钟' },
+            { min: 20, pts: 15, label: '标准燃脂档 · 20 分钟' },
+            { min: 30, pts: 35, label: '耐力突破档 · 30 分钟' }
+          ]
+        },
+        { id: 'gym1', title: '杠铃卧推 / 推胸', type: 'gym_sets', totalSets: 4, setDesc: '10 reps', completedSets: [], points: 8 },
+        { id: 'gym2', title: '高位下拉 / 背部', type: 'gym_sets', totalSets: 4, setDesc: '12 reps', completedSets: [], points: 8 },
+        { id: 'p1', title: '未兑换偷玩游戏', points: -50, type: 'penalty' },
+        { id: 'p2', title: '手游清日常超时', points: -25, type: 'penalty' },
+        { id: 'p3', title: '端游上头多打一局', points: -80, type: 'penalty' }
+      ],
+      rewards: [
+        { id: 'r1', title: '手游清日常（鸣潮/明日方舟）', cost: 20, durationMin: 20, hint: '清完体力立刻下线，不刷攻略。' },
+        { id: 'r2', title: 'Dota / 英雄联盟 匹配 1 局', cost: 60, durationMin: 45, hint: '本局结束无论输赢立刻退出客户端。' },
+        { id: 'r3', title: '周末无罪恶感畅玩 2 小时', cost: 150, durationMin: 120, hint: '到点收心。' },
+        { id: 'r4', title: '买杯喜欢喝的饮料 / 零食', cost: 40, durationMin: 0, hint: '奖励辛苦学习的自己。' }
+      ],
+      logs: [],
+      activeTimer: null
+    };
+
+    let state = loadState();
+    let currentCategory = null;
+    let currentMissionId = null;
+    let selectedCardioTierIdx = 0;
+    let missionTick = null;
+    let overdueQueueItem = null;
+
+    (function init() {
+      const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      updateLobby();
+
+      // 每 10 秒刷新大厅状态并自动触发到点逾期弹窗
+      setInterval(() => {
+        updateLobby();
+        checkOverdueSchedules();
+      }, 10000);
+
+      // 若之前正在执行计时任务或处于待结算状态，直接恢复
+      if (state.activeTimer) {
+        if (state.activeTimer.kind === 'action') {
+          openMission(state.activeTimer.itemId, 'study', true);
+        } else if (state.activeTimer.kind === 'reward') {
+          openMission(state.activeTimer.itemId, 'store', true);
+        }
+      } else {
+        checkOverdueSchedules();
+      }
+    })();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!parsed.actions) parsed.actions = [];
+
+          // 兼容旧版数据：补齐 gym_sets 与旧自定义 schedule 的 startHour/endHour
+          parsed.actions.forEach(a => {
+            if (a.type === 'gym') a.type = 'gym_sets';
+            if (a.type === 'gym_sets' && !a.completedSets) a.completedSets = [];
+            if (a.type === 'schedule' && (typeof a.startHour !== 'number' || typeof a.endHour !== 'number')) {
+              const m = String(a.rangeStr || '').match(/(\d{1,2})\s*:\s*\d{2}\s*[-~至]\s*(\d{1,2})\s*:\s*\d{2}/);
+              if (m) {
+                a.startHour = parseInt(m[1], 10);
+                a.endHour = parseInt(m[2], 10);
+              } else {
+                a.startHour = 8;
+                a.endHour = 12;
+              }
+            }
+          });
+
+          const hasSchedule = parsed.actions.some(a => a.type === 'schedule');
+          const hasCardio = parsed.actions.some(a => a.type === 'gym_cardio');
+          const hasGymSets = parsed.actions.some(a => a.type === 'gym_sets');
+
+          if (!hasSchedule) {
+            parsed.actions.unshift(
+              { id: 'sc1', title: '上午黄金锁定', startHour: 8, endHour: 12, rangeStr: '08:00 - 12:00', points: 15, type: 'schedule' },
+              { id: 'sc2', title: '下午攻坚锁定', startHour: 14, endHour: 18, rangeStr: '14:00 - 18:00', points: 15, type: 'schedule' },
+              { id: 'sc3', title: '晚上复盘锁定', startHour: 19, endHour: 22, rangeStr: '19:00 - 22:00', points: 15, type: 'schedule' }
+            );
+          }
+          if (!hasCardio) {
+            parsed.actions.push({
+              id: 'gym_run', title: '阶梯有氧跑步', type: 'gym_cardio',
+              tiers: [
+                { min: 10, pts: 5, label: '基础热身档 · 10 分钟' },
+                { min: 20, pts: 15, label: '标准燃脂档 · 20 分钟' },
+                { min: 30, pts: 35, label: '耐力突破档 · 30 分钟' }
+              ]
+            });
+          }
+          if (!hasGymSets) {
+            parsed.actions.push(
+              { id: 'gym1', title: '杠铃卧推 / 推胸', type: 'gym_sets', totalSets: 4, setDesc: '10 reps', completedSets: [], points: 8 }
+            );
+          }
+          return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateLobby();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function getDayKey(ts) {
+      const d = new Date(ts);
+      return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+    }
+
+    function getTotalPoints() {
+      return state.logs.reduce((s, l) => s + l.delta, 0);
+    }
+
+    function getTodayNetPoints() {
+      const k = getDayKey(Date.now());
+      return state.logs.filter(l => getDayKey(l.ts) === k).reduce((s, l) => s + l.delta, 0);
+    }
+
+    function getStreakDays() {
+      const days = new Set(state.logs.filter(l => l.delta > 0).map(l => getDayKey(l.ts)));
+      if (!days.size) return 0;
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      if (!days.has(getDayKey(d.getTime()))) {
+        d.setDate(d.getDate() - 1);
+        if (!days.has(getDayKey(d.getTime()))) return 0;
+      }
+      let streak = 0;
+      while (days.has(getDayKey(d.getTime()))) {
+        streak++;
+        d.setDate(d.getDate() - 1);
+      }
+      return streak;
+    }
+
+    function getTodayCountById(id) {
+      const k = getDayKey(Date.now());
+      return state.logs.filter(l => l.itemId === id && getDayKey(l.ts) === k).length;
+    }
+
+    function playWipe(cb) {
+      const w = document.getElementById('tactical-wipe');
+      w.classList.add('active');
+      setTimeout(() => {
+        if (cb) cb();
+        w.classList.remove('active');
+      }, 150);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      playWipe(() => {
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem(THEME_KEY, next);
+      });
+    }
+
+    function syncMissionBackLabel() {
+      const lbl = document.getElementById('mission-back-lbl');
+      if (!lbl) return;
+      if (state.activeTimer) {
+        lbl.textContent = state.activeTimer.settling ? '待结算锁定' : '执行锁定中';
+      } else {
+        lbl.textContent = '返回列表';
+      }
+    }
+
+    // ==================== 时段锁定与逾期检测 ====================
+    function getScheduleStatus() {
+      const now = new Date();
+      const h = now.getHours();
+      const m = now.getMinutes();
+      const schedules = state.actions.filter(a => a.type === 'schedule');
+
+      const overdue = schedules.find(s => h >= s.endHour && getTodayCountById(s.id) === 0);
+      if (overdue) {
+        return { mode: 'overdue', item: overdue };
+      }
+
+      const active = schedules.find(s => h >= s.startHour && h < s.endHour);
+      if (active) {
+        const remainMin = (active.endHour * 60) - (h * 60 + m);
+        const rh = Math.floor(remainMin / 60);
+        const rm = remainMin % 60;
+        const doneToday = getTodayCountById(active.id) > 0;
+        return {
+          mode: 'active',
+          item: active,
+          doneToday,
+          remainStr: rh > 0 ? `${rh}h ${rm}m` : `${rm}m`
+        };
+      }
+
+      return { mode: 'free' };
+    }
+
+    function checkOverdueSchedules() {
+      const modal = document.getElementById('modal-overdue');
+      if (!modal || modal.classList.contains('show') || state.activeTimer) return;
+
+      const st = getScheduleStatus();
+      if (st.mode === 'overdue') {
+        overdueQueueItem = st.item;
+        document.getElementById('overdue-title').textContent = `「${st.item.title}」已截止`;
+        document.getElementById('overdue-desc').textContent = `时段 ${st.item.rangeStr} 已结束，但系统未收到你的汇报记录。请立即诚实申报该时段去向，否则无法解锁终端。`;
+        document.getElementById('overdue-note').value = '';
+        modal.classList.add('show');
+      }
+    }
+
+    function submitOverdueReport() {
+      if (!overdueQueueItem) return;
+      const status = document.getElementById('overdue-status').value;
+      const note = document.getElementById('overdue-note').value.trim() || '逾期补交汇报';
+      let delta = overdueQueueItem.points;
+      let tag = '补交完成';
+
+      if (status === 'partial') {
+        delta = Math.ceil(overdueQueueItem.points * 0.5);
+        tag = '部分妥协';
+      } else if (status === 'fail') {
+        delta = -15;
+        tag = '锁定失败自省';
+      }
+
+      state.logs.unshift({
+        id: 'log_' + Date.now(),
+        itemId: overdueQueueItem.id,
+        title: `${overdueQueueItem.title} [${tag}] - ${note}`,
+        delta,
+        ts: Date.now(),
+        type: delta >= 0 ? 'schedule' : 'penalty'
+      });
+
+      overdueQueueItem = null;
+      document.getElementById('modal-overdue').classList.remove('show');
+      saveState();
+      showToast(delta >= 0 ? `汇报入账 +${delta} 分` : `已记录自省扣分 ${delta}`);
+      setTimeout(checkOverdueSchedules, 300);
+    }
+
+    // ==================== 大厅状态刷新 ====================
+    function updateLobby() {
+      const total = getTotalPoints();
+      const today = getTodayNetPoints();
+      const streak = getStreakDays();
+
+      document.getElementById('lobby-pts').textContent = total;
+      document.getElementById('lobby-streak').textContent = String(streak).padStart(2, '0');
+      document.getElementById('lobby-today').textContent = (today >= 0 ? '+' : '') + today;
+
+      const now = new Date();
+      document.getElementById('lobby-clock').textContent =
+        `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      const st = getScheduleStatus();
+      const termTile = document.getElementById('tile-terminal');
+      const cdBox = document.getElementById('term-cd-box');
+      const cdLbl = document.getElementById('term-cd-lbl');
+      const cdVal = document.getElementById('term-cd-val');
+      const pill = document.getElementById('term-pill');
+
+      termTile.classList.remove('urgent');
+      cdBox.classList.remove('urgent');
+      pill.classList.remove('urgent');
+
+      if (st.mode === 'overdue') {
+        termTile.classList.add('urgent');
+        cdBox.classList.add('urgent');
+        pill.classList.add('urgent');
+        cdLbl.textContent = '逾期未汇报';
+        cdVal.textContent = 'ALERT';
+        pill.textContent = `${st.item.rangeStr} ${st.item.title}`;
+      } else if (st.mode === 'active') {
+        cdLbl.textContent = st.doneToday ? '本时段已汇报' : '距离汇报截止';
+        cdVal.textContent = st.doneToday ? 'DONE' : st.remainStr;
+        pill.textContent = `${st.item.rangeStr} ${st.item.title}`;
+      } else {
+        cdLbl.textContent = '当前状态';
+        cdVal.textContent = 'FREE';
+        pill.textContent = '自由空闲时段 · 可随时汇报';
+      }
+
+      const todayKey = getDayKey(Date.now());
+      const studyCount = state.logs.filter(l => getDayKey(l.ts) === todayKey && state.actions.some(a => a.id === l.itemId && a.type === 'positive')).length;
+      const gymCount = state.logs.filter(l => getDayKey(l.ts) === todayKey && state.actions.some(a => a.id === l.itemId && (a.type === 'gym_sets' || a.type === 'gym_cardio'))).length;
+
+      document.getElementById('tile-study-badge').textContent = `今日 ${studyCount} 次`;
+      document.getElementById('tile-gym-badge').textContent = `今日 ${gymCount} 项`;
+    }
+
+    // ==================== 视图切换 ====================
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    function goLobby() {
+      clearInterval(missionTick);
+      currentCategory = null;
+      currentMissionId = null;
+      playWipe(() => {
+        showScreen('screen-lobby');
+        updateLobby();
+        checkOverdueSchedules();
+      });
+    }
+
+    function openCategory(cat) {
+      currentCategory = cat;
+      playWipe(() => {
+        renderCategory(cat);
+        showScreen('screen-category');
+      });
+    }
+
+    // ==================== 二级分类列表 ====================
+    function renderCategory(cat) {
+      const codeEl = document.getElementById('cat-code');
+      const titleEl = document.getElementById('cat-title');
+      const bodyEl = document.getElementById('cat-body');
+
+      if (cat === 'schedule') {
+        codeEl.textContent = 'SECTOR 01 // LOCKDOWN';
+        titleEl.textContent = '时段锁定终端';
+        const list = state.actions.filter(a => a.type === 'schedule');
+        bodyEl.innerHTML = `
+          <div class="entry-list">
+            ${list.map(a => {
+              const done = getTodayCountById(a.id) > 0;
+              return `
+                <div class="entry-card ${done ? 'done-accent' : ''}" onclick="openMission('${a.id}', 'schedule')">
+                  <div>
+                    <div class="entry-name">${escapeHtml(a.title)}</div>
+                    <div class="entry-meta mono">
+                      <span class="meta-tag">${a.rangeStr}</span>
+                      <span>${done ? '今日已汇报' : `+${a.points} 分`}</span>
+                    </div>
+                  </div>
+                  <div class="entry-enter">${done ? '查看' : '汇报 >'}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <button class="tac-btn tac-btn-ghost" style="margin-top:16px;" onclick="openAddModal('schedule')">+ 新增锁定时间段</button>
+        `;
+      } else if (cat === 'study') {
+        codeEl.textContent = 'SECTOR 02 // STUDY OPS';
+        titleEl.textContent = '考研专注关卡';
+        const list = state.actions.filter(a => a.type === 'positive');
+        bodyEl.innerHTML = `
+          <div class="entry-list">
+            ${list.map(a => {
+              const cnt = getTodayCountById(a.id);
+              return `
+                <div class="entry-card" onclick="openMission('${a.id}', 'study')">
+                  <div>
+                    <div class="entry-name">${escapeHtml(a.title)}</div>
+                    <div class="entry-meta mono">
+                      <span class="meta-tag">${a.durationMin}m</span>
+                      <span>+${a.starPoints[0]}~${a.starPoints[2]} 分</span>
+                      ${cnt > 0 ? `<span>今日 ${cnt} 次</span>` : ''}
+                    </div>
+                  </div>
+                  <div class="entry-enter">进入 ></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <button class="tac-btn tac-btn-ghost" style="margin-top:16px;" onclick="openAddModal('positive')">+ 新增考研专注项</button>
+        `;
+      } else if (cat === 'gym') {
+        codeEl.textContent = 'SECTOR 03 // GYM & CARDIO';
+        titleEl.textContent = '健身训练模块';
+        const list = state.actions.filter(a => a.type === 'gym_sets' || a.type === 'gym_cardio');
+        bodyEl.innerHTML = `
+          <div class="entry-list">
+            ${list.map(a => {
+              const isCardio = a.type === 'gym_cardio';
+              const progress = isCardio
+                ? '10 / 20 / 30m 阶梯计分'
+                : `${(a.completedSets || []).length}/${a.totalSets} 组 · +${a.points} 分`;
+              return `
+                <div class="entry-card" onclick="openMission('${a.id}', 'gym')">
+                  <div>
+                    <div class="entry-name">${escapeHtml(a.title)}</div>
+                    <div class="entry-meta mono">
+                      <span class="meta-tag">${isCardio ? '有氧阶梯' : '力量组数'}</span>
+                      <span>${progress}</span>
+                    </div>
+                  </div>
+                  <div class="entry-enter">执行 ></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <button class="tac-btn tac-btn-ghost" style="margin-top:16px;" onclick="openAddModal('gym_sets')">+ 新增训练项目</button>
+        `;
+      } else if (cat === 'store') {
+        codeEl.textContent = 'SECTOR 04 // ARMORY';
+        titleEl.textContent = `特权商店（余额 ${getTotalPoints()} 分）`;
+        bodyEl.innerHTML = `
+          <div class="entry-list">
+            ${state.rewards.map(r => `
+              <div class="entry-card amber-accent" onclick="openMission('${r.id}', 'store')">
+                <div>
+                  <div class="entry-name">${escapeHtml(r.title)}</div>
+                  <div class="entry-meta mono">
+                    <span class="meta-tag">消耗 ${r.cost} 分</span>
+                    ${r.durationMin > 0 ? `<span>限 ${r.durationMin}m</span>` : '<span>即时兑换</span>'}
+                  </div>
+                </div>
+                <div class="entry-enter">兑换 ></div>
+              </div>
+            `).join('')}
+          </div>
+          <button class="tac-btn tac-btn-ghost" style="margin-top:16px;" onclick="openAddRewardModal()">+ 新增特权奖励</button>
+        `;
+      } else if (cat === 'penalty') {
+        codeEl.textContent = 'SECTOR 05 // REDLINE';
+        titleEl.textContent = '破戒红线惩罚';
+        const list = state.actions.filter(a => a.type === 'penalty');
+        bodyEl.innerHTML = `
+          <div class="entry-list">
+            ${list.map(a => `
+              <div class="entry-card red-accent" onclick="openMission('${a.id}', 'penalty')">
+                <div>
+                  <div class="entry-name">${escapeHtml(a.title)}</div>
+                  <div class="entry-meta mono">
+                    <span class="meta-tag" style="color:var(--ak-red);">${a.points} 分</span>
+                    <span>今日 ${getTodayCountById(a.id)} 次</span>
+                  </div>
+                </div>
+                <div class="entry-enter" style="background:var(--ak-red); color:#fff; border-color:transparent;">申报 ></div>
+              </div>
+            `).join('')}
+          </div>
+          <button class="tac-btn tac-btn-ghost" style="margin-top:16px;" onclick="openAddModal('penalty')">+ 新增破戒红线</button>
+        `;
+      } else if (cat === 'ledger') {
+        codeEl.textContent = 'SECTOR 06 // LOG';
+        titleEl.textContent = '账本复盘与回滚';
+        if (!state.logs.length) {
+          bodyEl.innerHTML = `<div style="text-align:center; padding:48px 16px; color:var(--text-sub-dark); font-size:13px;">暂无积分流水记录</div>`;
+        } else {
+          bodyEl.innerHTML = `
+            <div class="entry-list">
+              ${state.logs.map(l => {
+                const d = new Date(l.ts);
+                const tStr = `${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+                const pos = l.delta >= 0;
+                return `
+                  <div class="entry-card ${pos ? '' : 'red-accent'}" style="cursor:default;">
+                    <div>
+                      <div class="entry-name" style="font-size:15px;">${escapeHtml(l.title)}</div>
+                      <div class="entry-meta mono">${tStr}</div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                      <span class="mono" style="font-size:16px; font-weight:900; color:${pos ? 'var(--ak-emerald)' : 'var(--ak-red)'};">${pos ? '+' : ''}${l.delta}</span>
+                      <button onclick="deleteLog('${l.id}')" style="background:transparent; border:1px solid var(--border-strong); color:var(--text-sub-dark); padding:4px 8px; border-radius:2px; font-size:11px; cursor:pointer;">撤销</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+      } else if (cat === 'settings') {
+        codeEl.textContent = 'SECTOR 07 // SYSTEM';
+        titleEl.textContent = '数据备份与系统配置';
+        bodyEl.innerHTML = `
+          <div class="mission-box">
+            <div class="mission-header-tag mono">DATA BACKUP // JSON 跨设备同步</div>
+            <h3 class="mission-h1" style="font-size:20px;">存档导出与恢复</h3>
+            <p class="mission-desc" style="margin-bottom:14px;">积分与任务存储在本地浏览器中。建议每周复制一次备份码发到微信收藏，换设备或清缓存时粘贴即可无损恢复。</p>
+            <button class="tac-btn tac-btn-blue" onclick="exportBackup()">一键复制 JSON 备份码</button>
+            <div class="form-group" style="margin-top:16px;">
+              <label>粘贴 JSON 备份码以恢复存档</label>
+              <textarea id="import-json-input" rows="3" placeholder="在此粘贴之前导出的 JSON 文本..."></textarea>
+            </div>
+            <button class="tac-btn tac-btn-white" onclick="importBackup()">导入并覆盖当前存档</button>
+          </div>
+        `;
+      }
+    }
+
+    // ==================== 三、单任务专属作战页 ====================
+    function openMission(itemId, fromCat, skipWipe = false) {
+      currentMissionId = itemId;
+      currentCategory = fromCat;
+      selectedCardioTierIdx = 0;
+
+      const render = () => {
+        syncMissionBackLabel();
+        renderMissionBody();
+        showScreen('screen-mission');
+      };
+
+      if (skipWipe) render();
+      else playWipe(render);
+    }
+
+    function exitMission() {
+      if (state.activeTimer) {
+        showToast(state.activeTimer.settling ? '请先完成星级结算入账，防止积分丢失' : '任务计时进行中，请先完成或放弃本次执行');
+        return;
+      }
+      clearInterval(missionTick);
+      currentMissionId = null;
+      if (currentCategory) {
+        playWipe(() => {
+          renderCategory(currentCategory);
+          showScreen('screen-category');
+        });
+      } else {
+        goLobby();
+      }
+    }
+
+    function renderMissionBody() {
+      clearInterval(missionTick);
+      syncMissionBackLabel();
+      const body = document.getElementById('mission-body');
+
+      // 1. 特权商店兑换项专属页
+      if (currentCategory === 'store') {
+        const rew = state.rewards.find(r => r.id === currentMissionId);
+        if (!rew) return goLobby();
+        const isRunning = state.activeTimer && state.activeTimer.kind === 'reward' && state.activeTimer.itemId === rew.id;
+
+        if (isRunning) {
+          renderActiveTimerMission(body, rew.title, rew.hint, true);
+          return;
+        }
+
+        const canAfford = getTotalPoints() >= rew.cost;
+        body.innerHTML = `
+          <div class="mission-box">
+            <div class="mission-header-tag mono">PRIVILEGE // REWARD</div>
+            <h2 class="mission-h1">${escapeHtml(rew.title)}</h2>
+            <p class="mission-desc">${escapeHtml(rew.hint || '合法娱乐特权，到点请及时收心。')}</p>
+            <div style="display:flex; gap:12px; margin-top:18px; padding-top:14px; border-top:1px solid var(--border-dark);">
+              <div>
+                <div style="font-size:11px; color:var(--text-sub-dark);">所需积分</div>
+                <div class="mono" style="font-size:24px; font-weight:900; color:var(--ak-amber);">${rew.cost} 分</div>
+              </div>
+              <div style="margin-left:20px;">
+                <div style="font-size:11px; color:var(--text-sub-dark);">可用余额</div>
+                <div class="mono" style="font-size:24px; font-weight:900;">${getTotalPoints()} 分</div>
+              </div>
+            </div>
+          </div>
+          <button class="tac-btn tac-btn-blue" ${canAfford ? '' : 'disabled'} onclick="confirmRedeemMission('${rew.id}')">
+            ${canAfford ? `确认扣除 ${rew.cost} 分并开启特权` : '积分不足，先去完成学习任务'}
+          </button>
+          <button class="tac-btn tac-btn-ghost" onclick="deleteRewardItem('${rew.id}')">删除此奖励项</button>
+        `;
+        return;
+      }
+
+      const item = state.actions.find(a => a.id === currentMissionId);
+      if (!item) return goLobby();
+
+      // 2. 考研专注计时任务专属页
+      if (item.type === 'positive') {
+        const isCurrentTimer = state.activeTimer && state.activeTimer.kind === 'action' && state.activeTimer.itemId === item.id;
+        if (isCurrentTimer) {
+          if (state.activeTimer.settling) {
+            renderStarSettleView(body, item, state.activeTimer.settledElapsed || 0, !!state.activeTimer.settledWithinTime);
+          } else {
+            renderActiveTimerMission(body, item.title, '可锁屏专注，计时器基于真实时间戳运行', false, item);
+          }
+          return;
+        }
+
+        body.innerHTML = `
+          <div class="mission-box">
+            <div class="mission-header-tag mono">${item.mode === 'challenge' ? 'TIME CHALLENGE // 限时挑战' : 'DEEP FOCUS // 专注倒计时'}</div>
+            <h2 class="mission-h1">${escapeHtml(item.title)}</h2>
+            <p class="mission-desc">目标时长 <b class="mono">${item.durationMin}</b> 分钟 · 结算奖励 <b class="mono" style="color:var(--ak-emerald);">+${item.starPoints[0]} ~ +${item.starPoints[2]}</b> 分</p>
+            <div style="margin-top:16px; display:flex; flex-direction:column; gap:8px;">
+              <div class="meta-tag mono">★ 1星 (+${item.starPoints[0]}分)：${escapeHtml(item.starDesc[0])}</div>
+              <div class="meta-tag mono">★★ 2星 (+${item.starPoints[1]}分)：${escapeHtml(item.starDesc[1])}</div>
+              <div class="meta-tag mono">★★★ 3星 (+${item.starPoints[2]}分)：${escapeHtml(item.starDesc[2])}</div>
+            </div>
+          </div>
+          <button class="tac-btn tac-btn-blue" onclick="launchActionTimer('${item.id}')">启动专属计时器</button>
+          <button class="tac-btn tac-btn-ghost" onclick="deleteActionItem('${item.id}')">删除此任务</button>
+        `;
+        return;
+      }
+
+      // 3. 力量训练多组数（Sets）专属页
+      if (item.type === 'gym_sets') {
+        const doneArr = item.completedSets || [];
+        let rowsHtml = '';
+        for (let i = 0; i < item.totalSets; i++) {
+          const checked = doneArr.includes(i);
+          rowsHtml += `
+            <div class="set-row ${checked ? 'checked' : ''}" onclick="toggleMissionSet('${item.id}', ${i})">
+              <div class="set-row-left">
+                <div class="set-box">${checked ? '✓' : ''}</div>
+                <span class="mono">SET 0${i + 1}</span>
+              </div>
+              <span class="mono" style="font-size:13px; color:var(--text-sub-dark);">${escapeHtml(item.setDesc)}</span>
+            </div>
+          `;
+        }
+
+        body.innerHTML = `
+          <div class="mission-box">
+            <div class="mission-header-tag mono">GYM SETS // 力量组数作战台</div>
+            <h2 class="mission-h1">${escapeHtml(item.title)}</h2>
+            <p class="mission-desc">当前进度：<b class="mono" style="color:var(--ak-blue);">${doneArr.length} / ${item.totalSets}</b> 组 · 完成后可入账 <b class="mono">+${item.points}</b> 分</p>
+            <div class="set-grid">${rowsHtml}</div>
+          </div>
+          <button class="tac-btn tac-btn-blue" onclick="finishGymSetsMission('${item.id}')">确认完成训练并入账 (+${item.points} 分)</button>
+          <button class="tac-btn tac-btn-ghost" onclick="deleteActionItem('${item.id}')">删除此训练项</button>
+        `;
+        return;
+      }
+
+      // 4. 阶梯有氧跑步专属页
+      if (item.type === 'gym_cardio') {
+        const tiers = item.tiers || [
+          { min: 10, pts: 5, label: '基础热身档 · 10 分钟' },
+          { min: 20, pts: 15, label: '标准燃脂档 · 20 分钟' },
+          { min: 30, pts: 35, label: '耐力突破档 · 30 分钟' }
+        ];
+        const chosen = tiers[selectedCardioTierIdx] || tiers[0];
+
+        body.innerHTML = `
+          <div class="mission-box">
+            <div class="mission-header-tag mono">CARDIO TIERS // 阶梯有氧作战台</div>
+            <h2 class="mission-h1">${escapeHtml(item.title)}</h2>
+            <p class="mission-desc" style="margin-bottom:14px;">状态不好时跑满 10 分钟即可保底拿分，状态好时冲击 30 分钟高额奖励。请选择本次实际达成的阶梯档位：</p>
+            ${tiers.map((t, idx) => `
+              <div class="tier-card ${idx === selectedCardioTierIdx ? 'selected' : ''}" onclick="selectCardioTier(${idx})">
+                <div>
+                  <div style="font-size:15px; font-weight:800;">${escapeHtml(t.label)}</div>
+                  <div class="mono" style="font-size:11px; color:var(--text-sub-dark); margin-top:3px;">TARGET // ${t.min} MINS</div>
+                </div>
+                <div class="mono" style="font-size:20px; font-weight:900; color:var(--ak-emerald);">+${t.pts} 分</div>
+              </div>
+            `).join('')}
+          </div>
+          <button class="tac-btn tac-btn-blue" onclick="submitCardioMission('${item.id}')">确认达标【${chosen.min}分钟】并入账 (+${chosen.pts} 分)</button>
+        `;
+        return;
+      }
+
+      // 5. 时段锁定汇报专属页
+      if (item.type === 'schedule') {
+        body.innerHTML = `
+          <div class="mission-box">
+            <div class="mission-header-tag mono">LOCKDOWN REPORT // ${item.rangeStr}</div>
+            <h2 class="mission-h1">${escapeHtml(item.title)}</h2>
+            <p class="mission-desc" style="margin-bottom:16px;">诚实复盘本时间段的执行情况与空闲去向。</p>
+            <div class="form-group">
+              <label>执行结果判定</label>
+              <select id="m-sched-status">
+                <option value="success">圆满完成计划 (+${item.points} 分)</option>
+                <option value="partial">部分完成 / 空闲已合理利用 (+${Math.ceil(item.points * 0.5)} 分)</option>
+                <option value="fail">摸鱼 / 未完成计划 (诚实自省 -15 分)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>汇报与去向说明</label>
+              <textarea id="m-sched-note" rows="3" placeholder="记录本时段具体完成了什么，或空闲时间做了什么..."></textarea>
+            </div>
+          </div>
+          <button class="tac-btn tac-btn-blue" onclick="submitScheduleMission('${item.id}')">提交时段汇报</button>
+          <button class="tac-btn tac-btn-ghost" onclick="deleteActionItem('${item.id}')">删除此时段</button>
+        `;
+        return;
+      }
+
+      // 6. 破戒红线扣分专属页
+      if (item.type === 'penalty') {
+        body.innerHTML = `
+          <div class="mission-box red-top">
+            <div class="mission-header-tag mono" style="color:var(--ak-red);">VIOLATION // 破戒扣分申报</div>
+            <h2 class="mission-h1">${escapeHtml(item.title)}</h2>
+            <p class="mission-desc">触发红线将直接扣除 <b class="mono" style="color:var(--ak-red);">${Math.abs(item.points)}</b> 分。保持诚实是自律系统的底线。</p>
+          </div>
+          <button class="tac-btn tac-btn-red" onclick="confirmPenaltyMission('${item.id}')">确认违规并扣除 ${Math.abs(item.points)} 分</button>
+          <button class="tac-btn tac-btn-ghost" onclick="deleteActionItem('${item.id}')">删除此红线项</button>
+        `;
+      }
+    }
+
+    // ==================== 单任务专属页内的动作交互 ====================
+    function launchActionTimer(id) {
+      const item = state.actions.find(a => a.id === id);
+      if (!item) return;
+      state.activeTimer = {
+        kind: 'action',
+        itemId: item.id,
+        startTime: Date.now(),
+        durationSec: item.durationMin * 60,
+        settling: false
+      };
+      saveState();
+      renderMissionBody();
+    }
+
+    function renderActiveTimerMission(container, title, subHint, isReward, actionObj = null) {
+      container.innerHTML = `
+        <div class="mission-box">
+          <div class="mission-header-tag mono">${isReward ? 'PRIVILEGE TIMER // 合法娱乐倒计时' : 'ACTIVE MISSION // 专注执行中'}</div>
+          <h2 class="mission-h1">${escapeHtml(title)}</h2>
+          <p class="mission-desc">${escapeHtml(subHint)}</p>
+          <div class="dial-wrap">
+            <svg class="dial-svg" viewBox="0 0 230 230">
+              <circle class="dial-track" cx="115" cy="115" r="104"></circle>
+              <circle id="m-dial-prog" class="dial-prog" cx="115" cy="115" r="104" stroke-dasharray="${DIAL_CIRC}" stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="dial-inner">
+              <div id="m-dial-time" class="dial-time mono">00:00</div>
+              <div id="m-dial-hint" class="dial-hint">计时运行中</div>
+            </div>
+          </div>
+          <div id="m-timer-controls"></div>
+        </div>
+      `;
+
+      const tick = () => {
+        const t = state.activeTimer;
+        if (!t || t.settling) { clearInterval(missionTick); return; }
+        const elapsed = Math.floor((Date.now() - t.startTime) / 1000);
+        const remain = t.durationSec - elapsed;
+        const ratio = Math.min(1, Math.max(0, remain / t.durationSec));
+
+        const progEl = document.getElementById('m-dial-prog');
+        const timeEl = document.getElementById('m-dial-time');
+        const hintEl = document.getElementById('m-dial-hint');
+        const ctrlEl = document.getElementById('m-timer-controls');
+        if (!progEl || !timeEl) return;
+
+        progEl.style.strokeDashoffset = `${remain < 0 ? 0 : DIAL_CIRC * (1 - ratio)}`;
+        if (remain < 0) progEl.style.stroke = 'var(--ak-red)';
+
+        const abs = Math.abs(remain);
+        const mm = String(Math.floor(abs / 60)).padStart(2, '0');
+        const ss = String(abs % 60).padStart(2, '0');
+        timeEl.textContent = (remain < 0 ? '+' : '') + `${mm}:${ss}`;
+        timeEl.style.color = remain < 0 ? 'var(--ak-red)' : 'var(--text-on-dark)';
+
+        if (isReward) {
+          if (remain > 0) {
+            hintEl.textContent = '享受合法娱乐时间';
+            ctrlEl.innerHTML = `<button class="tac-btn tac-btn-blue" onclick="endRewardTimer(false)">我已收手，结束娱乐</button>`;
+          } else {
+            hintEl.textContent = '娱乐时间已到，请立刻退出';
+            ctrlEl.innerHTML = `
+              <button class="tac-btn tac-btn-blue" onclick="endRewardTimer(false)">准时收手，回归学习</button>
+              <button class="tac-btn tac-btn-red" style="margin-top:10px;" onclick="endRewardTimer(true)">我超时了（诚实扣 25 分）</button>
+            `;
+          }
+        } else {
+          const isChallenge = actionObj && actionObj.mode === 'challenge';
+          if (!isChallenge && remain > 0) {
+            hintEl.textContent = '走完倒计时后解锁结算';
+            ctrlEl.innerHTML = `
+              <button class="tac-btn tac-btn-blue" disabled>倒计时进行中...</button>
+              <button class="tac-btn tac-btn-ghost" onclick="abortActionTimer()">放弃本次（不计分）</button>
+            `;
+          } else {
+            hintEl.textContent = remain >= 0 ? '已可进行星级结算' : '已超时（无效率二星）';
+            ctrlEl.innerHTML = `
+              <button class="tac-btn tac-btn-blue" onclick="openStarSettleInMission()">完成任务，进入星级结算</button>
+              <button class="tac-btn tac-btn-ghost" onclick="abortActionTimer()">放弃本次（不计分）</button>
+            `;
+          }
+        }
+      };
+
+      tick();
+      missionTick = setInterval(tick, 1000);
+    }
+
+    function abortActionTimer() {
+      if (!confirm('确定放弃本次计时吗？不会获得积分。')) return;
+      state.activeTimer = null;
+      clearInterval(missionTick);
+      saveState();
+      renderMissionBody();
+    }
+
+    function openStarSettleInMission() {
+      const t = state.activeTimer;
+      if (!t) return;
+      const item = state.actions.find(a => a.id === t.itemId);
+      if (!item) return;
+
+      const elapsed = Math.floor((Date.now() - t.startTime) / 1000);
+      const withinTime = elapsed >= Math.floor(t.durationSec * 0.5) && elapsed <= t.durationSec;
+
+      // 保持 activeTimer 锁定并标记为待结算，防刷新/误触丢分
+      t.settling = true;
+      t.settledElapsed = elapsed;
+      t.settledWithinTime = withinTime;
+      clearInterval(missionTick);
+      saveState();
+
+      renderMissionBody();
+    }
+
+    function renderStarSettleView(body, item, elapsed, withinTime) {
+      const isChallenge = item.mode === 'challenge';
+      const s2Locked = isChallenge && !withinTime;
+      const s2Checked = isChallenge ? withinTime : true;
+
+      body.innerHTML = `
+        <div class="mission-box emerald-top">
+          <div class="mission-header-tag mono" style="color:var(--ak-emerald);">SETTLEMENT // 关卡星级结算</div>
+          <h2 class="mission-h1">${escapeHtml(item.title)}</h2>
+          <p class="mission-desc" style="margin-bottom:14px;">实际用时约 <b class="mono">${Math.max(1, Math.round(elapsed / 60))}</b> 分钟，请勾选达成的星级条件：</p>
+
+          <label class="set-row checked">
+            <div class="set-row-left">
+              <input type="checkbox" checked disabled style="width:18px;height:18px;accent-color:var(--ak-blue);flex-shrink:0;" />
+              <span>1 星保底 (+${item.starPoints[0]}分) · ${escapeHtml(item.starDesc[0])}</span>
+            </div>
+          </label>
+          <label id="settle-row-s2" class="set-row ${s2Checked ? 'checked' : ''}" style="margin-top:8px; ${s2Locked ? 'opacity:0.45;' : ''}">
+            <div class="set-row-left">
+              <input type="checkbox" id="settle-s2" ${s2Checked ? 'checked' : ''} ${isChallenge ? 'disabled' : ''} onchange="updateStarSettlePreview('${item.id}')" style="width:18px;height:18px;accent-color:var(--ak-blue);flex-shrink:0;" />
+              <span>2 星进阶 (+${item.starPoints[1]}分) · ${escapeHtml(item.starDesc[1])}</span>
+            </div>
+          </label>
+          <label id="settle-row-s3" class="set-row" style="margin-top:8px;">
+            <div class="set-row-left">
+              <input type="checkbox" id="settle-s3" onchange="updateStarSettlePreview('${item.id}')" style="width:18px;height:18px;accent-color:var(--ak-blue);flex-shrink:0;" />
+              <span>3 星完美 (+${item.starPoints[2]}分) · ${escapeHtml(item.starDesc[2])}</span>
+            </div>
+          </label>
+        </div>
+        <button id="settle-commit-btn" class="tac-btn tac-btn-blue" onclick="commitStarSettle('${item.id}')">确认星级并入账</button>
+      `;
+      updateStarSettlePreview(item.id);
+    }
+
+    function updateStarSettlePreview(id) {
+      const item = state.actions.find(a => a.id === id);
+      if (!item) return;
+      const s2 = document.getElementById('settle-s2');
+      const s3 = document.getElementById('settle-s3');
+      const row2 = document.getElementById('settle-row-s2');
+      const row3 = document.getElementById('settle-row-s3');
+      const btn = document.getElementById('settle-commit-btn');
+
+      if (row2 && s2) row2.classList.toggle('checked', s2.checked);
+      if (row3 && s3) row3.classList.toggle('checked', s3.checked);
+
+      let stars = 1;
+      if (s2 && s2.checked) stars++;
+      if (s3 && s3.checked) stars++;
+      const pts = item.starPoints[stars - 1];
+      if (btn) btn.textContent = `确认 ${stars}★ 结算并入账 (+${pts} 分)`;
+    }
+
+    function commitStarSettle(id) {
+      const item = state.actions.find(a => a.id === id);
+      if (!item) return;
+      let stars = 1;
+      if (document.getElementById('settle-s2')?.checked) stars++;
+      if (document.getElementById('settle-s3')?.checked) stars++;
+      const pts = item.starPoints[stars - 1];
+
+      state.logs.unshift({
+        id: 'log_' + Date.now(),
+        itemId: item.id,
+        title: `${item.title} [${stars}★]`,
+        delta: pts,
+        ts: Date.now(),
+        type: 'positive'
+      });
+      state.activeTimer = null;
+      saveState();
+      showToast(`${stars}★ 结算成功，积分 +${pts}`);
+      exitMission();
+    }
+
+    function confirmRedeemMission(rewId) {
+      const rew = state.rewards.find(r => r.id === rewId);
+      if (!rew || getTotalPoints() < rew.cost) return;
+
+      state.logs.unshift({
+        id: 'log_' + Date.now(),
+        itemId: rew.id,
+        title: `兑换特权：${rew.title}`,
+        delta: -rew.cost,
+        ts: Date.now(),
+        type: 'reward'
+      });
+
+      if (rew.durationMin > 0) {
+        state.activeTimer = {
+          kind: 'reward',
+          itemId: rew.id,
+          startTime: Date.now(),
+          durationSec: rew.durationMin * 60,
+          settling: false
+        };
+        saveState();
+        showToast(`已扣除 ${rew.cost} 分，开启 ${rew.durationMin} 分钟倒计时`);
+        renderMissionBody();
+      } else {
+        saveState();
+        showToast(`已兑换「${rew.title}」，扣除 ${rew.cost} 分`);
+        exitMission();
+      }
+    }
+
+    function endRewardTimer(isOvertime) {
+      state.activeTimer = null;
+      clearInterval(missionTick);
+      if (isOvertime) {
+        state.logs.unshift({
+          id: 'log_' + Date.now(),
+          itemId: 'overtime',
+          title: '娱乐特权超时惩罚',
+          delta: -25,
+          ts: Date.now(),
+          type: 'penalty'
+        });
+        saveState();
+        showToast('已记录超时扣 25 分，立刻收心');
+      } else {
+        saveState();
+        showToast('准时收手，欢迎回到学习状态');
+      }
+      exitMission();
+    }
+
+    function toggleMissionSet(id, idx) {
+      const item = state.actions.find(a => a.id === id);
+      if (!item) return;
+      if (!item.completedSets) item.completedSets = [];
+      const pos = item.completedSets.indexOf(idx);
+      if (pos >= 0) item.completedSets.splice(pos, 1);
+      else item.completedSets.push(idx);
+      saveState();
+      renderMissionBody();
+    }
+
+    function finishGymSetsMission(id) {
+      const item = state.actions.find(a => a.id === id);
+      if (!item) return;
+      const done = (item.completedSets || []).length;
+      if (done === 0) {
+        showToast('请至少先勾选完成 1 组动作');
+        return;
+      }
+      if (done < item.totalSets && !confirm(`当前完成 ${done}/${item.totalSets} 组，确定直接结算吗？`)) return;
+
+      state.logs.unshift({
+        id: 'log_' + Date.now(),
+        itemId: item.id,
+        title: `健身训练：${item.title} (${done}/${item.totalSets} 组)`,
+        delta: item.points,
+        ts: Date.now(),
+        type: 'positive'
+      });
+      item.completedSets = [];
+      saveState();
+      showToast(`训练入账 +${item.points} 分`);
+      exitMission();
+    }
+
+    function selectCardioTier(idx) {
+      selectedCardioTierIdx = idx;
+      renderMissionBody();
+    }
+
+    function submitCardioMission(id) {
+      const item = state.actions.find(a => a.id === id);
+      if (!item) return;
+      const tiers = item.tiers || [
+        { min: 10, pts: 5, label: '基础热身档 · 10 分钟' },
+        { min: 20, pts: 15, label: '标准燃脂档 · 20 分钟' },
+        { min: 30, pts: 35, label: '耐力突破档 · 30 分钟' }
+      ];
+      const chosen = tiers[selectedCardioTierIdx] || tiers[0];
+
+      state.logs.unshift({
+        id: 'log_' + Date.now(),
+        itemId: item.id,
+        title: `有氧阶梯：${item.title} (${chosen.min} 分钟)`,
+        delta: chosen.pts,
+        ts: Date.now(),
+        type: 'positive'
+      });
+      saveState();
+      showToast(`有氧达标 ${chosen.min} 分钟，积分 +${chosen.pts}`);
+      exitMission();
+    }
+
+    function submitScheduleMission(id) {
+      const item = state.actions.find(a => a.id === id);
+      if (!item) return;
+      const status = document.getElementById('m-sched-status').value;
+      const note = document.getElementById('m-sched-note').value.trim() || '按时段汇报';
+      let delta = item.points;
+      let tag = '完成';
+      if (status === 'partial') {
+        delta = Math.ceil(item.points * 0.5);
+        tag = '部分妥协';
+      } else if (status === 'fail') {
+        delta = -15;
+        tag = '未完成自省';
+      }
+
+      state.logs.unshift({
+        id: 'log_' + Date.now(),
+        itemId: item.id,
+        title: `${item.title} [${tag}] - ${note}`,
+        delta,
+        ts: Date.now(),
+        type: delta >= 0 ? 'schedule' : 'penalty'
+      });
+      saveState();
+      showToast(delta >= 0 ? `汇报成功，积分 +${delta}` : `已记录自省扣分 ${delta}`);
+      exitMission();
+    }
+
+    function confirmPenaltyMission(id) {
+      const item = state.actions.find(a => a.id === id);
+      if (!item) return;
+      state.logs.unshift({
+        id: 'log_' + Date.now(),
+        itemId: item.id,
+        title: `破戒红线：${item.title}`,
+        delta: item.points,
+        ts: Date.now(),
+        type: 'penalty'
+      });
+      saveState();
+      showToast(`已扣除 ${Math.abs(item.points)} 分`);
+      exitMission();
+    }
+
+    // ==================== 新增 / 删除 / JSON 备份 ====================
+    function openAddModal(defaultType) {
+      document.getElementById('add-title').value = '';
+      document.getElementById('add-type').value = defaultType || 'positive';
+      onAddTypeChange();
+      document.getElementById('modal-add').classList.add('show');
+    }
+
+    function onAddTypeChange() {
+      const t = document.getElementById('add-type').value;
+      document.getElementById('add-fields-positive').style.display = t === 'positive' ? 'block' : 'none';
+      document.getElementById('add-fields-gym-sets').style.display = t === 'gym_sets' ? 'block' : 'none';
+      document.getElementById('add-fields-gym-cardio').style.display = t === 'gym_cardio' ? 'block' : 'none';
+      document.getElementById('add-fields-schedule').style.display = t === 'schedule' ? 'block' : 'none';
+      document.getElementById('add-fields-penalty').style.display = t === 'penalty' ? 'block' : 'none';
+    }
+
+    function saveNewItem() {
+      const type = document.getElementById('add-type').value;
+      const title = document.getElementById('add-title').value.trim();
+      if (!title) return;
+
+      if (type === 'positive') {
+        const mode = document.getElementById('add-mode').value;
+        const durationMin = Math.max(1, parseInt(document.getElementById('add-dur').value, 10) || 45);
+        const p1 = Math.max(1, parseInt(document.getElementById('add-p1').value, 10) || 10);
+        const p2 = Math.max(p1, parseInt(document.getElementById('add-p2').value, 10) || 20);
+        const p3 = Math.max(p2, parseInt(document.getElementById('add-p3').value, 10) || 30);
+        state.actions.push({
+          id: 'act_' + Date.now(),
+          title, type: 'positive', mode, durationMin,
+          starPoints: [p1, p2, p3],
+          starDesc: [`完成 ${durationMin} 分钟基本目标`, '全程专注未分心', '高质量完成并复盘']
+        });
+      } else if (type === 'gym_sets') {
+        const totalSets = Math.max(1, parseInt(document.getElementById('add-sets').value, 10) || 4);
+        const setDesc = document.getElementById('add-set-desc').value.trim() || '10 reps';
+        const points = Math.max(1, parseInt(document.getElementById('add-gym-pts').value, 10) || 8);
+        state.actions.push({
+          id: 'gym_' + Date.now(),
+          title, type: 'gym_sets', totalSets, setDesc, completedSets: [], points
+        });
+      } else if (type === 'gym_cardio') {
+        state.actions.push({
+          id: 'cardio_' + Date.now(),
+          title, type: 'gym_cardio',
+          tiers: [
+            { min: 10, pts: 5, label: '基础热身档 · 10 分钟' },
+            { min: 20, pts: 15, label: '标准燃脂档 · 20 分钟' },
+            { min: 30, pts: 35, label: '耐力突破档 · 30 分钟' }
+          ]
+        });
+      } else if (type === 'schedule') {
+        const sh = Math.min(23, Math.max(0, parseInt(document.getElementById('add-sc-start').value, 10) || 8));
+        const eh = Math.min(24, Math.max(sh + 1, parseInt(document.getElementById('add-sc-end').value, 10) || 12));
+        const points = Math.max(1, parseInt(document.getElementById('add-sc-pts').value, 10) || 15);
+        state.actions.push({
+          id: 'sc_' + Date.now(),
+          title, startHour: sh, endHour: eh,
+          rangeStr: `${String(sh).padStart(2,'0')}:00 - ${String(eh).padStart(2,'0')}:00`,
+          points, type: 'schedule'
+        });
+      } else if (type === 'penalty') {
+        const pts = Math.max(1, parseInt(document.getElementById('add-pen-pts').value, 10) || 30);
+        state.actions.push({
+          id: 'pen_' + Date.now(),
+          title, points: -pts, type: 'penalty'
+        });
+      }
+
+      closeModals();
+      saveState();
+      if (currentCategory) renderCategory(currentCategory);
+      showToast('新增项目已入库');
+    }
+
+    function openAddRewardModal() {
+      document.getElementById('rew-title').value = '';
+      document.getElementById('modal-add-reward').classList.add('show');
+    }
+
+    function saveNewReward() {
+      const title = document.getElementById('rew-title').value.trim();
+      if (!title) return;
+      const cost = Math.max(1, parseInt(document.getElementById('rew-cost').value, 10) || 30);
+      const durationMin = Math.max(0, parseInt(document.getElementById('rew-dur').value, 10) || 0);
+      const hint = document.getElementById('rew-hint').value.trim() || '到点收心';
+      state.rewards.push({ id: 'rew_' + Date.now(), title, cost, durationMin, hint });
+      closeModals();
+      saveState();
+      if (currentCategory === 'store') renderCategory('store');
+      showToast('新特权已上架');
+    }
+
+    function deleteActionItem(id) {
+      if (!confirm('确定删除此项目吗？')) return;
+      state.actions = state.actions.filter(a => a.id !== id);
+      saveState();
+      exitMission();
+    }
+
+    function deleteRewardItem(id) {
+      if (!confirm('确定删除此特权吗？')) return;
+      state.rewards = state.rewards.filter(r => r.id !== id);
+      saveState();
+      exitMission();
+    }
+
+    function deleteLog(id) {
+      if (!confirm('撤销此记录并回滚积分？')) return;
+      state.logs = state.logs.filter(l => l.id !== id);
+      saveState();
+      renderCategory('ledger');
+      showToast('已回滚积分');
+    }
+
+    function closeModals() {
+      document.querySelectorAll('.modal-mask').forEach(m => m.classList.remove('show'));
+    }
+
+    function exportBackup() {
+      const jsonStr = JSON.stringify(state);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(jsonStr).then(() => {
+          showToast('备份码已复制到剪贴板，快去微信粘贴保存吧');
+        }).catch(() => {
+          prompt('请全选复制以下备份码：', jsonStr);
+        });
+      } else {
+        prompt('请全选复制以下备份码：', jsonStr);
+      }
+    }
+
+    function importBackup() {
+      const raw = document.getElementById('import-json-input').value.trim();
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.logs) || !Array.isArray(parsed.actions)) {
+          throw new Error('格式不匹配');
+        }
+        state = parsed;
+        saveState();
+        showToast('存档恢复成功，积分已同步');
+        goLobby();
+      } catch (e) {
+        alert('备份码格式无效，请确认完整复制了导出的 JSON 文本。');
+      }
+    }
+  </script>
+</body>
+</html>
