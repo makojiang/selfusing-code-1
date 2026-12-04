@@ -6,62 +6,78 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="考研自律" />
-  <title>考研自律 // TACTICAL &amp; PHANTOM V4</title>
+  <title>考研自律 // NEON TACTICAL V5</title>
   <style>
     :root,
     [data-theme="dark"] {
-      --bg: #080a0f;
-      --bg-elevated-glow: rgba(35, 201, 255, 0.15);
-      --bg-secondary-glow: rgba(255, 51, 85, 0.09);
-      --bg-grid: rgba(255, 255, 255, 0.038);
-      --bg-stripe: rgba(255, 255, 255, 0.016);
-      --surface: #111622;
-      --surface-2: #182030;
-      --surface-elevated: rgba(14, 19, 29, 0.92);
-      --text: #f4f7fb;
-      --subtext: #8c98ad;
-      --border: rgba(255, 255, 255, 0.1);
-      --border-strong: rgba(255, 255, 255, 0.24);
+      --bg: #07090e;
+      --bg-mesh-1: rgba(35, 201, 255, 0.14);
+      --bg-mesh-2: rgba(180, 92, 255, 0.11);
+      --bg-mesh-3: rgba(255, 51, 85, 0.08);
+      --bg-grid: rgba(255, 255, 255, 0.028);
+
+      --surface: rgba(19, 24, 36, 0.78);
+      --surface-solid: #131824;
+      --surface-hover: rgba(28, 35, 52, 0.88);
+      --surface-2: rgba(255, 255, 255, 0.045);
+      --surface-elevated: rgba(15, 19, 29, 0.84);
+
+      --text: #f5f7fb;
+      --subtext: #8b96ab;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-top: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.2);
 
       --cyan: #23c9ff;
-      --cyan-dim: rgba(35, 201, 255, 0.15);
+      --cyan-dim: rgba(35, 201, 255, 0.14);
       --amber: #ffb800;
-      --amber-dim: rgba(255, 184, 0, 0.16);
+      --amber-dim: rgba(255, 184, 0, 0.15);
       --crimson: #ff3355;
-      --crimson-dim: rgba(255, 51, 85, 0.17);
+      --crimson-dim: rgba(255, 51, 85, 0.15);
       --violet: #b45cff;
-      --violet-dim: rgba(180, 92, 255, 0.17);
+      --violet-dim: rgba(180, 92, 255, 0.15);
       --emerald: #1fd18b;
-      --emerald-dim: rgba(31, 209, 139, 0.16);
+      --emerald-dim: rgba(31, 209, 139, 0.14);
+
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 var(--border-top);
+      --shadow-float: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 var(--border-top);
 
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
     }
 
     [data-theme="light"] {
-      --bg: #dfe5ee;
-      --bg-elevated-glow: rgba(0, 119, 230, 0.14);
-      --bg-secondary-glow: rgba(220, 38, 38, 0.1);
-      --bg-grid: rgba(15, 23, 42, 0.06);
-      --bg-stripe: rgba(15, 23, 42, 0.025);
-      --surface: #f8fafd;
-      --surface-2: #eaeff7;
-      --surface-elevated: rgba(248, 250, 253, 0.92);
+      --bg: #e8edf5;
+      --bg-mesh-1: rgba(0, 119, 230, 0.12);
+      --bg-mesh-2: rgba(124, 58, 237, 0.09);
+      --bg-mesh-3: rgba(220, 38, 38, 0.07);
+      --bg-grid: rgba(15, 23, 42, 0.04);
+
+      --surface: rgba(255, 255, 255, 0.82);
+      --surface-solid: #ffffff;
+      --surface-hover: rgba(255, 255, 255, 0.96);
+      --surface-2: rgba(15, 23, 42, 0.045);
+      --surface-elevated: rgba(255, 255, 255, 0.88);
+
       --text: #0f1520;
-      --subtext: #556277;
-      --border: rgba(15, 21, 32, 0.12);
-      --border-strong: rgba(15, 21, 32, 0.25);
+      --subtext: #5b677c;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-top: rgba(255, 255, 255, 0.9);
+      --border-strong: rgba(15, 23, 42, 0.16);
 
       --cyan: #0072e5;
-      --cyan-dim: rgba(0, 114, 229, 0.12);
+      --cyan-dim: rgba(0, 114, 229, 0.11);
       --amber: #d97706;
-      --amber-dim: rgba(217, 119, 6, 0.14);
+      --amber-dim: rgba(217, 119, 6, 0.12);
       --crimson: #dc2626;
-      --crimson-dim: rgba(220, 38, 38, 0.12);
+      --crimson-dim: rgba(220, 38, 38, 0.11);
       --violet: #7c3aed;
-      --violet-dim: rgba(124, 58, 237, 0.12);
+      --violet-dim: rgba(124, 58, 237, 0.11);
       --emerald: #059669;
-      --emerald-dim: rgba(5, 150, 105, 0.12);
+      --emerald-dim: rgba(5, 150, 105, 0.11);
+
+      --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.07), inset 0 1px 0 var(--border-top);
+      --shadow-float: 0 18px 36px rgba(15, 23, 42, 0.14), inset 0 1px 0 var(--border-top);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -83,38 +99,32 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 14% 0%, var(--bg-elevated-glow), transparent 46%),
-        radial-gradient(circle at 92% 18%, var(--bg-secondary-glow), transparent 44%),
-        repeating-linear-gradient(-45deg, var(--bg-stripe) 0, var(--bg-stripe) 2px, transparent 2px, transparent 12px),
+        radial-gradient(circle at 12% 0%, var(--bg-mesh-1), transparent 48%),
+        radial-gradient(circle at 88% 12%, var(--bg-mesh-2), transparent 44%),
+        radial-gradient(circle at 80% 88%, var(--bg-mesh-3), transparent 42%),
         linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
         linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px, 26px 26px;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
       background-attachment: fixed;
       color: var(--text);
       padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+      padding-bottom: calc(108px + env(safe-area-inset-bottom));
       min-height: 100dvh;
       overflow-x: hidden;
-      transition: background-color 0.22s var(--ease-out), color 0.22s var(--ease-out);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
     }
 
-    .bg-watermark {
-      position: fixed;
-      right: -12px;
-      bottom: calc(84px + env(safe-area-inset-bottom));
-      font-size: 64px;
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      color: var(--text);
-      opacity: 0.035;
-      pointer-events: none;
-      z-index: 0;
-      font-family: ui-monospace, "SF Mono", Menlo, monospace;
-      line-height: 0.9;
-      text-align: right;
+    .mono {
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Persona 风格斜向锐利色块横扫转场层 */
+    .svg-icon { width: 20px; height: 20px; display: block; flex-shrink: 0; }
+    .svg-icon-sm { width: 15px; height: 15px; display: block; flex-shrink: 0; }
+    .svg-icon-lg { width: 28px; height: 28px; display: block; flex-shrink: 0; }
+
+    /* 丝滑斜切色块转场层 */
     .color-wipe {
       position: fixed;
       inset: -12%;
@@ -128,75 +138,44 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: repeating-linear-gradient(
-        -28deg,
-        rgba(255, 255, 255, 0.14) 0px,
-        rgba(255, 255, 255, 0.14) 2px,
-        transparent 2px,
-        transparent 14px
-      );
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), transparent 55%);
     }
     .color-wipe.expanding {
       opacity: 1;
-      transition: clip-path 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: clip-path 0.24s var(--ease-out);
     }
     .color-wipe.fading {
       opacity: 0;
-      transition: opacity 0.16s ease-out;
-    }
-
-    .mono {
-      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .svg-icon {
-      width: 20px;
-      height: 20px;
-      display: block;
-      flex-shrink: 0;
-    }
-    .svg-icon-sm {
-      width: 15px;
-      height: 15px;
-      display: block;
-      flex-shrink: 0;
-    }
-    .svg-icon-lg {
-      width: 28px;
-      height: 28px;
-      display: block;
-      flex-shrink: 0;
+      transition: opacity 0.2s ease-out;
     }
 
     /* 顶部栏 */
     .header {
-      position: relative;
-      z-index: 1;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 18px 20px 10px;
-      max-width: 620px;
+      padding: 20px 20px 12px;
+      max-width: 600px;
       margin: 0 auto;
     }
     .header-left {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
     }
     .header-tag {
       font-size: 10px;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--amber);
-      font-weight: 800;
+      color: var(--cyan);
+      font-weight: 700;
+      opacity: 0.9;
     }
     .header h1 {
       margin: 0;
-      font-size: 26px;
+      font-size: 27px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
     .header-actions {
       display: flex;
@@ -206,105 +185,101 @@
     .icon-btn {
       width: 40px;
       height: 40px;
-      border-radius: 12px;
-      border: 1px solid var(--border-strong);
+      border-radius: 13px;
+      border: 1px solid var(--border);
       background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
-      transition: transform 0.12s var(--ease-snap), border-color 0.14s var(--ease-out), color 0.14s var(--ease-out);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.18s var(--ease-spring), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
     }
     .icon-btn:hover {
       border-color: var(--cyan);
       color: var(--cyan);
     }
     .icon-btn:active {
-      transform: translate(2px, 2px) scale(0.95);
-      box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+      transform: scale(0.92);
     }
     .icon-btn.purple-accent {
-      background: var(--violet);
+      background: linear-gradient(135deg, var(--violet), #7c3aed);
       border-color: transparent;
       color: #fff;
-      box-shadow: 4px 4px 0 rgba(180, 92, 255, 0.3);
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35);
     }
 
     .container {
-      position: relative;
-      z-index: 1;
-      padding: 6px 16px 24px;
-      max-width: 620px;
+      padding: 4px 16px 24px;
+      max-width: 600px;
       margin: 0 auto;
     }
 
-    .view {
-      display: none;
-    }
+    .view { display: none; }
     .view.active {
       display: block;
-      animation: viewIn 0.2s var(--ease-snap);
+      animation: viewIn 0.32s var(--ease-out);
     }
     @keyframes viewIn {
-      from {
-        opacity: 0;
-        transform: translateX(12px) skewX(-1.5deg);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0) skewX(0deg);
-      }
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     /* 顶部核心战术看板 */
     .dashboard {
       position: relative;
-      border-radius: 18px;
-      padding: 20px 22px;
+      border-radius: 22px;
+      padding: 22px 24px;
       color: #f8fafc;
       background:
-        radial-gradient(circle at 92% 14%, rgba(255, 184, 0, 0.24), transparent 46%),
-        linear-gradient(135deg, #0f1728 0%, #16243d 55%, #0c2b36 100%);
-      border: 1px solid rgba(35, 201, 255, 0.34);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35), 6px 6px 0 rgba(35, 201, 255, 0.2);
-      margin-bottom: 22px;
+        radial-gradient(circle at 95% 5%, rgba(35, 201, 255, 0.28), transparent 48%),
+        radial-gradient(circle at 10% 100%, rgba(255, 184, 0, 0.15), transparent 45%),
+        linear-gradient(145deg, #101728 0%, #15223b 55%, #0d2130 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      margin-bottom: 24px;
       overflow: hidden;
+      transition: transform 0.25s var(--ease-out), border-color 0.3s var(--ease-out);
     }
     .dashboard::before {
       content: "";
       position: absolute;
-      top: 0;
+      top: 18px;
       left: 0;
-      width: 6px;
-      height: 100%;
-      background: linear-gradient(to bottom, var(--amber), var(--cyan));
+      width: 4px;
+      height: calc(100% - 36px);
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(to bottom, var(--cyan), var(--amber));
+      box-shadow: 0 0 14px var(--cyan);
     }
     .dashboard::after {
-      content: "TAKE YOUR HEART // HUD";
+      content: "TACTICAL HUD // V5";
       position: absolute;
-      right: 14px;
-      bottom: 10px;
+      right: 18px;
+      bottom: 12px;
       font-size: 9px;
-      letter-spacing: 0.18em;
-      color: rgba(255, 255, 255, 0.32);
+      letter-spacing: 0.2em;
+      color: rgba(255, 255, 255, 0.26);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       pointer-events: none;
     }
     .dashboard.overdrawn {
       background:
-        radial-gradient(circle at 92% 14%, rgba(255, 184, 0, 0.22), transparent 46%),
-        linear-gradient(135deg, #2b0b14 0%, #42101d 58%, #260f16 100%);
-      border-color: rgba(255, 51, 85, 0.6);
-      box-shadow: 0 14px 32px rgba(255, 51, 85, 0.25), 6px 6px 0 rgba(255, 51, 85, 0.26);
+        radial-gradient(circle at 95% 5%, rgba(255, 51, 85, 0.32), transparent 48%),
+        linear-gradient(145deg, #290c14 0%, #3d111d 58%, #220e15 100%);
+      border-color: rgba(255, 51, 85, 0.45);
+      box-shadow: 0 20px 44px rgba(255, 51, 85, 0.24), inset 0 1px 0 rgba(255, 160, 180, 0.25);
     }
     .dashboard.overdrawn::before {
       background: linear-gradient(to bottom, var(--crimson), var(--amber));
+      box-shadow: 0 0 14px var(--crimson);
     }
     .dashboard.overdrawn::after {
       content: "ALERT // CREDIT DEFICIT";
-      color: rgba(255, 130, 150, 0.52);
+      color: rgba(255, 130, 150, 0.48);
     }
 
     .dash-top {
@@ -316,16 +291,18 @@
     .dash-label {
       font-size: 12px;
       letter-spacing: 0.08em;
-      color: rgba(248, 250, 252, 0.74);
+      color: rgba(248, 250, 252, 0.72);
       font-weight: 600;
     }
     .dash-points {
-      font-size: 48px;
+      font-size: 52px;
       font-weight: 800;
       line-height: 1.05;
       margin-top: 6px;
-      letter-spacing: -0.03em;
-      text-shadow: 0 2px 16px rgba(35, 201, 255, 0.28);
+      letter-spacing: -0.035em;
+      background: linear-gradient(180deg, #ffffff 30%, rgba(255, 255, 255, 0.78) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .dash-right {
       display: flex;
@@ -337,28 +314,28 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 184, 0, 0.18);
-      border: 1px solid rgba(255, 184, 0, 0.42);
-      color: #ffd454;
-      padding: 5px 11px;
-      border-radius: 6px;
-      transform: skewX(-6deg);
+      background: rgba(255, 184, 0, 0.16);
+      border: 1px solid rgba(255, 184, 0, 0.34);
+      color: #ffd86b;
+      padding: 5px 12px;
+      border-radius: 99px;
       font-size: 12px;
       font-weight: 700;
     }
     .today-net {
       font-size: 12px;
-      color: rgba(248, 250, 252, 0.8);
+      color: rgba(248, 250, 252, 0.76);
+      padding-right: 4px;
     }
     .overdraw-alert {
-      margin-top: 14px;
+      margin-top: 16px;
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 51, 85, 0.24);
-      border: 1px solid rgba(255, 51, 85, 0.45);
-      padding: 9px 12px;
-      border-radius: 10px;
+      background: rgba(255, 51, 85, 0.22);
+      border: 1px solid rgba(255, 51, 85, 0.4);
+      padding: 10px 13px;
+      border-radius: 12px;
       font-size: 12px;
       font-weight: 700;
       color: #ffd6de;
@@ -366,36 +343,37 @@
 
     .store-banner {
       position: relative;
-      border-radius: 18px;
-      padding: 20px 22px;
+      border-radius: 22px;
+      padding: 22px 24px;
       color: #fff;
       background:
-        radial-gradient(circle at 88% 20%, rgba(35, 201, 255, 0.24), transparent 48%),
-        linear-gradient(135deg, #23123d 0%, #3a1963 58%, #1d244a 100%);
-      border: 1px solid rgba(180, 92, 255, 0.42);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3), 6px 6px 0 rgba(180, 92, 255, 0.2);
+        radial-gradient(circle at 90% 15%, rgba(35, 201, 255, 0.24), transparent 48%),
+        linear-gradient(145deg, #22123b 0%, #371860 58%, #1a2145 100%);
+      border: 1px solid rgba(180, 92, 255, 0.36);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.2);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
       overflow: hidden;
     }
     .store-banner::before {
       content: "";
       position: absolute;
-      top: 0;
+      top: 18px;
       left: 0;
-      width: 6px;
-      height: 100%;
+      width: 4px;
+      height: calc(100% - 36px);
+      border-radius: 0 4px 4px 0;
       background: linear-gradient(to bottom, var(--violet), var(--cyan));
+      box-shadow: 0 0 14px var(--violet);
     }
     .store-banner-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      transform: skewX(-6deg);
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -404,11 +382,11 @@
 
     /* 分区标题 */
     .section-title {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      margin: 18px 2px 9px;
+      margin: 20px 4px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -422,52 +400,52 @@
     .section-title.neg { color: var(--crimson); }
     .section-title.neutral { color: var(--subtext); }
 
-    /* 卡片列表与行 */
+    /* 毛玻璃卡片列表 */
     .card-list {
       background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18), 4px 4px 0 rgba(0, 0, 0, 0.14);
+      box-shadow: var(--shadow-card);
     }
     .row {
       position: relative;
       display: flex;
       align-items: center;
-      padding: 14px 15px;
-      gap: 13px;
+      padding: 15px 16px;
+      gap: 14px;
       border-bottom: 1px solid var(--border);
-      transition: background-color 0.14s var(--ease-out), transform 0.14s var(--ease-snap);
+      transition: background-color 0.2s var(--ease-out);
     }
     .row:last-child { border-bottom: none; }
-    .row:hover { background: var(--surface-2); }
-    .row:active { transform: translateX(2px); }
+    .row:hover { background: var(--surface-hover); }
 
     .row-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       border: 1px solid transparent;
-      transform: skewX(-4deg);
     }
     .bg-cyan {
       background: var(--cyan-dim);
       color: var(--cyan);
-      border-color: rgba(35, 201, 255, 0.28);
+      border-color: rgba(35, 201, 255, 0.22);
     }
     .bg-crimson {
       background: var(--crimson-dim);
       color: var(--crimson);
-      border-color: rgba(255, 51, 85, 0.28);
+      border-color: rgba(255, 51, 85, 0.22);
     }
     .bg-violet {
       background: var(--violet-dim);
       color: var(--violet);
-      border-color: rgba(180, 92, 255, 0.28);
+      border-color: rgba(180, 92, 255, 0.22);
     }
 
     .row-info { flex: 1; min-width: 0; }
@@ -483,15 +461,15 @@
       color: var(--subtext);
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
       align-items: center;
     }
     .tag {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 2px 7px;
-      border-radius: 6px;
+      padding: 2px 8px;
+      border-radius: 7px;
       font-size: 11px;
       font-weight: 600;
     }
@@ -500,50 +478,47 @@
     .pts-cost { color: var(--amber); font-weight: 700; }
     .pts-reward { color: var(--violet); font-weight: 700; }
 
-    /* Persona 锐利斜切按钮 */
+    /* 丝滑动作按钮 */
     .action-btn {
       border: none;
-      border-radius: 9px;
-      padding: 9px 15px;
+      border-radius: 11px;
+      padding: 9px 16px;
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 700;
       color: #fff;
       cursor: pointer;
       flex-shrink: 0;
-      letter-spacing: 0.04em;
-      transform: skewX(-6deg);
-      transition: transform 0.12s var(--ease-snap), filter 0.14s var(--ease-out);
+      letter-spacing: 0.02em;
+      transition: transform 0.16s var(--ease-spring), filter 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
     }
-    .action-btn:hover { filter: brightness(1.1); }
-    .action-btn:active {
-      transform: skewX(-6deg) translate(2px, 2px) scale(0.94);
-    }
+    .action-btn:hover { filter: brightness(1.08); }
+    .action-btn:active { transform: scale(0.93); }
     .btn-cyan {
-      background: linear-gradient(135deg, var(--cyan), #0088ff);
-      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+      background: linear-gradient(135deg, var(--cyan), #0077ff);
+      box-shadow: 0 6px 16px rgba(0, 119, 255, 0.32);
     }
     .btn-crimson {
       background: linear-gradient(135deg, var(--crimson), #c9183c);
-      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+      box-shadow: 0 6px 16px rgba(255, 51, 85, 0.28);
     }
     .btn-violet {
       background: linear-gradient(135deg, var(--violet), #7c3aed);
-      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.32);
     }
     .btn-disabled {
       background: var(--surface-2);
       color: var(--subtext);
       border: 1px solid var(--border);
-      opacity: 0.65;
+      opacity: 0.6;
       cursor: not-allowed;
       box-shadow: none;
     }
-    .btn-disabled:active { transform: skewX(-6deg); }
+    .btn-disabled:active { transform: none; }
 
     .del-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
       border: none;
       background: transparent;
       color: var(--subtext);
@@ -552,27 +527,38 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out);
+      transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out), transform 0.14s var(--ease-spring);
     }
     .del-btn:hover {
       background: var(--crimson-dim);
       color: var(--crimson);
     }
+    .del-btn:active { transform: scale(0.88); }
 
-    /* 底部导航栏 */
-    .tab-bar {
+    /* 悬浮毛玻璃胶囊底部导航栏 */
+    .tab-bar-wrap {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--surface-elevated);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      border-top: 1px solid var(--border);
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      left: 16px;
+      right: 16px;
       display: flex;
-      padding-top: 8px;
-      padding-bottom: calc(8px + env(safe-area-inset-bottom));
+      justify-content: center;
       z-index: 100;
+      pointer-events: none;
+    }
+    .tab-bar {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface-elevated);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      display: flex;
+      padding: 6px;
+      gap: 4px;
+      box-shadow: var(--shadow-float);
     }
     .tab-item {
       position: relative;
@@ -580,60 +566,55 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 4px;
-      background: none;
+      background: transparent;
       border: none;
+      border-radius: 16px;
       color: var(--subtext);
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      padding: 4px 0;
-      transition: color 0.15s var(--ease-out), transform 0.12s var(--ease-snap);
+      padding: 8px 0;
+      transition: color 0.2s var(--ease-out), background-color 0.22s var(--ease-out), transform 0.16s var(--ease-spring);
     }
     .tab-item:active { transform: scale(0.93); }
-    .tab-item.active { color: var(--cyan); }
-    .tab-item.active::after {
-      content: "";
-      position: absolute;
-      top: -8px;
-      width: 30px;
-      height: 3px;
-      transform: skewX(-18deg);
-      background: var(--amber);
-      box-shadow: 0 0 10px var(--amber);
+    .tab-item.active {
+      color: var(--cyan);
+      background: var(--cyan-dim);
     }
 
     /* 通用弹窗 */
     .modal-mask {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 14, 0.74);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(5, 8, 14, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 200;
       padding: 20px;
       opacity: 0;
-      transition: opacity 0.16s var(--ease-out);
+      transition: opacity 0.2s var(--ease-out);
     }
     .modal-mask.show {
       display: flex;
       opacity: 1;
     }
     .modal {
-      background: var(--surface);
+      background: var(--surface-solid);
       border: 1px solid var(--border-strong);
       width: 100%;
       max-width: 390px;
       max-height: 88vh;
       overflow-y: auto;
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), 6px 6px 0 rgba(35, 201, 255, 0.18);
-      transform: translateY(14px) scale(0.97);
-      transition: transform 0.18s var(--ease-snap);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow-float);
+      transform: translateY(18px) scale(0.96);
+      transition: transform 0.26s var(--ease-spring);
     }
     .modal-mask.show .modal {
       transform: translateY(0) scale(1);
@@ -642,24 +623,26 @@
       margin: 0 0 14px;
       font-size: 19px;
       font-weight: 800;
+      letter-spacing: -0.015em;
     }
-    .form-group { margin-bottom: 13px; }
+    .form-group { margin-bottom: 14px; }
     .form-group label {
       display: block;
       font-size: 12px;
       font-weight: 600;
       color: var(--subtext);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
     .form-group input, .form-group select {
       width: 100%;
-      padding: 11px 13px;
-      border-radius: 11px;
+      padding: 11px 14px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       font-size: 14px;
       outline: none;
+      transition: border-color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
     }
     .form-group input:focus, .form-group select:focus {
       border-color: var(--cyan);
@@ -673,17 +656,17 @@
     .modal-actions {
       display: flex;
       gap: 10px;
-      margin-top: 18px;
+      margin-top: 20px;
     }
     .modal-btn {
       flex: 1;
-      padding: 12px 14px;
-      border-radius: 11px;
+      padding: 13px 14px;
+      border-radius: 13px;
       border: 1px solid transparent;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s var(--ease-snap);
+      transition: transform 0.16s var(--ease-spring), filter 0.16s var(--ease-out);
     }
     .modal-btn:active { transform: scale(0.95); }
     .btn-cancel {
@@ -692,38 +675,35 @@
       border-color: var(--border);
     }
     .btn-confirm {
-      background: linear-gradient(135deg, var(--cyan), #0088ff);
+      background: linear-gradient(135deg, var(--cyan), #0077ff);
       color: #fff;
+      box-shadow: 0 8px 20px rgba(0, 119, 255, 0.28);
     }
     .btn-danger {
       background: var(--crimson-dim);
       color: var(--crimson);
-      border-color: rgba(255, 51, 85, 0.32);
+      border-color: rgba(255, 51, 85, 0.28);
     }
 
-    /* 全屏专注/娱乐计时遮罩 */
+    /* 全屏专注/娱乐计时遮罩（带环形进度仪表盘） */
     .timer-overlay {
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(circle at 50% 24%, rgba(35, 201, 255, 0.16), transparent 58%),
-        repeating-linear-gradient(-45deg, var(--bg-stripe) 0, var(--bg-stripe) 2px, transparent 2px, transparent 12px),
+        radial-gradient(circle at 50% 30%, rgba(35, 201, 255, 0.16), transparent 60%),
         var(--bg);
       z-index: 250;
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: calc(44px + env(safe-area-inset-top)) 24px calc(36px + env(safe-area-inset-bottom));
+      padding: calc(48px + env(safe-area-inset-top)) 24px calc(40px + env(safe-area-inset-bottom));
       text-align: center;
     }
-    .timer-overlay.show {
-      display: flex;
-    }
+    .timer-overlay.show { display: flex; }
     .timer-overlay.reward-bg {
       background:
-        radial-gradient(circle at 50% 24%, rgba(180, 92, 255, 0.2), transparent 58%),
-        repeating-linear-gradient(-45deg, var(--bg-stripe) 0, var(--bg-stripe) 2px, transparent 2px, transparent 12px),
+        radial-gradient(circle at 50% 30%, rgba(180, 92, 255, 0.2), transparent 60%),
         var(--bg);
     }
     .timer-badge {
@@ -731,49 +711,90 @@
       align-items: center;
       gap: 6px;
       padding: 6px 14px;
-      border-radius: 8px;
-      transform: skewX(-6deg);
+      border-radius: 99px;
       font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
+      font-weight: 700;
+      letter-spacing: 0.05em;
       background: var(--cyan-dim);
       color: var(--cyan);
-      border: 1px solid rgba(35, 201, 255, 0.34);
+      border: 1px solid rgba(35, 201, 255, 0.3);
     }
     .timer-badge.reward-mode {
       background: var(--violet-dim);
       color: var(--violet);
-      border-color: rgba(180, 92, 255, 0.38);
+      border-color: rgba(180, 92, 255, 0.34);
     }
     .timer-title {
-      font-size: 25px;
+      font-size: 26px;
       font-weight: 800;
       margin: 16px 0 6px;
+      letter-spacing: -0.02em;
     }
     .timer-sub {
       font-size: 13px;
       color: var(--subtext);
       line-height: 1.55;
-      max-width: 320px;
+      max-width: 310px;
       margin: 0 auto;
     }
+
+    .timer-dial-wrap {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0;
+    }
+    .timer-ring {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    .timer-ring-track {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 6;
+    }
+    .timer-ring-progress {
+      fill: none;
+      stroke: var(--cyan);
+      stroke-width: 6;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.8s linear, stroke 0.3s var(--ease-out);
+      filter: drop-shadow(0 0 8px rgba(35, 201, 255, 0.45));
+    }
+    .timer-ring-progress.reward-stroke {
+      stroke: var(--violet);
+      filter: drop-shadow(0 0 8px rgba(180, 92, 255, 0.45));
+    }
+    .timer-ring-progress.overtime-stroke {
+      stroke: var(--crimson);
+      filter: drop-shadow(0 0 8px rgba(255, 51, 85, 0.5));
+    }
+    .timer-dial-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
     .timer-clock {
-      font-size: 74px;
+      font-size: 56px;
       font-weight: 800;
       letter-spacing: -0.04em;
-      margin: 18px 0;
-      text-shadow: 0 0 28px rgba(35, 201, 255, 0.25);
+      line-height: 1;
     }
-    .timer-clock.overtime {
-      color: var(--crimson);
-      text-shadow: 0 0 28px rgba(255, 51, 85, 0.3);
-    }
+    .timer-clock.overtime { color: var(--crimson); }
     .timer-status {
-      font-size: 13px;
+      margin-top: 12px;
+      font-size: 12px;
       color: var(--subtext);
-      min-height: 22px;
-      max-width: 320px;
-      line-height: 1.5;
+      max-width: 200px;
+      line-height: 1.45;
     }
     .timer-btn-group {
       width: 100%;
@@ -788,23 +809,23 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin: 10px 0 6px;
+      gap: 12px;
+      margin: 12px 0 6px;
     }
     .star-slot {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       color: var(--border-strong);
-      transition: transform 0.16s var(--ease-snap), color 0.16s var(--ease-out);
+      transition: transform 0.24s var(--ease-spring), color 0.2s var(--ease-out);
     }
     .star-slot.lit {
       color: var(--amber);
-      transform: scale(1.12) rotate(-4deg);
-      filter: drop-shadow(0 0 8px rgba(255, 184, 0, 0.45));
+      transform: scale(1.14);
+      filter: drop-shadow(0 0 10px rgba(255, 184, 0, 0.5));
     }
     .star-pts-preview {
       text-align: center;
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 800;
       color: var(--emerald);
       margin-bottom: 16px;
@@ -812,16 +833,17 @@
     .star-option {
       display: flex;
       align-items: flex-start;
-      gap: 11px;
-      padding: 12px 13px;
-      border-radius: 12px;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 14px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       margin-bottom: 10px;
       cursor: pointer;
+      transition: border-color 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
     }
     .star-option:hover:not(.locked) { border-color: var(--cyan); }
-    .star-option.locked { opacity: 0.52; cursor: not-allowed; }
+    .star-option.locked { opacity: 0.5; cursor: not-allowed; }
     .star-option input {
       width: 19px;
       height: 19px;
@@ -834,7 +856,7 @@
 
     .empty-state {
       text-align: center;
-      padding: 44px 20px;
+      padding: 46px 20px;
       color: var(--subtext);
       font-size: 13px;
       line-height: 1.65;
@@ -844,17 +866,18 @@
       top: calc(16px + env(safe-area-inset-top));
       left: 50%;
       transform: translateX(-50%) translateY(-90px);
-      background: var(--surface);
+      background: var(--surface-elevated);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--border-strong);
-      border-left: 3px solid var(--amber);
       color: var(--text);
       padding: 10px 18px;
-      border-radius: 12px;
+      border-radius: 99px;
       font-size: 13px;
       font-weight: 700;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--shadow-float);
       z-index: 300;
-      transition: transform 0.2s var(--ease-snap);
+      transition: transform 0.28s var(--ease-spring);
       pointer-events: none;
       white-space: nowrap;
     }
@@ -863,11 +886,7 @@
 </head>
 <body>
 
-  <!-- Persona 风格斜向色块横扫转场遮罩 -->
   <div id="color-wipe" class="color-wipe"></div>
-
-  <!-- 战术背景角落水印 -->
-  <div class="bg-watermark" aria-hidden="true">P5R<br>//HUD</div>
 
   <!-- 统一几何 SVG 图标库 -->
   <svg aria-hidden="true" style="position:fixed;width:0;height:0;overflow:hidden;">
@@ -942,7 +961,7 @@
         <h1>每日行动</h1>
       </div>
       <div class="header-actions">
-        <button class="icon-btn" onclick="toggleTheme(event)" title="切换日夜战术面板">
+        <button class="icon-btn" onclick="toggleTheme(event)" title="切换日夜主题">
           <svg class="svg-icon"><use href="#ic-contrast"></use></svg>
         </button>
         <button class="icon-btn" onclick="openAddActionModal()" title="新增行动项">
@@ -975,11 +994,11 @@
   <div id="view-store" class="view">
     <div class="header">
       <div class="header-left">
-        <span class="header-tag mono">REWARD // ARMORY</span>
+        <span class="header-tag mono" style="color:var(--violet);">REWARD // ARMORY</span>
         <h1>特权商店</h1>
       </div>
       <div class="header-actions">
-        <button class="icon-btn" onclick="toggleTheme(event)" title="切换日夜战术面板">
+        <button class="icon-btn" onclick="toggleTheme(event)" title="切换日夜主题">
           <svg class="svg-icon"><use href="#ic-contrast"></use></svg>
         </button>
         <button class="icon-btn purple-accent" onclick="openAddRewardModal()" title="新增特权奖励">
@@ -990,8 +1009,8 @@
     <div class="container">
       <div class="store-banner">
         <div>
-          <div style="font-size:12px; opacity:0.82; letter-spacing:0.06em;">当前可用余额</div>
-          <div id="store-balance" class="mono" style="font-size:34px; font-weight:800; margin-top:4px;">0 分</div>
+          <div style="font-size:12px; opacity:0.8; letter-spacing:0.06em;">当前可用余额</div>
+          <div id="store-balance" class="mono" style="font-size:36px; font-weight:800; margin-top:4px;">0 分</div>
         </div>
         <div class="store-banner-badge">
           <svg class="svg-icon-lg"><use href="#ic-crown"></use></svg>
@@ -1012,11 +1031,11 @@
   <div id="view-ledger" class="view">
     <div class="header">
       <div class="header-left">
-        <span class="header-tag mono">LOG // REVIEW</span>
+        <span class="header-tag mono" style="color:var(--amber);">LOG // REVIEW</span>
         <h1>账本复盘</h1>
       </div>
       <div class="header-actions">
-        <button class="icon-btn" onclick="toggleTheme(event)" title="切换日夜战术面板">
+        <button class="icon-btn" onclick="toggleTheme(event)" title="切换日夜主题">
           <svg class="svg-icon"><use href="#ic-contrast"></use></svg>
         </button>
       </div>
@@ -1026,23 +1045,25 @@
     </div>
   </div>
 
-  <!-- 底部导航栏 -->
-  <nav class="tab-bar">
-    <button class="tab-item active" onclick="switchTab('actions', this, event)">
-      <svg class="svg-icon"><use href="#ic-bolt"></use></svg>
-      <span>每日行动</span>
-    </button>
-    <button class="tab-item" onclick="switchTab('store', this, event)">
-      <svg class="svg-icon"><use href="#ic-gamepad"></use></svg>
-      <span>特权商店</span>
-    </button>
-    <button class="tab-item" onclick="switchTab('ledger', this, event)">
-      <svg class="svg-icon"><use href="#ic-ledger"></use></svg>
-      <span>账本复盘</span>
-    </button>
-  </nav>
+  <!-- 悬浮胶囊底部导航栏 -->
+  <div class="tab-bar-wrap">
+    <nav class="tab-bar">
+      <button class="tab-item active" onclick="switchTab('actions', this, event)">
+        <svg class="svg-icon"><use href="#ic-bolt"></use></svg>
+        <span>每日行动</span>
+      </button>
+      <button class="tab-item" onclick="switchTab('store', this, event)">
+        <svg class="svg-icon"><use href="#ic-gamepad"></use></svg>
+        <span>特权商店</span>
+      </button>
+      <button class="tab-item" onclick="switchTab('ledger', this, event)">
+        <svg class="svg-icon"><use href="#ic-ledger"></use></svg>
+        <span>账本复盘</span>
+      </button>
+    </nav>
+  </div>
 
-  <!-- 全屏计时器界面 -->
+  <!-- 全屏计时器界面（带环形进度条） -->
   <div id="timer-overlay" class="timer-overlay">
     <div>
       <span id="timer-badge" class="timer-badge">
@@ -1053,9 +1074,15 @@
       <div id="timer-sub" class="timer-sub">可放心锁屏专注，计时基于真实时间持续运行</div>
     </div>
 
-    <div>
-      <div id="timer-clock" class="timer-clock mono">00:00</div>
-      <div id="timer-status" class="timer-status"></div>
+    <div class="timer-dial-wrap">
+      <svg class="timer-ring" viewBox="0 0 260 260">
+        <circle class="timer-ring-track" cx="130" cy="130" r="118"></circle>
+        <circle id="timer-ring-progress" class="timer-ring-progress" cx="130" cy="130" r="118"></circle>
+      </svg>
+      <div class="timer-dial-inner">
+        <div id="timer-clock" class="timer-clock mono">00:00</div>
+        <div id="timer-status" class="timer-status"></div>
+      </div>
     </div>
 
     <div id="timer-btns" class="timer-btn-group"></div>
@@ -1156,7 +1183,7 @@
       </div>
       <div class="modal-actions">
         <button class="modal-btn btn-cancel" onclick="closeModals()">取消</button>
-        <button class="modal-btn btn-confirm" style="background: var(--violet);" onclick="saveNewReward()">保存</button>
+        <button class="modal-btn btn-confirm" style="background:linear-gradient(135deg, var(--violet), #7c3aed);" onclick="saveNewReward()">保存</button>
       </div>
     </div>
   </div>
@@ -1166,7 +1193,7 @@
     <div class="modal">
       <h2>已获得合法娱乐特权</h2>
       <p id="redeem-msg" style="font-size:15px; line-height:1.6; margin:0 0 12px;"></p>
-      <div id="redeem-hint" style="background:var(--surface-2); border:1px solid var(--border); padding:12px; border-radius:11px; font-size:13px; color:var(--subtext); line-height:1.55;"></div>
+      <div id="redeem-hint" style="background:var(--surface-2); border:1px solid var(--border); padding:13px; border-radius:12px; font-size:13px; color:var(--subtext); line-height:1.55;"></div>
       <div id="redeem-actions" class="modal-actions"></div>
     </div>
   </div>
@@ -1174,6 +1201,7 @@
   <script>
     const STORAGE_KEY = 'kaoyan_discipline_pwa_v2';
     const THEME_KEY = 'kaoyan_discipline_theme';
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 118;
 
     const DEFAULT_DATA = {
       actions: [
@@ -1222,9 +1250,13 @@
     (function initTheme() {
       const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
       document.documentElement.setAttribute('data-theme', savedTheme);
+      const ring = document.getElementById('timer-ring-progress');
+      if (ring) {
+        ring.style.strokeDasharray = `${RING_CIRCUMFERENCE}`;
+        ring.style.strokeDashoffset = '0';
+      }
     })();
 
-    // Persona 5 风格斜向四边形色块横扫转场
     function triggerColorWipe(ev, color, onCovered) {
       const wipe = document.getElementById('color-wipe');
       if (!wipe || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -1235,7 +1267,7 @@
       const clickX = (ev && typeof ev.clientX === 'number' && ev.clientX > 0)
         ? Math.min(100, Math.max(0, Math.round((ev.clientX / window.innerWidth) * 100)))
         : 50;
-      const offset = Math.round((clickX - 50) * 0.25);
+      const offset = Math.round((clickX - 50) * 0.22);
 
       wipe.className = 'color-wipe';
       wipe.style.background = color;
@@ -1255,14 +1287,14 @@
         setTimeout(() => {
           wipe.className = 'color-wipe';
           wipe.style.clipPath = 'polygon(0% 100%, 0% 100%, 0% 100%, 0% 100%)';
-        }, 160);
-      }, 150);
+        }, 200);
+      }, 155);
     }
 
     function toggleTheme(ev) {
       const current = document.documentElement.getAttribute('data-theme') || 'dark';
       const next = current === 'dark' ? 'light' : 'dark';
-      const wipeColor = next === 'dark' ? '#0b101b' : '#dce4f0';
+      const wipeColor = next === 'dark' ? '#0b101b' : '#dfe7f2';
       triggerColorWipe(ev, wipeColor, () => {
         document.documentElement.setAttribute('data-theme', next);
         localStorage.setItem(THEME_KEY, next);
@@ -1340,7 +1372,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
     }
 
     // ==================== 计时器核心逻辑 ====================
@@ -1349,7 +1381,7 @@
       const action = state.actions.find(a => a.id === actionId);
       if (!action) return;
 
-      const wipeColor = action.mode === 'challenge' ? '#0088ff' : '#0891b2';
+      const wipeColor = action.mode === 'challenge' ? '#0077ff' : '#0891b2';
       triggerColorWipe(ev, wipeColor, () => {
         state.activeTimer = {
           kind: 'action',
@@ -1397,8 +1429,7 @@
     }
 
     function hideTimerOverlay() {
-      const el = document.getElementById('timer-overlay');
-      el.classList.remove('show');
+      document.getElementById('timer-overlay').classList.remove('show');
     }
 
     function updateTimerUI() {
@@ -1411,7 +1442,9 @@
 
       const elapsedSec = Math.floor((Date.now() - t.startTime) / 1000);
       const remainSec = t.durationSec - elapsedSec;
+      const progressRatio = Math.min(1, Math.max(0, remainSec / t.durationSec));
 
+      const ringEl = document.getElementById('timer-ring-progress');
       const badge = document.getElementById('timer-badge');
       const badgeText = document.getElementById('timer-badge-text');
       const titleEl = document.getElementById('timer-title');
@@ -1419,6 +1452,14 @@
       const clockEl = document.getElementById('timer-clock');
       const statusEl = document.getElementById('timer-status');
       const btnsEl = document.getElementById('timer-btns');
+
+      if (ringEl) {
+        const offset = remainSec < 0 ? 0 : RING_CIRCUMFERENCE * (1 - progressRatio);
+        ringEl.style.strokeDashoffset = `${offset}`;
+        ringEl.className = 'timer-ring-progress'
+          + (t.kind === 'reward' ? ' reward-stroke' : '')
+          + (remainSec < 0 ? ' overtime-stroke' : '');
+      }
 
       if (t.kind === 'action') {
         const action = state.actions.find(a => a.id === t.itemId);
@@ -1441,7 +1482,7 @@
           } else {
             clockEl.className = 'timer-clock mono';
             clockEl.textContent = '00:00';
-            statusEl.textContent = '专注时长已达标，可以进入关卡结算';
+            statusEl.textContent = '专注时长已达标，可以进入结算';
             btnsEl.innerHTML = `
               <button class="modal-btn btn-confirm" onclick="finishActionTimer(event)">进入三星结算</button>
             `;
@@ -1452,12 +1493,12 @@
             clockEl.className = 'timer-clock mono';
             clockEl.textContent = formatClock(remainSec);
             statusEl.textContent = elapsedSec >= minRequiredSec
-              ? '已达有效时长且未超时，结算可得 2 星效率加成'
-              : `至少达到一半时长（${Math.ceil(minRequiredSec / 60)} 分钟）才可解锁 2 星`;
+              ? '已达有效时长且未超时，可获 2 星加成'
+              : `满 ${Math.ceil(minRequiredSec / 60)} 分钟后解锁 2 星效率判定`;
           } else {
             clockEl.className = 'timer-clock mono overtime';
             clockEl.textContent = formatClock(remainSec);
-            statusEl.textContent = '已超过目标时间（本次无法获得效率二星）';
+            statusEl.textContent = '已超过目标时间（本次无效率二星）';
           }
           btnsEl.innerHTML = `
             <button class="modal-btn btn-confirm" onclick="finishActionTimer(event)">已完成，进入三星结算</button>
@@ -1478,14 +1519,14 @@
           clockEl.textContent = formatClock(remainSec);
           statusEl.textContent = '享受你的合法奖励时间';
           btnsEl.innerHTML = `
-            <button class="modal-btn btn-confirm" style="background:var(--violet);" onclick="finishRewardTimer(event)">我已收手，结束娱乐</button>
+            <button class="modal-btn btn-confirm" style="background:linear-gradient(135deg, var(--violet), #7c3aed);" onclick="finishRewardTimer(event)">我已收手，结束娱乐</button>
           `;
         } else {
           clockEl.className = 'timer-clock mono overtime';
           clockEl.textContent = formatClock(remainSec);
           statusEl.textContent = '娱乐时间已到，请立刻退出游戏';
           btnsEl.innerHTML = `
-            <button class="modal-btn btn-confirm" style="background:var(--emerald);" onclick="finishRewardTimer(event)">准时收手，返回学习</button>
+            <button class="modal-btn btn-confirm" style="background:linear-gradient(135deg, var(--emerald), #059669);" onclick="finishRewardTimer(event)">准时收手，返回学习</button>
             <button class="modal-btn btn-danger" onclick="overtimePenalty()">我超时了（诚实扣 25 分）</button>
           `;
         }
@@ -1675,11 +1716,11 @@
       if (reward.durationMin > 0) {
         actEl.innerHTML = `
           <button class="modal-btn btn-cancel" onclick="closeModals()">稍后再玩</button>
-          <button class="modal-btn btn-confirm" style="background:var(--violet);" onclick="startRewardTimer('${reward.id}', event)">开启 ${reward.durationMin} 分钟倒计时</button>
+          <button class="modal-btn btn-confirm" style="background:linear-gradient(135deg, var(--violet), #7c3aed);" onclick="startRewardTimer('${reward.id}', event)">开启 ${reward.durationMin} 分钟倒计时</button>
         `;
       } else {
         actEl.innerHTML = `
-          <button class="modal-btn btn-confirm" style="background:var(--violet);" onclick="closeModals()">开心享用</button>
+          <button class="modal-btn btn-confirm" style="background:linear-gradient(135deg, var(--violet), #7c3aed);" onclick="closeModals()">开心享用</button>
         `;
       }
       openModalById('modal-redeem');
@@ -1781,18 +1822,18 @@
         m.classList.remove('show');
         setTimeout(() => {
           if (!m.classList.contains('show')) m.style.display = 'none';
-        }, 160);
+        }, 200);
       });
     }
 
     function switchTab(name, btn, ev) {
       if (btn.classList.contains('active')) return;
       const tabColors = {
-        actions: '#0088ff',
+        actions: '#0077ff',
         store: '#7c3aed',
         ledger: '#d97706'
       };
-      triggerColorWipe(ev, tabColors[name] || '#0088ff', () => {
+      triggerColorWipe(ev, tabColors[name] || '#0077ff', () => {
         document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
         document.getElementById('view-' + name).classList.add('active');
         document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
