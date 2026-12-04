@@ -1,62 +1,67 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="考研自律" />
-  <title>考研自律 // TACTICAL &amp; PHANTOM V2</title>
+  <title>考研自律 // TACTICAL &amp; PHANTOM V3</title>
   <style>
-    :root {
-      --bg: #0b0d12;
-      --bg-grid: rgba(255, 255, 255, 0.032);
-      --surface: #131720;
-      --surface-2: #1a202c;
-      --surface-elevated: rgba(19, 23, 32, 0.94);
-      --text: #f3f5f8;
-      --subtext: #8c96a8;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.2);
+    :root,
+    [data-theme="dark"] {
+      --bg: #080a0f;
+      --bg-elevated-glow: rgba(35, 201, 255, 0.14);
+      --bg-secondary-glow: rgba(255, 184, 0, 0.08);
+      --bg-grid: rgba(255, 255, 255, 0.038);
+      --bg-stripe: rgba(255, 255, 255, 0.015);
+      --surface: #111622;
+      --surface-2: #182030;
+      --surface-elevated: rgba(14, 19, 29, 0.92);
+      --text: #f4f7fb;
+      --subtext: #8c98ad;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.22);
 
-      /* 战术高亮色（明日方舟冷峻 + Persona 高对比点缀） */
       --cyan: #23c9ff;
-      --cyan-dim: rgba(35, 201, 255, 0.14);
+      --cyan-dim: rgba(35, 201, 255, 0.15);
       --amber: #ffb800;
-      --amber-dim: rgba(255, 184, 0, 0.15);
+      --amber-dim: rgba(255, 184, 0, 0.16);
       --crimson: #ff3355;
-      --crimson-dim: rgba(255, 51, 85, 0.16);
+      --crimson-dim: rgba(255, 51, 85, 0.17);
       --violet: #b45cff;
-      --violet-dim: rgba(180, 92, 255, 0.16);
+      --violet-dim: rgba(180, 92, 255, 0.17);
       --emerald: #1fd18b;
-      --emerald-dim: rgba(31, 209, 139, 0.15);
+      --emerald-dim: rgba(31, 209, 139, 0.16);
 
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #eef1f6;
-        --bg-grid: rgba(15, 23, 42, 0.045);
-        --surface: #ffffff;
-        --surface-2: #f4f6fa;
-        --surface-elevated: rgba(255, 255, 255, 0.94);
-        --text: #12161f;
-        --subtext: #647084;
-        --border: rgba(18, 22, 31, 0.09);
-        --border-strong: rgba(18, 22, 31, 0.2);
-        --cyan: #0077e6;
-        --cyan-dim: rgba(0, 119, 230, 0.11);
-        --amber: #d98200;
-        --amber-dim: rgba(217, 130, 0, 0.12);
-        --crimson: #e01e45;
-        --crimson-dim: rgba(224, 30, 69, 0.11);
-        --violet: #8338ec;
-        --violet-dim: rgba(131, 56, 236, 0.11);
-        --emerald: #0fa968;
-        --emerald-dim: rgba(15, 169, 104, 0.12);
-      }
+    [data-theme="light"] {
+      --bg: #dfe5ee;
+      --bg-elevated-glow: rgba(0, 119, 230, 0.14);
+      --bg-secondary-glow: rgba(217, 130, 0, 0.1);
+      --bg-grid: rgba(15, 23, 42, 0.06);
+      --bg-stripe: rgba(15, 23, 42, 0.025);
+      --surface: #f8fafd;
+      --surface-2: #eaeff7;
+      --surface-elevated: rgba(248, 250, 253, 0.92);
+      --text: #0f1520;
+      --subtext: #556277;
+      --border: rgba(15, 21, 32, 0.12);
+      --border-strong: rgba(15, 21, 32, 0.24);
+
+      --cyan: #0072e5;
+      --cyan-dim: rgba(0, 114, 229, 0.12);
+      --amber: #d97706;
+      --amber-dim: rgba(217, 119, 6, 0.14);
+      --crimson: #dc2626;
+      --crimson-dim: rgba(220, 38, 38, 0.12);
+      --violet: #7c3aed;
+      --violet-dim: rgba(124, 58, 237, 0.12);
+      --emerald: #059669;
+      --emerald-dim: rgba(5, 150, 105, 0.12);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -78,14 +83,55 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
       background-color: var(--bg);
       background-image:
+        radial-gradient(circle at 15% 0%, var(--bg-elevated-glow), transparent 46%),
+        radial-gradient(circle at 90% 18%, var(--bg-secondary-glow), transparent 42%),
+        repeating-linear-gradient(-45deg, var(--bg-stripe) 0, var(--bg-stripe) 2px, transparent 2px, transparent 12px),
         linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
         linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
-      background-size: 24px 24px;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px, 26px 26px;
+      background-attachment: fixed;
       color: var(--text);
       padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(86px + env(safe-area-inset-bottom));
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
       min-height: 100dvh;
       overflow-x: hidden;
+      transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+    }
+
+    /* 战术背景角落水印装饰 */
+    .bg-watermark {
+      position: fixed;
+      right: -12px;
+      bottom: calc(84px + env(safe-area-inset-bottom));
+      font-size: 64px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      opacity: 0.032;
+      pointer-events: none;
+      z-index: 0;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      line-height: 0.9;
+      text-align: right;
+    }
+
+    /* 全屏颜色展开转场层 */
+    .color-wipe {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      pointer-events: none;
+      opacity: 0;
+      clip-path: circle(0px at 50% 50%);
+      will-change: clip-path, opacity;
+    }
+    .color-wipe.expanding {
+      opacity: 1;
+      transition: clip-path 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .color-wipe.fading {
+      opacity: 0;
+      transition: opacity 0.26s ease-out;
     }
 
     .mono {
@@ -114,6 +160,8 @@
 
     /* 顶部栏 */
     .header {
+      position: relative;
+      z-index: 1;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -131,7 +179,7 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--amber);
-      font-weight: 700;
+      font-weight: 800;
     }
     .header h1 {
       margin: 0;
@@ -139,7 +187,12 @@
       font-weight: 800;
       letter-spacing: -0.02em;
     }
-    .add-btn {
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon-btn {
       width: 40px;
       height: 40px;
       border-radius: 12px;
@@ -151,45 +204,46 @@
       justify-content: center;
       cursor: pointer;
       box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.28);
-      transition: transform 0.16s var(--ease-snap), background-color 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
+      transition: transform 0.15s var(--ease-snap), border-color 0.16s var(--ease-out), color 0.16s var(--ease-out);
     }
-    .add-btn:hover {
+    .icon-btn:hover {
       border-color: var(--cyan);
       color: var(--cyan);
     }
-    .add-btn:active {
-      transform: translate(2px, 2px) scale(0.96);
+    .icon-btn:active {
+      transform: translate(2px, 2px) scale(0.95);
       box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.28);
     }
-    .add-btn.purple-accent {
+    .icon-btn.purple-accent {
       background: var(--violet);
       border-color: transparent;
       color: #fff;
-      box-shadow: 4px 4px 0 rgba(180, 92, 255, 0.25);
+      box-shadow: 4px 4px 0 rgba(180, 92, 255, 0.28);
     }
 
     .container {
+      position: relative;
+      z-index: 1;
       padding: 6px 16px 24px;
       max-width: 620px;
       margin: 0 auto;
     }
 
-    /* 视图切换动画 */
     .view {
       display: none;
     }
     .view.active {
       display: block;
-      animation: viewIn 0.26s var(--ease-out);
+      animation: viewIn 0.28s var(--ease-out);
     }
     @keyframes viewIn {
       from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(10px) scale(0.99);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
 
@@ -200,1579 +254,14 @@
       padding: 20px 22px;
       color: #f8fafc;
       background:
-        radial-gradient(circle at 92% 14%, rgba(255, 184, 0, 0.22), transparent 45%),
-        linear-gradient(135deg, #101726 0%, #162238 58%, #0f2933 100%);
-      border: 1px solid rgba(35, 201, 255, 0.28);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34), 6px 6px 0 rgba(35, 201, 255, 0.14);
+        radial-gradient(circle at 92% 14%, rgba(255, 184, 0, 0.24), transparent 46%),
+        linear-gradient(135deg, #0f1728 0%, #16243d 55%, #0c2b36 100%);
+      border: 1px solid rgba(35, 201, 255, 0.34);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35), 6px 6px 0 rgba(35, 201, 255, 0.18);
       margin-bottom: 22px;
       overflow: hidden;
-      transition: transform 0.22s var(--ease-out), border-color 0.25s var(--ease-out), background 0.3s var(--ease-out);
     }
     .dashboard::before {
       content: "";
       position: absolute;
       top: 0;
-      left: 0;
-      width: 4px;
-      height: 100%;
-      background: linear-gradient(to bottom, var(--amber), var(--cyan));
-    }
-    .dashboard::after {
-      content: "SYS // ACTIVE";
-      position: absolute;
-      right: 14px;
-      bottom: 10px;
-      font-size: 9px;
-      letter-spacing: 0.18em;
-      color: rgba(255, 255, 255, 0.28);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      pointer-events: none;
-    }
-    .dashboard.overdrawn {
-      background:
-        radial-gradient(circle at 92% 14%, rgba(255, 184, 0, 0.2), transparent 45%),
-        linear-gradient(135deg, #2a0c14 0%, #3d111c 60%, #241016 100%);
-      border-color: rgba(255, 51, 85, 0.55);
-      box-shadow: 0 14px 32px rgba(255, 51, 85, 0.22), 6px 6px 0 rgba(255, 51, 85, 0.22);
-    }
-    .dashboard.overdrawn::before {
-      background: linear-gradient(to bottom, var(--crimson), var(--amber));
-    }
-    .dashboard.overdrawn::after {
-      content: "WARN // DEFICIT";
-      color: rgba(255, 120, 140, 0.45);
-    }
-
-    .dash-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-    .dash-label {
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      color: rgba(248, 250, 252, 0.72);
-      font-weight: 600;
-    }
-    .dash-points {
-      font-size: 48px;
-      font-weight: 800;
-      line-height: 1.05;
-      margin-top: 6px;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.03em;
-      text-shadow: 0 2px 14px rgba(35, 201, 255, 0.25);
-    }
-    .dash-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-    }
-    .streak-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 184, 0, 0.16);
-      border: 1px solid rgba(255, 184, 0, 0.36);
-      color: #ffd454;
-      padding: 5px 11px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-    .today-net {
-      font-size: 12px;
-      color: rgba(248, 250, 252, 0.78);
-      font-variant-numeric: tabular-nums;
-    }
-    .overdraw-alert {
-      margin-top: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 51, 85, 0.22);
-      border: 1px solid rgba(255, 51, 85, 0.42);
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #ffd2da;
-    }
-
-    .store-banner {
-      position: relative;
-      border-radius: 18px;
-      padding: 20px 22px;
-      color: #fff;
-      background:
-        radial-gradient(circle at 88% 20%, rgba(35, 201, 255, 0.22), transparent 48%),
-        linear-gradient(135deg, #24143d 0%, #37195c 58%, #1d2347 100%);
-      border: 1px solid rgba(180, 92, 255, 0.38);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28), 6px 6px 0 rgba(180, 92, 255, 0.16);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 22px;
-    }
-    .store-banner-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #e4c1ff;
-    }
-
-    /* 分区标题 */
-    .section-title {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin: 18px 2px 9px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .section-title-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-    .section-title.pos { color: var(--emerald); }
-    .section-title.neg { color: var(--crimson); }
-    .section-title.neutral { color: var(--subtext); }
-
-    /* 卡片列表与行 */
-    .card-list {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
-    }
-    .row {
-      position: relative;
-      display: flex;
-      align-items: center;
-      padding: 14px 15px;
-      gap: 13px;
-      border-bottom: 1px solid var(--border);
-      transition: background-color 0.16s var(--ease-out);
-    }
-    .row:last-child { border-bottom: none; }
-    .row:hover { background: var(--surface-2); }
-
-    .row-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      border: 1px solid transparent;
-    }
-    .bg-cyan {
-      background: var(--cyan-dim);
-      color: var(--cyan);
-      border-color: rgba(35, 201, 255, 0.24);
-    }
-    .bg-crimson {
-      background: var(--crimson-dim);
-      color: var(--crimson);
-      border-color: rgba(255, 51, 85, 0.24);
-    }
-    .bg-violet {
-      background: var(--violet-dim);
-      color: var(--violet);
-      border-color: rgba(180, 92, 255, 0.24);
-    }
-
-    .row-info { flex: 1; min-width: 0; }
-    .row-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 5px;
-      word-break: break-word;
-      letter-spacing: -0.01em;
-    }
-    .row-sub {
-      font-size: 12px;
-      color: var(--subtext);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-    .tag {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
-    .pts-pos { color: var(--emerald); font-weight: 700; font-variant-numeric: tabular-nums; }
-    .pts-neg { color: var(--crimson); font-weight: 700; font-variant-numeric: tabular-nums; }
-    .pts-cost { color: var(--amber); font-weight: 700; font-variant-numeric: tabular-nums; }
-    .pts-reward { color: var(--violet); font-weight: 700; font-variant-numeric: tabular-nums; }
-
-    /* Persona 风格锐利动作按钮 */
-    .action-btn {
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #fff;
-      cursor: pointer;
-      flex-shrink: 0;
-      letter-spacing: 0.02em;
-      transition: transform 0.14s var(--ease-snap), filter 0.16s var(--ease-out), box-shadow 0.16s var(--ease-out);
-    }
-    .action-btn:hover { filter: brightness(1.08); }
-    .action-btn:active {
-      transform: translate(1.5px, 1.5px) scale(0.95);
-    }
-    .btn-cyan {
-      background: linear-gradient(135deg, var(--cyan), #0095ff);
-      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.28);
-    }
-    .btn-crimson {
-      background: linear-gradient(135deg, var(--crimson), #c9183c);
-      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.28);
-    }
-    .btn-violet {
-      background: linear-gradient(135deg, var(--violet), #7c3aed);
-      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.28);
-    }
-    .btn-disabled {
-      background: var(--surface-2);
-      color: var(--subtext);
-      border: 1px solid var(--border);
-      opacity: 0.65;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
-    .btn-disabled:active { transform: none; }
-
-    .del-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: none;
-      background: transparent;
-      color: var(--subtext);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background-color 0.15s var(--ease-out), color 0.15s var(--ease-out);
-    }
-    .del-btn:hover {
-      background: var(--crimson-dim);
-      color: var(--crimson);
-    }
-
-    /* 底部导航栏 */
-    .tab-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--surface-elevated);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      border-top: 1px solid var(--border);
-      display: flex;
-      padding-top: 8px;
-      padding-bottom: calc(8px + env(safe-area-inset-bottom));
-      z-index: 100;
-    }
-    .tab-item {
-      position: relative;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      background: none;
-      border: none;
-      color: var(--subtext);
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 4px 0;
-      transition: color 0.18s var(--ease-out), transform 0.15s var(--ease-snap);
-    }
-    .tab-item:active { transform: scale(0.94); }
-    .tab-item.active { color: var(--cyan); }
-    .tab-item.active::after {
-      content: "";
-      position: absolute;
-      top: -8px;
-      width: 26px;
-      height: 3px;
-      border-radius: 0 0 4px 4px;
-      background: var(--amber);
-      box-shadow: 0 0 10px var(--amber);
-    }
-
-    /* 通用弹窗 */
-    .modal-mask {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 8, 14, 0.72);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 200;
-      padding: 20px;
-      opacity: 0;
-      transition: opacity 0.2s var(--ease-out);
-    }
-    .modal-mask.show {
-      display: flex;
-      opacity: 1;
-    }
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      width: 100%;
-      max-width: 390px;
-      max-height: 88vh;
-      overflow-y: auto;
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), 6px 6px 0 rgba(35, 201, 255, 0.14);
-      transform: translateY(14px) scale(0.97);
-      transition: transform 0.24s var(--ease-snap);
-    }
-    .modal-mask.show .modal {
-      transform: translateY(0) scale(1);
-    }
-    .modal h2 {
-      margin: 0 0 14px;
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-    .form-group { margin-bottom: 13px; }
-    .form-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--subtext);
-      margin-bottom: 5px;
-    }
-    .form-group input, .form-group select {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.16s var(--ease-out), box-shadow 0.16s var(--ease-out);
-    }
-    .form-group input:focus, .form-group select:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 3px var(--cyan-dim);
-    }
-    .form-row-3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-    }
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 18px;
-    }
-    .modal-btn {
-      flex: 1;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.14s var(--ease-snap), filter 0.16s var(--ease-out);
-    }
-    .modal-btn:active { transform: scale(0.96); }
-    .btn-cancel {
-      background: var(--surface-2);
-      color: var(--text);
-      border-color: var(--border);
-    }
-    .btn-confirm {
-      background: linear-gradient(135deg, var(--cyan), #0088ff);
-      color: #fff;
-    }
-    .btn-danger {
-      background: var(--crimson-dim);
-      color: var(--crimson);
-      border-color: rgba(255, 51, 85, 0.3);
-    }
-
-    /* 全屏专注/娱乐计时遮罩 */
-    .timer-overlay {
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(circle at 50% 22%, rgba(35, 201, 255, 0.12), transparent 55%),
-        var(--bg);
-      z-index: 250;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: calc(44px + env(safe-area-inset-top)) 24px calc(36px + env(safe-area-inset-bottom));
-      text-align: center;
-      opacity: 0;
-      transition: opacity 0.22s var(--ease-out);
-    }
-    .timer-overlay.show {
-      display: flex;
-      opacity: 1;
-    }
-    .timer-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      background: var(--cyan-dim);
-      color: var(--cyan);
-      border: 1px solid rgba(35, 201, 255, 0.3);
-    }
-    .timer-badge.reward-mode {
-      background: var(--violet-dim);
-      color: var(--violet);
-      border-color: rgba(180, 92, 255, 0.35);
-    }
-    .timer-title {
-      font-size: 25px;
-      font-weight: 800;
-      margin: 16px 0 6px;
-      letter-spacing: -0.02em;
-    }
-    .timer-sub {
-      font-size: 13px;
-      color: var(--subtext);
-      line-height: 1.55;
-      max-width: 320px;
-      margin: 0 auto;
-    }
-    .timer-clock {
-      font-size: 74px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.04em;
-      margin: 18px 0;
-      text-shadow: 0 0 28px rgba(35, 201, 255, 0.22);
-    }
-    .timer-clock.overtime {
-      color: var(--crimson);
-      text-shadow: 0 0 28px rgba(255, 51, 85, 0.28);
-    }
-    .timer-status {
-      font-size: 13px;
-      color: var(--subtext);
-      min-height: 22px;
-      max-width: 320px;
-      line-height: 1.5;
-    }
-    .timer-btn-group {
-      width: 100%;
-      max-width: 340px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    /* 三星结算面板 */
-    .star-display {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 10px 0 6px;
-    }
-    .star-slot {
-      width: 34px;
-      height: 34px;
-      color: var(--border-strong);
-      transition: transform 0.2s var(--ease-snap), color 0.2s var(--ease-out);
-    }
-    .star-slot.lit {
-      color: var(--amber);
-      transform: scale(1.1);
-      filter: drop-shadow(0 0 8px rgba(255, 184, 0, 0.45));
-    }
-    .star-pts-preview {
-      text-align: center;
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--emerald);
-      margin-bottom: 16px;
-      font-variant-numeric: tabular-nums;
-    }
-    .star-option {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      padding: 12px 13px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
-      cursor: pointer;
-      transition: border-color 0.16s var(--ease-out), background-color 0.16s var(--ease-out);
-    }
-    .star-option:hover:not(.locked) {
-      border-color: var(--cyan);
-    }
-    .star-option.locked {
-      opacity: 0.52;
-      cursor: not-allowed;
-    }
-    .star-option input {
-      width: 19px;
-      height: 19px;
-      margin-top: 2px;
-      accent-color: var(--cyan);
-      flex-shrink: 0;
-    }
-    .star-opt-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
-    .star-opt-desc { font-size: 12px; color: var(--subtext); line-height: 1.45; }
-
-    .empty-state {
-      text-align: center;
-      padding: 44px 20px;
-      color: var(--subtext);
-      font-size: 13px;
-      line-height: 1.65;
-    }
-    .toast {
-      position: fixed;
-      top: calc(16px + env(safe-area-inset-top));
-      left: 50%;
-      transform: translateX(-50%) translateY(-90px);
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-left: 3px solid var(--amber);
-      color: var(--text);
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-      z-index: 300;
-      transition: transform 0.26s var(--ease-snap);
-      pointer-events: none;
-      white-space: nowrap;
-    }
-    .toast.show { transform: translateX(-50%) translateY(0); }
-  </style>
-</head>
-<body>
-
-  <!-- 统一几何 SVG 图标库 -->
-  <svg aria-hidden="true" style="position:fixed;width:0;height:0;overflow:hidden;">
-    <defs>
-      <g id="ic-plus" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-        <line x1="12" y1="5" x2="12" y2="19" />
-        <line x1="5" y1="12" x2="19" y2="12" />
-      </g>
-      <g id="ic-close" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-        <line x1="6" y1="6" x2="18" y2="18" />
-        <line x1="18" y1="6" x2="6" y2="18" />
-      </g>
-      <g id="ic-bolt" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2" />
-      </g>
-      <g id="ic-gamepad" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="2" y="6" width="20" height="12" rx="4" />
-        <line x1="8" y1="10" x2="8" y2="14" />
-        <line x1="6" y1="12" x2="10" y2="12" />
-        <circle cx="15.5" cy="11" r="1" fill="currentColor" stroke="none" />
-        <circle cx="17.5" cy="13" r="1" fill="currentColor" stroke="none" />
-      </g>
-      <g id="ic-ledger" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="5" y="3" width="14" height="18" rx="2" />
-        <line x1="9" y1="8" x2="15" y2="8" />
-        <line x1="9" y1="12" x2="15" y2="12" />
-        <line x1="9" y1="16" x2="12.5" y2="16" />
-      </g>
-      <g id="ic-target" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="8" />
-        <circle cx="12" cy="12" r="4" />
-        <line x1="12" y1="2" x2="12" y2="5" />
-        <line x1="12" y1="19" x2="12" y2="22" />
-        <line x1="2" y1="12" x2="5" y2="12" />
-        <line x1="19" y1="12" x2="22" y2="12" />
-      </g>
-      <g id="ic-timer" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="13" r="8" />
-        <line x1="12" y1="9" x2="12" y2="13" />
-        <line x1="12" y1="13" x2="15" y2="15" />
-        <line x1="9.5" y1="2.5" x2="14.5" y2="2.5" />
-      </g>
-      <g id="ic-alert" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 3L2.5 20h19L12 3z" />
-        <line x1="12" y1="9" x2="12" y2="14" />
-        <circle cx="12" cy="17.2" r="1" fill="currentColor" stroke="none" />
-      </g>
-      <g id="ic-crown" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 18l2-10 5 4 2-6 2 6 5-4 2 10H3z" />
-        <line x1="3" y1="20.5" x2="21" y2="20.5" />
-      </g>
-      <g id="ic-flame" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 3c2.5 3.2 5 5.4 5 9a5 5 0 0 1-10 0c0-2.4 1.3-4.3 2.5-5.6.2 1.6 1 2.4 2 2.4.5-1.8.3-4.2.5-6.2z" />
-      </g>
-      <g id="ic-star-shape" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
-        <polygon points="12 2.8 14.85 8.6 21.25 9.52 16.62 14.02 17.72 20.38 12 17.38 6.28 20.38 7.38 14.02 2.75 9.52 9.15 8.6 12 2.8" />
-      </g>
-    </defs>
-  </svg>
-
-  <div id="toast" class="toast"></div>
-
-  <!-- Tab 1: 每日行动 -->
-  <div id="view-actions" class="view active">
-    <div class="header">
-      <div class="header-left">
-        <span class="header-tag mono">OPS // DAILY PROTOCOL</span>
-        <h1>每日行动</h1>
-      </div>
-      <button class="add-btn" onclick="openAddActionModal()" title="新增行动项">
-        <svg class="svg-icon"><use href="#ic-plus"></use></svg>
-      </button>
-    </div>
-    <div class="container">
-      <div id="dashboard" class="dashboard"></div>
-
-      <div class="section-title pos">
-        <span class="section-title-left">
-          <svg class="svg-icon-sm"><use href="#ic-target"></use></svg>
-          <span>正向关卡 // 计时与三星结算</span>
-        </span>
-      </div>
-      <div id="positive-list" class="card-list"></div>
-
-      <div class="section-title neg">
-        <span class="section-title-left">
-          <svg class="svg-icon-sm"><use href="#ic-alert"></use></svg>
-          <span>破戒红线 // 直接扣分</span>
-        </span>
-      </div>
-      <div id="penalty-list" class="card-list"></div>
-    </div>
-  </div>
-
-  <!-- Tab 2: 游戏特权商店 -->
-  <div id="view-store" class="view">
-    <div class="header">
-      <div class="header-left">
-        <span class="header-tag mono">REWARD // ARMORY</span>
-        <h1>特权商店</h1>
-      </div>
-      <button class="add-btn purple-accent" onclick="openAddRewardModal()" title="新增特权奖励">
-        <svg class="svg-icon"><use href="#ic-plus"></use></svg>
-      </button>
-    </div>
-    <div class="container">
-      <div class="store-banner">
-        <div>
-          <div style="font-size:12px; opacity:0.8; letter-spacing:0.06em;">当前可用余额</div>
-          <div id="store-balance" class="mono" style="font-size:34px; font-weight:800; margin-top:4px;">0 分</div>
-        </div>
-        <div class="store-banner-badge">
-          <svg class="svg-icon-lg"><use href="#ic-crown"></use></svg>
-        </div>
-      </div>
-
-      <div class="section-title neutral">
-        <span class="section-title-left">
-          <svg class="svg-icon-sm"><use href="#ic-gamepad"></use></svg>
-          <span>可兑换特权</span>
-        </span>
-      </div>
-      <div id="reward-list" class="card-list"></div>
-    </div>
-  </div>
-
-  <!-- Tab 3: 账本与复盘 -->
-  <div id="view-ledger" class="view">
-    <div class="header">
-      <div class="header-left">
-        <span class="header-tag mono">LOG // REVIEW</span>
-        <h1>账本复盘</h1>
-      </div>
-    </div>
-    <div class="container">
-      <div id="ledger-container"></div>
-    </div>
-  </div>
-
-  <!-- 底部导航栏 -->
-  <nav class="tab-bar">
-    <button class="tab-item active" onclick="switchTab('actions', this)">
-      <svg class="svg-icon"><use href="#ic-bolt"></use></svg>
-      <span>每日行动</span>
-    </button>
-    <button class="tab-item" onclick="switchTab('store', this)">
-      <svg class="svg-icon"><use href="#ic-gamepad"></use></svg>
-      <span>特权商店</span>
-    </button>
-    <button class="tab-item" onclick="switchTab('ledger', this)">
-      <svg class="svg-icon"><use href="#ic-ledger"></use></svg>
-      <span>账本复盘</span>
-    </button>
-  </nav>
-
-  <!-- 全屏计时器界面 -->
-  <div id="timer-overlay" class="timer-overlay">
-    <div>
-      <span id="timer-badge" class="timer-badge">
-        <svg class="svg-icon-sm"><use href="#ic-timer"></use></svg>
-        <span id="timer-badge-text">专注执行中</span>
-      </span>
-      <div id="timer-title" class="timer-title">任务名称</div>
-      <div id="timer-sub" class="timer-sub">可放心锁屏专注，计时基于真实时间持续运行</div>
-    </div>
-
-    <div>
-      <div id="timer-clock" class="timer-clock mono">00:00</div>
-      <div id="timer-status" class="timer-status"></div>
-    </div>
-
-    <div id="timer-btns" class="timer-btn-group"></div>
-  </div>
-
-  <!-- 三星关卡结算弹窗 -->
-  <div id="modal-settle" class="modal-mask">
-    <div class="modal">
-      <h2 id="settle-title" style="text-align:center; margin-bottom:4px;">关卡结算</h2>
-      <div id="settle-time-info" class="mono" style="text-align:center; font-size:12px; color:var(--subtext); margin-bottom:8px;"></div>
-      <div id="settle-stars" class="star-display"></div>
-      <div id="settle-pts" class="star-pts-preview mono">+10 分</div>
-
-      <div id="settle-options"></div>
-
-      <div class="modal-actions">
-        <button class="modal-btn btn-cancel" onclick="cancelSettlement()">放弃</button>
-        <button class="modal-btn btn-confirm" onclick="confirmSettlement()">确认入账</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 新增行动弹窗 -->
-  <div id="modal-action" class="modal-mask">
-    <div class="modal">
-      <h2>新增行动项</h2>
-      <div class="form-group">
-        <label>类型</label>
-        <select id="action-type" onchange="toggleActionFormFields()">
-          <option value="positive">正向关卡（计时 + 三星制）</option>
-          <option value="penalty">破戒红线（直接扣分）</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>项目名称</label>
-        <input id="action-title" type="text" placeholder="例如：专业课真题刷题" />
-      </div>
-
-      <div id="positive-fields">
-        <div class="form-group">
-          <label>计时模式</label>
-          <select id="action-mode">
-            <option value="countdown">专注倒计时（走完时间才可结算）</option>
-            <option value="challenge">限时挑战（达标时长内且未超时自动得二星）</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>目标时长（分钟）</label>
-          <input id="action-duration" type="number" value="30" min="1" />
-        </div>
-        <div class="form-group">
-          <label>三星分值设置（1星 / 2星 / 3星）</label>
-          <div class="form-row-3">
-            <input id="action-p1" type="number" value="10" placeholder="1星" />
-            <input id="action-p2" type="number" value="20" placeholder="2星" />
-            <input id="action-p3" type="number" value="30" placeholder="3星" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label>三星完美条件（选填）</label>
-          <input id="action-s3" type="text" placeholder="例如：完成错题整理与复盘" />
-        </div>
-      </div>
-
-      <div id="penalty-fields" style="display:none;">
-        <div class="form-group">
-          <label>扣除分值（填正整数）</label>
-          <input id="action-penalty-pts" type="number" value="30" min="1" />
-        </div>
-      </div>
-
-      <div class="modal-actions">
-        <button class="modal-btn btn-cancel" onclick="closeModals()">取消</button>
-        <button class="modal-btn btn-confirm" onclick="saveNewAction()">保存</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 新增奖励弹窗 -->
-  <div id="modal-reward" class="modal-mask">
-    <div class="modal">
-      <h2>新增特权奖励</h2>
-      <div class="form-group">
-        <label>奖励名称</label>
-        <input id="reward-title" type="text" placeholder="例如：看一集动漫" />
-      </div>
-      <div class="form-group">
-        <label>所需积分</label>
-        <input id="reward-cost" type="number" value="40" min="1" />
-      </div>
-      <div class="form-group">
-        <label>限时分钟数（填 0 表示无倒计时）</label>
-        <input id="reward-duration" type="number" value="30" min="0" />
-      </div>
-      <div class="form-group">
-        <label>提示语（选填）</label>
-        <input id="reward-hint" type="text" placeholder="例如：看完立刻关掉手机" />
-      </div>
-      <div class="modal-actions">
-        <button class="modal-btn btn-cancel" onclick="closeModals()">取消</button>
-        <button class="modal-btn btn-confirm" style="background: var(--violet);" onclick="saveNewReward()">保存</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 兑换成功弹窗 -->
-  <div id="modal-redeem" class="modal-mask">
-    <div class="modal">
-      <h2>已获得合法娱乐特权</h2>
-      <p id="redeem-msg" style="font-size:15px; line-height:1.6; margin:0 0 12px;"></p>
-      <div id="redeem-hint" style="background:var(--surface-2); border:1px solid var(--border); padding:12px; border-radius:11px; font-size:13px; color:var(--subtext); line-height:1.55;"></div>
-      <div id="redeem-actions" class="modal-actions"></div>
-    </div>
-  </div>
-
-  <script>
-    const STORAGE_KEY = 'kaoyan_discipline_pwa_v2';
-
-    const DEFAULT_DATA = {
-      actions: [
-        {
-          id: 'a1', title: '背诵英语单词', type: 'positive', iconType: 'target',
-          mode: 'challenge', durationMin: 30,
-          starPoints: [10, 15, 25],
-          starDesc: ['背完今日目标词数', '至少达到目标时长一半（15 分钟）且 30 分钟内完成（系统自动判定）', '完成今日新词与旧词复习']
-        },
-        {
-          id: 'a2', title: '考研深度专注', type: 'positive', iconType: 'timer',
-          mode: 'countdown', durationMin: 60,
-          starPoints: [15, 25, 35],
-          starDesc: ['坚持走完 60 分钟专注', '全程未看手机 / 未分心', '攻克了一个难点或完成复盘笔记']
-        },
-        {
-          id: 'a3', title: '锻炼身体', type: 'positive', iconType: 'bolt',
-          mode: 'countdown', durationMin: 30,
-          starPoints: [10, 20, 25],
-          starDesc: ['坚持运动满 30 分钟', '心率达标 / 完成既定训练组数', '运动后完成了拉伸放松']
-        },
-        {
-          id: 'a4', title: '思维能力锻炼', type: 'positive', iconType: 'ledger',
-          mode: 'countdown', durationMin: 30,
-          starPoints: [10, 15, 20],
-          starDesc: ['完成 30 分钟深度阅读或思考', '输出了文字笔记或思维导图', '提炼出一条可落地的复盘结论']
-        },
-        { id: 'p1', title: '未兑换偷玩游戏', points: -50, type: 'penalty', iconType: 'gamepad' },
-        { id: 'p2', title: '手游清日常超时', points: -25, type: 'penalty', iconType: 'timer' },
-        { id: 'p3', title: '端游上头多打一局', points: -80, type: 'penalty', iconType: 'flame' }
-      ],
-      rewards: [
-        { id: 'r1', title: '手游清日常（鸣潮/明日方舟）', cost: 20, durationMin: 20, hint: '清完体力立刻下线，不要刷社区攻略。', iconType: 'gamepad' },
-        { id: 'r2', title: 'Dota / 英雄联盟 匹配 1 局', cost: 60, durationMin: 45, hint: '本局结束无论输赢请立刻退出客户端。', iconType: 'bolt' },
-        { id: 'r3', title: '周末无罪恶感畅玩 2 小时', cost: 150, durationMin: 120, hint: '尽情享受合法娱乐时间，到点收心。', iconType: 'crown' },
-        { id: 'r4', title: '买杯喜欢喝的饮料 / 零食', cost: 40, durationMin: 0, hint: '奖励辛苦学习的自己，开心享用吧。', iconType: 'target' }
-      ],
-      logs: [],
-      activeTimer: null
-    };
-
-    let state = loadState();
-    let timerInterval = null;
-    let pendingSettlement = null;
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_DATA));
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderAll();
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    function getIconHref(iconType, fallback = 'target') {
-      const allowed = ['plus', 'close', 'bolt', 'gamepad', 'ledger', 'target', 'timer', 'alert', 'crown', 'flame'];
-      const key = allowed.includes(iconType) ? iconType : fallback;
-      return `#ic-${key}`;
-    }
-
-    function renderSvg(iconType, cls = 'svg-icon', fallback = 'target') {
-      return `<svg class="${cls}"><use href="${getIconHref(iconType, fallback)}"></use></svg>`;
-    }
-
-    function getDayKey(ts) {
-      const d = new Date(ts);
-      return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
-    }
-
-    function getTotalPoints() {
-      return state.logs.reduce((sum, l) => sum + l.delta, 0);
-    }
-
-    function getTodayNetPoints() {
-      const todayKey = getDayKey(Date.now());
-      return state.logs.filter(l => getDayKey(l.ts) === todayKey).reduce((sum, l) => sum + l.delta, 0);
-    }
-
-    function getStreakDays() {
-      const posDays = new Set(state.logs.filter(l => l.type === 'positive').map(l => getDayKey(l.ts)));
-      if (posDays.size === 0) return 0;
-      const d = new Date();
-      d.setHours(0, 0, 0, 0);
-      if (!posDays.has(getDayKey(d.getTime()))) {
-        d.setDate(d.getDate() - 1);
-        if (!posDays.has(getDayKey(d.getTime()))) return 0;
-      }
-      let streak = 0;
-      while (posDays.has(getDayKey(d.getTime()))) {
-        streak++;
-        d.setDate(d.getDate() - 1);
-      }
-      return streak;
-    }
-
-    function getTodayTriggerCount(itemId) {
-      const todayKey = getDayKey(Date.now());
-      return state.logs.filter(l => l.itemId === itemId && getDayKey(l.ts) === todayKey).length;
-    }
-
-    let toastTimer;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
-    }
-
-    // ==================== 计时器核心逻辑 ====================
-
-    function startActionTimer(actionId) {
-      const action = state.actions.find(a => a.id === actionId);
-      if (!action) return;
-      state.activeTimer = {
-        kind: 'action',
-        itemId: action.id,
-        startTime: Date.now(),
-        durationSec: (action.durationMin || 30) * 60
-      };
-      saveState();
-      openTimerOverlay();
-    }
-
-    function startRewardTimer(rewardId) {
-      closeModals();
-      const reward = state.rewards.find(r => r.id === rewardId);
-      if (!reward || !reward.durationMin) return;
-      state.activeTimer = {
-        kind: 'reward',
-        itemId: reward.id,
-        startTime: Date.now(),
-        durationSec: reward.durationMin * 60
-      };
-      saveState();
-      openTimerOverlay();
-    }
-
-    function formatClock(sec) {
-      const abs = Math.max(0, Math.floor(Math.abs(sec)));
-      const m = String(Math.floor(abs / 60)).padStart(2, '0');
-      const s = String(abs % 60).padStart(2, '0');
-      return (sec < 0 ? '+' : '') + `${m}:${s}`;
-    }
-
-    function openTimerOverlay() {
-      if (!state.activeTimer) return;
-      const el = document.getElementById('timer-overlay');
-      el.style.display = 'flex';
-      requestAnimationFrame(() => el.classList.add('show'));
-      updateTimerUI();
-      clearInterval(timerInterval);
-      timerInterval = setInterval(updateTimerUI, 1000);
-    }
-
-    function hideTimerOverlay() {
-      const el = document.getElementById('timer-overlay');
-      el.classList.remove('show');
-      setTimeout(() => {
-        if (!state.activeTimer) el.style.display = 'none';
-      }, 220);
-    }
-
-    function updateTimerUI() {
-      const t = state.activeTimer;
-      if (!t) {
-        clearInterval(timerInterval);
-        hideTimerOverlay();
-        return;
-      }
-
-      const elapsedSec = Math.floor((Date.now() - t.startTime) / 1000);
-      const remainSec = t.durationSec - elapsedSec;
-
-      const badge = document.getElementById('timer-badge');
-      const badgeText = document.getElementById('timer-badge-text');
-      const titleEl = document.getElementById('timer-title');
-      const subEl = document.getElementById('timer-sub');
-      const clockEl = document.getElementById('timer-clock');
-      const statusEl = document.getElementById('timer-status');
-      const btnsEl = document.getElementById('timer-btns');
-
-      if (t.kind === 'action') {
-        const action = state.actions.find(a => a.id === t.itemId);
-        if (!action) { abandonTimer(true); return; }
-
-        badge.className = 'timer-badge';
-        badgeText.textContent = action.mode === 'challenge' ? '限时挑战模式' : '专注倒计时模式';
-        titleEl.textContent = action.title;
-        subEl.textContent = '可放心锁屏专注，计时基于真实时间持续运行';
-
-        if (action.mode === 'countdown') {
-          if (remainSec > 0) {
-            clockEl.className = 'timer-clock mono';
-            clockEl.textContent = formatClock(remainSec);
-            statusEl.textContent = '倒计时走完后解锁三星结算';
-            btnsEl.innerHTML = `
-              <button class="modal-btn btn-disabled" disabled>倒计时进行中...</button>
-              <button class="modal-btn btn-danger" onclick="abandonTimer()">放弃本次（不计分）</button>
-            `;
-          } else {
-            clockEl.className = 'timer-clock mono';
-            clockEl.textContent = '00:00';
-            statusEl.textContent = '专注时长已达标，可以进入关卡结算';
-            btnsEl.innerHTML = `
-              <button class="modal-btn btn-confirm" onclick="finishActionTimer()">进入三星结算</button>
-            `;
-          }
-        } else {
-          const minRequiredSec = Math.floor(t.durationSec * 0.5);
-          if (remainSec >= 0) {
-            clockEl.className = 'timer-clock mono';
-            clockEl.textContent = formatClock(remainSec);
-            statusEl.textContent = elapsedSec >= minRequiredSec
-              ? '已达有效时长且未超时，结算可得 2 星效率加成'
-              : `至少达到一半时长（${Math.ceil(minRequiredSec / 60)} 分钟）才可解锁 2 星`;
-          } else {
-            clockEl.className = 'timer-clock mono overtime';
-            clockEl.textContent = formatClock(remainSec);
-            statusEl.textContent = '已超过目标时间（本次无法获得效率二星）';
-          }
-          btnsEl.innerHTML = `
-            <button class="modal-btn btn-confirm" onclick="finishActionTimer()">已完成，进入三星结算</button>
-            <button class="modal-btn btn-danger" onclick="abandonTimer()">放弃本次（不计分）</button>
-          `;
-        }
-      } else {
-        const reward = state.rewards.find(r => r.id === t.itemId);
-        if (!reward) { abandonTimer(true); return; }
-
-        badge.className = 'timer-badge reward-mode';
-        badgeText.textContent = '合法娱乐倒计时';
-        titleEl.textContent = reward.title;
-        subEl.textContent = reward.hint || '到点请立刻收手，回归学习';
-
-        if (remainSec > 0) {
-          clockEl.className = 'timer-clock mono';
-          clockEl.textContent = formatClock(remainSec);
-          statusEl.textContent = '享受你的合法奖励时间';
-          btnsEl.innerHTML = `
-            <button class="modal-btn btn-confirm" style="background:var(--violet);" onclick="finishRewardTimer()">我已收手，结束娱乐</button>
-          `;
-        } else {
-          clockEl.className = 'timer-clock mono overtime';
-          clockEl.textContent = formatClock(remainSec);
-          statusEl.textContent = '娱乐时间已到，请立刻退出游戏';
-          btnsEl.innerHTML = `
-            <button class="modal-btn btn-confirm" style="background:var(--emerald);" onclick="finishRewardTimer()">准时收手，返回学习</button>
-            <button class="modal-btn btn-danger" onclick="overtimePenalty()">我超时了（诚实扣 25 分）</button>
-          `;
-        }
-      }
-    }
-
-    function abandonTimer(silent = false) {
-      if (!silent && !confirm('确定放弃本次执行吗？放弃后不会获得积分。')) return;
-      state.activeTimer = null;
-      clearInterval(timerInterval);
-      hideTimerOverlay();
-      saveState();
-    }
-
-    function finishRewardTimer() {
-      state.activeTimer = null;
-      clearInterval(timerInterval);
-      hideTimerOverlay();
-      saveState();
-      showToast('干得漂亮，欢迎回到学习状态');
-    }
-
-    function overtimePenalty() {
-      state.activeTimer = null;
-      clearInterval(timerInterval);
-      hideTimerOverlay();
-      state.logs.unshift({
-        id: 'log_' + Date.now(),
-        itemId: 'overtime',
-        title: '游戏特权超时惩罚',
-        delta: -25,
-        ts: Date.now(),
-        type: 'penalty'
-      });
-      saveState();
-      showToast('超时已扣 25 分，立刻收心');
-    }
-
-    // ==================== 三星关卡结算逻辑 ====================
-
-    function finishActionTimer() {
-      const t = state.activeTimer;
-      if (!t) return;
-      const action = state.actions.find(a => a.id === t.itemId);
-      if (!action) return;
-
-      const elapsedSec = Math.floor((Date.now() - t.startTime) / 1000);
-      const minRequiredSec = Math.floor(t.durationSec * 0.5);
-      const withinTime = elapsedSec >= minRequiredSec && elapsedSec <= t.durationSec;
-
-      state.activeTimer = null;
-      clearInterval(timerInterval);
-      hideTimerOverlay();
-      saveState();
-
-      pendingSettlement = { action, elapsedSec, withinTime };
-      openSettlementModal();
-    }
-
-    function openSettlementModal() {
-      const { action, elapsedSec, withinTime } = pendingSettlement;
-      const mins = Math.max(1, Math.round(elapsedSec / 60));
-      document.getElementById('settle-title').textContent = action.title;
-      document.getElementById('settle-time-info').textContent = `ELAPSED // 约 ${mins} 分钟`;
-
-      const isChallenge = action.mode === 'challenge';
-      const s2Locked = isChallenge && !withinTime;
-      const s2Checked = isChallenge ? withinTime : true;
-
-      const optsHtml = `
-        <label class="star-option">
-          <input type="checkbox" id="chk-s1" checked disabled />
-          <div>
-            <div class="star-opt-title">1 星 // 保底通关</div>
-            <div class="star-opt-desc">${escapeHtml(action.starDesc[0])}</div>
-          </div>
-        </label>
-        <label class="star-option ${s2Locked ? 'locked' : ''}">
-          <input type="checkbox" id="chk-s2" ${s2Checked ? 'checked' : ''} ${isChallenge ? 'disabled' : ''} onchange="updateSettlementPreview()" />
-          <div>
-            <div class="star-opt-title">2 星 // 效率与质量进阶</div>
-            <div class="star-opt-desc">${escapeHtml(action.starDesc[1])}${s2Locked ? '（未达有效时长或已超时，未达成）' : ''}</div>
-          </div>
-        </label>
-        <label class="star-option">
-          <input type="checkbox" id="chk-s3" onchange="updateSettlementPreview()" />
-          <div>
-            <div class="star-opt-title">3 星 // 完美通关</div>
-            <div class="star-opt-desc">${escapeHtml(action.starDesc[2])}</div>
-          </div>
-        </label>
-      `;
-      document.getElementById('settle-options').innerHTML = optsHtml;
-      updateSettlementPreview();
-      openModalById('modal-settle');
-    }
-
-    function getCurrentStarCount() {
-      let stars = 1;
-      if (document.getElementById('chk-s2')?.checked) stars++;
-      if (document.getElementById('chk-s3')?.checked) stars++;
-      return stars;
-    }
-
-    function updateSettlementPreview() {
-      if (!pendingSettlement) return;
-      const stars = getCurrentStarCount();
-      const pts = pendingSettlement.action.starPoints[stars - 1];
-      const slots = [1, 2, 3].map(i =>
-        `<svg class="star-slot ${i <= stars ? 'lit' : ''}"><use href="#ic-star-shape"></use></svg>`
-      ).join('');
-      document.getElementById('settle-stars').innerHTML = slots;
-      document.getElementById('settle-pts').textContent = `+${pts} 分`;
-    }
-
-    function cancelSettlement() {
-      pendingSettlement = null;
-      closeModals();
-    }
-
-    function confirmSettlement() {
-      if (!pendingSettlement) return;
-      const { action } = pendingSettlement;
-      const stars = getCurrentStarCount();
-      const pts = action.starPoints[stars - 1];
-
-      state.logs.unshift({
-        id: 'log_' + Date.now() + Math.random().toString(36).slice(2, 5),
-        itemId: action.id,
-        title: `${action.title} [${stars}★]`,
-        delta: pts,
-        ts: Date.now(),
-        type: 'positive'
-      });
-
-      pendingSettlement = null;
-      closeModals();
-      saveState();
-      showToast(`${stars} 星结算完成，积分 +${pts}`);
-    }
-
-    // ==================== 常规操作 ====================
-
-    function triggerPenalty(id) {
-      const item = state.actions.find(a => a.id === id);
-      if (!item) return;
-      state.logs.unshift({
-        id: 'log_' + Date.now() + Math.random().toString(36).slice(2, 5),
-        itemId: item.id,
-        title: item.title,
-        delta: item.points,
-        ts: Date.now(),
-        type: 'penalty'
-      });
-      saveState();
-      showToast(`破戒扣分 ${item.points}`);
-    }
-
-    function deleteAction(id) {
-      if (!confirm('确定删除这个行动项吗？')) return;
-      state.actions = state.actions.filter(a => a.id !== id);
-      saveState();
-    }
-
-    function redeemReward(id) {
-      const reward = state.rewards.find(r => r.id === id);
-      if (!reward || getTotalPoints() < reward.cost) return;
-
-      state.logs.unshift({
-        id: 'log_' + Date.now() + Math.random().toString(36).slice(2, 5),
-        itemId: reward.id,
-        title: `兑换：${reward.title}`,
-        delta: -reward.cost,
-        ts: Date.now(),
-        type: 'reward'
-      });
-      saveState();
-
-      document.getElementById('redeem-msg').textContent = `已成功兑换「${reward.title}」，扣除 ${reward.cost} 分。`;
-      document.getElementById('redeem-hint').textContent = `提示：${reward.hint || '请合理控制娱乐时间'}`;
-
-      const actEl = document.getElementById('redeem-actions');
-      if (reward.durationMin > 0) {
-        actEl.innerHTML = `
-          <button class="modal-btn btn-cancel" onclick="closeModals()">稍后再玩</button>
-          <button class="modal-btn btn-confirm" style="background:var(--violet);" onclick="startRewardTimer('${reward.id}')">开启 ${reward.durationMin} 分钟倒计时</button>
-        `;
-      } else {
-        actEl.innerHTML = `
-          <button class="modal-btn btn-confirm" style="background:var(--violet);" onclick="closeModals()">开心享用</button>
-        `;
-      }
-      openModalById('modal-redeem');
-    }
-
-    function deleteReward(id) {
-      if (!confirm('确定删除这个奖励项吗？')) return;
-      state.rewards = state.rewards.filter(r => r.id !== id);
-      saveState();
-    }
-
-    function deleteLog(id) {
-      if (!confirm('删除此条记录将自动回滚对应积分，确定删除？')) return;
-      state.logs = state.logs.filter(l => l.id !== id);
-      saveState();
-      showToast('已撤销并回滚积分');
-    }
-
-    function openModalById(id) {
-      const mask = document.getElementById(id);
-      mask.style.display = 'flex';
-      requestAnimationFrame(() => mask.classList.add('show'));
-    }
-
-    function openAddActionModal() {
-      document.getElementById('action-title').value = '';
-      document.getElementById('action-type').value = 'positive';
-      toggleActionFormFields();
-      openModalById('modal-action');
-    }
-
-    function toggleActionFormFields() {
-      const isPos = document.getElementById('action-type').value === 'positive';
-      document.getElementById('positive-fields').style.display = isPos ? 'block' : 'none';
-      document.getElementById('penalty-fields').style.display = isPos ? 'none' : 'block';
-    }
-
-    function saveNewAction() {
-      const title = document.getElementById('action-title').value.trim();
-      const type = document.getElementById('action-type').value;
-      if (!title) return;
-
-      if (type === 'positive') {
-        const mode = document.getElementById('action-mode').value;
-        const durationMin = Math.max(1, parseInt(document.getElementById('action-duration').value, 10) || 30);
-        const p1 = Math.max(1, parseInt(document.getElementById('action-p1').value, 10) || 10);
-        const p2 = Math.max(p1, parseInt(document.getElementById('action-p2').value, 10) || 20);
-        const p3 = Math.max(p2, parseInt(document.getElementById('action-p3').value, 10) || 30);
-        const s3 = document.getElementById('action-s3').value.trim() || '高质量完成并做好复盘总结';
-        const halfMin = Math.ceil(durationMin * 0.5);
-
-        state.actions.push({
-          id: 'act_' + Date.now(),
-          title, type: 'positive', iconType: 'target',
-          mode, durationMin,
-          starPoints: [p1, p2, p3],
-          starDesc: [
-            `完成基本目标（${durationMin} 分钟）`,
-            mode === 'challenge' ? `至少达到 ${halfMin} 分钟且在 ${durationMin} 分钟内完成（自动判定）` : '全程专注未分心',
-            s3
-          ]
-        });
-      } else {
-        const pts = Math.max(1, parseInt(document.getElementById('action-penalty-pts').value, 10) || 30);
-        state.actions.push({
-          id: 'pen_' + Date.now(),
-          title, points: -pts, type: 'penalty', iconType: 'alert'
-        });
-      }
-      closeModals();
-      saveState();
-    }
-
-    function openAddRewardModal() {
-      document.getElementById('reward-title').value = '';
-      document.getElementById('reward-cost').value = '40';
-      document.getElementById('reward-duration').value = '30';
-      document.getElementById('reward-hint').value = '';
-      openModalById('modal-reward');
-    }
-
-    function saveNewReward() {
-      const title = document.getElementById('reward-title').value.trim();
-      const cost = Math.max(1, parseInt(document.getElementById('reward-cost').value, 10) || 20);
-      const durationMin = Math.max(0, parseInt(document.getElementById('reward-duration').value, 10) || 0);
-      const hint = document.getElementById('reward-hint').value.trim() || '请合理控制娱乐时间，到点收心。';
-      if (!title) return;
-
-      state.rewards.push({
-        id: 'rew_' + Date.now(),
-        title, cost, durationMin, hint, iconType: 'crown'
-      });
-      closeModals();
-      saveState();
-    }
-
-    function closeModals() {
-      document.querySelectorAll('.modal-mask').forEach(m => {
-        m.classList.remove('show');
-        setTimeout(() => {
-          if (!m.classList.contains('show')) m.style.display = 'none';
-        }, 200);
-      });
-    }
-
-    function switchTab(name, btn) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-' + name).classList.add('active');
-      document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function formatTime(ts) {
-      const d = new Date(ts);
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      const h = String(d.getHours()).padStart(2, '0');
-      const min = String(d.getMinutes()).padStart(2, '0');
-      return `${m}-${day} ${h}:${min}`;
-    }
-
-    function renderAll() {
-      const total = getTotalPoints();
-      const todayNet = getTodayNetPoints();
-      const streak = getStreakDays();
-      const isOverdrawn = total < 0;
-
-      const dashEl = document.getElementById('dashboard');
-      dashEl.className = 'dashboard' + (isOverdrawn ? ' overdrawn' : '');
-      dashEl.innerHTML = `
-        <div class="dash-top">
-          <div>
-            <div class="dash-label">当前可用积分</div>
-            <div class="dash-points mono">${total}</div>
-          </div>
-          <div class="dash-right">
-            <div class="streak-pill mono">
-              ${renderSvg('flame', 'svg-icon-sm', 'flame')}
-              <span>连续自律 ${streak} 天</span>
-            </div>
-            <div class="today-net mono">今日净赚 ${todayNet >= 0 ? '+' + todayNet : todayNet}</div>
-          </div>
-        </div>
-        ${isOverdrawn ? `
-          <div class="overdraw-alert">
-            ${renderSvg('alert', 'svg-icon-sm', 'alert')}
-            <span>积分透支，需优先完成学习偿还</span>
-          </div>
-        ` : ''}
-      `;
-
-      const posHtml = state.actions.filter(a => a.type === 'positive').map(a => {
-        const count = getTodayTriggerCount(a.id);
-        const modeTag = a.mode === 'challenge' ? `限时 ${a.durationMin}m` : `专注 ${a.durationMin}m`;
-        return `
-          <div class="row">
-            <div class="row-icon bg-cyan">${renderSvg(a.iconType, 'svg-icon', 'target')}</div>
-            <div class="row-info">
-              <div class="row-title">${escapeHtml(a.title)}</div>
-              <div class="row-sub">
-                <span class="tag">${modeTag}</span>
-                <span class="pts-pos">+${a.starPoints[0]}~${a.starPoints[2]} 分</span>
-                ${count > 0 ? `<span class="mono">今日 ${count} 次</span>` : ''}
-              </div>
-            </div>
-            <button class="action-btn btn-cyan" onclick="startActionTimer('${a.id}')">开始</button>
-            <button class="del-btn" onclick="deleteAction('${a.id}')" title="删除">
-              ${renderSvg('close', 'svg-icon-sm', 'close')}
-            </button>
-          </div>
-        `;
-      }).join('');
-      document.getElementById('positive-list').innerHTML = posHtml || '<div class="empty-state">暂无正向关卡</div>';
-
-      const negHtml = state.actions.filter(a => a.type === 'penalty').map(a => {
-        const count = getTodayTriggerCount(a.id);
-        return `
-          <div class="row">
-            <div class="row-icon bg-crimson">${renderSvg(a.iconType, 'svg-icon', 'alert')}</div>
-            <div class="row-info">
-              <div class="row-title">${escapeHtml(a.title)}</div>
-              <div class="row-sub">
-                <span class="pts-neg">${a.points} 分</span>
-                ${count > 0 ? `<span class="mono">今日 ${count} 次</span>` : ''}
-              </div>
-            </div>
-            <button class="action-btn btn-crimson" onclick="triggerPenalty('${a.id}')">扣分</button>
-            <button class="del-btn" onclick="deleteAction('${a.id}')" title="删除">
-              ${renderSvg('close', 'svg-icon-sm', 'close')}
-            </button>
-          </div>
-        `;
-      }).join('');
-      document.getElementById('penalty-list').innerHTML = negHtml || '<div class="empty-state">暂无破戒红线</div>';
-
-      document.getElementById('store-balance').textContent = `${total} 分`;
-      const rewardHtml = state.rewards.map(r => {
-        const canAfford = total >= r.cost;
-        return `
-          <div class="row">
-            <div class="row-icon bg-violet">${renderSvg(r.iconType, 'svg-icon', 'crown')}</div>
-            <div class="row-info">
-              <div class="row-title">${escapeHtml(r.title)}</div>
-              <div class="row-sub">
-                <span class="pts-cost">消耗 ${r.cost} 分</span>
-                ${r.durationMin > 0 ? `<span class="tag">限 ${r.durationMin} 分钟</span>` : ''}
-              </div>
-            </div>
-            <button class="action-btn ${canAfford ? 'btn-violet' : 'btn-disabled'}" ${canAfford ? '' : 'disabled'} onclick="redeemReward('${r.id}')">兑换</button>
-            <button class="del-btn" onclick="deleteReward('${r.id}')" title="删除">
-              ${renderSvg('close', 'svg-icon-sm', 'close')}
-            </button>
-          </div>
-        `;
-      }).join('');
-      document.getElementById('reward-list').innerHTML = rewardHtml || '<div class="empty-state">暂无奖励项</div>';
-
-      const ledgerEl = document.getElementById('ledger-container');
-      if (state.logs.length === 0) {
-        ledgerEl.innerHTML = '<div class="empty-state">暂无积分流水<br>完成计时关卡或兑换特权后将显示在这里</div>';
-      } else {
-        const rows = state.logs.map(l => {
-          const cls = l.type === 'positive' ? 'pts-pos' : (l.type === 'penalty' ? 'pts-neg' : 'pts-reward');
-          const sign = l.delta > 0 ? '+' : '';
-          return `
-            <div class="row">
-              <div class="row-info">
-                <div class="row-title">${escapeHtml(l.title)}</div>
-                <div class="row-sub mono">${formatTime(l.ts)}</div>
-              </div>
-              <div class="${cls} mono" style="font-size:16px;">${sign}${l.delta}</div>
-              <button class="del-btn" onclick="deleteLog('${l.id}')" title="撤销">
-                ${renderSvg('close', 'svg-icon-sm', 'close')}
-              </button>
-            </div>
-          `;
-        }).join('');
-        ledgerEl.innerHTML = `<div class="card-list">${rows}</div><p style="font-size:12px; color:var(--subtext); text-align:center; margin-top:12px;">点击右侧关闭按钮可撤销误操作并自动回滚积分</p>`;
-      }
-    }
-
-    renderAll();
-    if (state.activeTimer) {
-      openTimerOverlay();
-    }
-  </script>
-</body>
-</html>
