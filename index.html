@@ -5,86 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="考研自律" />
-  <title>考研自律 // SCHEDULE & GYM V6</title>
+  <meta name="apple-mobile-web-app-title" content="罗德岛终端" />
+  <title>RHODES // 考研自律终端 V7.1</title>
   <style>
     :root,
     [data-theme="dark"] {
-      --bg: #07090e;
-      --bg-mesh-1: rgba(35, 201, 255, 0.14);
-      --bg-mesh-2: rgba(180, 92, 255, 0.11);
-      --bg-mesh-3: rgba(255, 51, 85, 0.08);
-      --bg-grid: rgba(255, 255, 255, 0.028);
+      --bg: #0b0d11;
+      --bg-grid: rgba(255, 255, 255, 0.03);
+      --panel-dark: #151921;
+      --panel-charcoal: #222733;
+      --panel-white: #f4f6f9;
+      --panel-white-sub: #e2e6ed;
+      --text-on-dark: #f4f6f9;
+      --text-sub-dark: #8a94a6;
+      --text-on-white: #0f131a;
+      --text-sub-white: #525d70;
+      --input-bg: rgba(255, 255, 255, 0.05);
+      --row-bg: rgba(255, 255, 255, 0.04);
+      --tag-bg: rgba(255, 255, 255, 0.06);
 
-      --surface: rgba(19, 24, 36, 0.78);
-      --surface-solid: #131824;
-      --surface-hover: rgba(28, 35, 52, 0.88);
-      --surface-2: rgba(255, 255, 255, 0.045);
-      --surface-elevated: rgba(15, 19, 29, 0.84);
+      --ak-blue: #0098dc;
+      --ak-blue-dark: #0077b3;
+      --ak-red: #d92b3a;
+      --ak-red-dim: rgba(217, 43, 58, 0.16);
+      --ak-amber: #f59e0b;
+      --ak-emerald: #10b981;
 
-      --text: #f5f7fb;
-      --subtext: #8b96ab;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-top: rgba(255, 255, 255, 0.14);
-      --border-strong: rgba(255, 255, 255, 0.25);
-
-      --cyan: #23c9ff;
-      --cyan-dim: rgba(35, 201, 255, 0.14);
-      --amber: #ffb800;
-      --amber-dim: rgba(255, 184, 0, 0.15);
-      --crimson: #ff3355;
-      --crimson-dim: rgba(255, 51, 85, 0.15);
-      --violet: #b45cff;
-      --violet-dim: rgba(180, 92, 255, 0.15);
-      --emerald: #1fd18b;
-      --emerald-dim: rgba(31, 209, 139, 0.14);
-
-      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 var(--border-top);
-      --shadow-float: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 var(--border-top);
-
+      --border-dark: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --shadow-tile: 0 8px 24px rgba(0, 0, 0, 0.45);
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
     }
 
     [data-theme="light"] {
-      --bg: #e8edf5;
-      --bg-mesh-1: rgba(0, 119, 230, 0.12);
-      --bg-mesh-2: rgba(124, 58, 237, 0.09);
-      --bg-mesh-3: rgba(220, 38, 38, 0.07);
-      --bg-grid: rgba(15, 23, 42, 0.04);
+      --bg: #dce2ec;
+      --bg-grid: rgba(15, 23, 42, 0.045);
+      --panel-dark: #ffffff;
+      --panel-charcoal: #333c4d;
+      --panel-white: #ffffff;
+      --panel-white-sub: #eef2f7;
+      --text-on-dark: #0f131a;
+      --text-sub-dark: #5c677d;
+      --text-on-white: #0f131a;
+      --text-sub-white: #525d70;
+      --input-bg: rgba(15, 23, 42, 0.05);
+      --row-bg: rgba(15, 23, 42, 0.035);
+      --tag-bg: rgba(15, 23, 42, 0.06);
 
-      --surface: rgba(255, 255, 255, 0.82);
-      --surface-solid: #ffffff;
-      --surface-hover: rgba(255, 255, 255, 0.96);
-      --surface-2: rgba(15, 23, 42, 0.045);
-      --surface-elevated: rgba(255, 255, 255, 0.88);
+      --ak-blue: #0082c4;
+      --ak-blue-dark: #006699;
+      --ak-red: #dc2626;
+      --ak-red-dim: rgba(220, 38, 38, 0.12);
+      --ak-amber: #d97706;
+      --ak-emerald: #059669;
 
-      --text: #0f1520;
-      --subtext: #5b677c;
-      --border: rgba(15, 23, 42, 0.08);
-      --border-top: rgba(255, 255, 255, 0.9);
-      --border-strong: rgba(15, 23, 42, 0.16);
-
-      --cyan: #0072e5;
-      --cyan-dim: rgba(0, 114, 229, 0.11);
-      --amber: #d97706;
-      --amber-dim: rgba(217, 119, 6, 0.12);
-      --crimson: #dc2626;
-      --crimson-dim: rgba(220, 38, 38, 0.11);
-      --violet: #7c3aed;
-      --violet-dim: rgba(124, 58, 237, 0.11);
-      --emerald: #059669;
-      --emerald-dim: rgba(5, 150, 105, 0.11);
-
-      --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.07), inset 0 1px 0 var(--border-top);
-      --shadow-float: 0 18px 36px rgba(15, 23, 42, 0.14), inset 0 1px 0 var(--border-top);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
+      --border-dark: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.22);
+      --shadow-tile: 0 6px 20px rgba(15, 23, 42, 0.08);
     }
 
     * {
@@ -96,23 +73,17 @@
     body {
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 12% 0%, var(--bg-mesh-1), transparent 48%),
-        radial-gradient(circle at 88% 12%, var(--bg-mesh-2), transparent 44%),
-        radial-gradient(circle at 80% 88%, var(--bg-mesh-3), transparent 42%),
         linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
         linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
-      background-attachment: fixed;
-      color: var(--text);
+      background-size: 28px 28px;
+      color: var(--text-on-dark);
       padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(108px + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
       min-height: 100dvh;
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
     }
 
     .mono {
@@ -120,797 +91,622 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .svg-icon { width: 20px; height: 20px; display: block; flex-shrink: 0; }
-    .svg-icon-sm { width: 15px; height: 15px; display: block; flex-shrink: 0; }
-    .svg-icon-lg { width: 28px; height: 28px; display: block; flex-shrink: 0; }
+    .svg-icon { width: 22px; height: 22px; display: block; flex-shrink: 0; }
+    .svg-icon-sm { width: 16px; height: 16px; display: block; flex-shrink: 0; }
 
-    /* 丝滑斜切色块转场层 */
-    .color-wipe {
+    /* 战术斜切转场 */
+    .tactical-wipe {
       position: fixed;
-      inset: -12%;
+      inset: 0;
       z-index: 999;
       pointer-events: none;
-      opacity: 0;
-      clip-path: polygon(0% 100%, 0% 100%, 0% 100%, 0% 100%);
-      will-change: clip-path, opacity;
+      background: var(--ak-blue);
+      transform: translateX(105%) skewX(-12deg);
+      transition: transform 0.24s var(--ease-out);
     }
-    .color-wipe::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), transparent 55%);
-    }
-    .color-wipe.expanding {
-      opacity: 1;
-      transition: clip-path 0.24s var(--ease-out);
-    }
-    .color-wipe.fading {
-      opacity: 0;
-      transition: opacity 0.2s ease-out;
+    .tactical-wipe.active {
+      transform: translateX(-5%) skewX(-12deg);
     }
 
-    /* 顶部栏 */
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 20px 12px;
-      max-width: 600px;
+    .screen {
+      display: none;
+      max-width: 560px;
       margin: 0 auto;
+      padding: 14px 16px 28px;
+      min-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
     }
-    .header-left {
+    .screen.active {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      animation: screenIn 0.25s var(--ease-out);
     }
-    .header-tag {
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      font-weight: 700;
-      opacity: 0.9;
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateX(12px); }
+      to { opacity: 1; transform: translateX(0); }
     }
-    .header h1 {
-      margin: 0;
-      font-size: 27px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-    }
-    .header-actions {
+
+    /* ==================== 1. 大厅顶部资源栏 ==================== */
+    .top-bar {
       display: flex;
-      align-items: center;
-      gap: 10px;
+      align-items: stretch;
+      gap: 8px;
+      margin-bottom: 12px;
     }
-    .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      color: var(--text);
+    .res-strip {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--panel-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 3px;
+      padding: 8px 10px;
+      box-shadow: var(--shadow-tile);
+    }
+    .res-cell {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border-dark);
+      padding: 0 8px;
+    }
+    .res-cell:first-child { padding-left: 2px; }
+    .res-cell:last-child { border-right: none; padding-right: 2px; }
+    .res-lbl {
+      font-size: 10px;
+      color: var(--text-sub-dark);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .res-val {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-top: 2px;
+    }
+    .top-tool-btn {
+      width: 46px;
+      background: var(--panel-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 3px;
+      color: var(--text-on-dark);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.18s var(--ease-spring), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+      box-shadow: var(--shadow-tile);
     }
-    .icon-btn:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
+    .top-tool-btn:active { transform: scale(0.94); }
+
+    .lobby-brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      padding: 0 2px;
     }
-    .icon-btn:active {
-      transform: scale(0.92);
+    .lobby-brand-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--text-sub-dark);
     }
-    .icon-btn.purple-accent {
-      background: linear-gradient(135deg, var(--violet), #7c3aed);
-      border-color: transparent;
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35);
+    .lobby-brand-title span { color: var(--ak-blue); }
+
+    /* ==================== 方舟磁贴网格 ==================== */
+    .tile-grid {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .container {
-      padding: 4px 16px 24px;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .view { display: none; }
-    .view.active {
-      display: block;
-      animation: viewIn 0.32s var(--ease-out);
-    }
-    @keyframes viewIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    /* 看板 */
-    .dashboard {
+    .tile {
       position: relative;
-      border-radius: 22px;
-      padding: 22px 24px;
-      color: #f8fafc;
-      background:
-        radial-gradient(circle at 95% 5%, rgba(35, 201, 255, 0.28), transparent 48%),
-        radial-gradient(circle at 10% 100%, rgba(255, 184, 0, 0.15), transparent 45%),
-        linear-gradient(145deg, #101728 0%, #15223b 55%, #0d2130 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      margin-bottom: 16px;
+      border-radius: 3px;
+      padding: 16px 18px;
       overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow-tile);
+      transition: transform 0.14s var(--ease-out), filter 0.14s var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .dashboard::before {
-      content: "";
+    .tile:active {
+      transform: scale(0.975);
+      filter: brightness(0.94);
+    }
+
+    .tile-watermark {
       position: absolute;
-      top: 18px;
-      left: 0;
-      width: 4px;
-      height: calc(100% - 36px);
-      border-radius: 0 4px 4px 0;
-      background: linear-gradient(to bottom, var(--cyan), var(--amber));
+      right: -8px;
+      bottom: -12px;
+      width: 88px;
+      height: 88px;
+      opacity: 0.08;
+      pointer-events: none;
     }
-    .dash-top {
+
+    /* 主白块：终端锁定 */
+    .tile-terminal {
+      background: var(--panel-white);
+      color: var(--text-on-white);
+      min-height: 138px;
+      border-left: 5px solid var(--ak-blue);
+    }
+    .tile-terminal.urgent {
+      border-left-color: var(--ak-red);
+    }
+    .term-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
+      z-index: 1;
     }
-    .dash-label {
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      color: rgba(248, 250, 252, 0.72);
-      font-weight: 600;
-    }
-    .dash-points {
-      font-size: 52px;
-      font-weight: 800;
+    .term-title {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
       line-height: 1.05;
-      margin-top: 6px;
-      letter-spacing: -0.035em;
-      background: linear-gradient(180deg, #ffffff 30%, rgba(255, 255, 255, 0.78) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
     }
-    .dash-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-    }
-    .streak-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 184, 0, 0.16);
-      border: 1px solid rgba(255, 184, 0, 0.34);
-      color: #ffd86b;
-      padding: 5px 12px;
-      border-radius: 99px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .today-net {
-      font-size: 12px;
-      color: rgba(248, 250, 252, 0.76);
-    }
-
-    /* 封锁型时段锁定看板 */
-    .schedule-lock-banner {
-      background: linear-gradient(135deg, #181116 0%, #2a111a 100%);
-      border: 1px solid rgba(255, 51, 85, 0.4);
-      border-radius: 18px;
-      padding: 16px 20px;
-      margin-bottom: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 10px 24px rgba(255, 51, 85, 0.12);
-      position: relative;
-    }
-    .schedule-lock-left {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .schedule-lock-title {
+    .term-sub-en {
       font-size: 11px;
-      color: var(--crimson);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-sub-white);
+      margin-top: 4px;
+    }
+    .term-countdown-box {
+      text-align: right;
+      background: var(--panel-white-sub);
+      padding: 6px 10px;
+      border-radius: 2px;
+    }
+    .term-countdown-box.urgent {
+      background: var(--ak-red);
+      color: #fff;
+    }
+    .term-cd-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+    .term-cd-val {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+    .term-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      z-index: 1;
+    }
+    .term-pill {
+      background: #151921;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 2px;
+    }
+    .term-pill.urgent {
+      background: var(--ak-red);
+    }
+
+    /* 双拼白块：考研 & 健身 */
+    .tile-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .tile-white {
+      background: var(--panel-white);
+      color: var(--text-on-white);
+      min-height: 114px;
+    }
+    .tile-title-lg {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      z-index: 1;
+    }
+    .tile-en {
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
+      color: var(--text-sub-white);
+      margin-top: 3px;
+      z-index: 1;
+    }
+    .tile-badge-dark {
+      align-self: flex-start;
+      background: #151921;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 2px;
+      margin-top: 12px;
+      z-index: 1;
+    }
+
+    /* 罗德岛蓝：特权商店 */
+    .tile-blue {
+      background: linear-gradient(135deg, var(--ak-blue), var(--ak-blue-dark));
+      color: #ffffff;
+      min-height: 92px;
+      flex-direction: row;
+      align-items: center;
+    }
+    .tile-blue .tile-en { color: rgba(255, 255, 255, 0.8); }
+    .tile-blue .tile-watermark { opacity: 0.18; width: 96px; height: 96px; right: 8px; bottom: -14px; }
+
+    /* 底部三色块 */
+    .tile-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+    .tile-sm {
+      min-height: 94px;
+      padding: 14px 12px;
+    }
+    .tile-title-sm {
+      font-size: 19px;
+      font-weight: 900;
+      line-height: 1.15;
+      z-index: 1;
+    }
+    .tile-red {
+      background: #1c1317;
+      color: #fff;
+      border-top: 3px solid var(--ak-red);
+    }
+    .tile-red .tile-en { color: #f87171; }
+    .tile-ledger {
+      background: var(--panel-white);
+      color: var(--text-on-white);
+    }
+    .tile-charcoal {
+      background: var(--panel-charcoal);
+      color: #ffffff;
+    }
+    .tile-charcoal .tile-en { color: rgba(255, 255, 255, 0.65); }
+
+    /* ==================== 2. 二级抽屉 & 3. 单任务专属作战页 ==================== */
+    .nav-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .back-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-    }
-    .schedule-lock-curr {
-      font-size: 18px;
+      background: var(--panel-white);
+      color: var(--text-on-white);
+      border: 1px solid var(--border-dark);
+      border-radius: 2px;
+      padding: 8px 14px;
+      font-size: 13px;
       font-weight: 800;
-      letter-spacing: -0.015em;
+      cursor: pointer;
     }
-    .schedule-lock-time {
-      font-size: 12px;
-      color: var(--subtext);
-    }
-    .schedule-lock-warn {
-      background: rgba(255, 51, 85, 0.15);
-      border: 1px solid rgba(255, 51, 85, 0.4);
-      color: #ffd6de;
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
+    .back-btn:active { transform: scale(0.95); }
+    .nav-title-group {
       text-align: right;
+    }
+    .nav-code {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--ak-blue);
+    }
+    .nav-title {
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    /* 极简任务条目（点击进入单任务专属页） */
+    .entry-list {
       display: flex;
       flex-direction: column;
+      gap: 10px;
     }
-    .schedule-lock-warn span:last-child {
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    /* 游戏特权商店 Banner */
-    .store-banner {
-      position: relative;
-      border-radius: 22px;
-      padding: 22px 24px;
-      color: #fff;
-      background:
-        radial-gradient(circle at 90% 15%, rgba(35, 201, 255, 0.24), transparent 48%),
-        linear-gradient(145deg, #22123b 0%, #371860 58%, #1a2145 100%);
-      border: 1px solid rgba(180, 92, 255, 0.36);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    .entry-card {
+      background: var(--panel-dark);
+      border: 1px solid var(--border-dark);
+      border-left: 4px solid var(--ak-blue);
+      border-radius: 3px;
+      padding: 16px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
-      overflow: hidden;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow-tile);
+      transition: transform 0.14s var(--ease-out);
     }
-    .store-banner::before {
-      content: "";
-      position: absolute;
-      top: 18px;
-      left: 0;
-      width: 4px;
-      height: calc(100% - 36px);
-      border-radius: 0 4px 4px 0;
-      background: linear-gradient(to bottom, var(--violet), var(--cyan));
+    .entry-card:active { transform: scale(0.98); }
+    .entry-card.red-accent { border-left-color: var(--ak-red); }
+    .entry-card.amber-accent { border-left-color: var(--ak-amber); }
+    .entry-card.done-accent { border-left-color: var(--ak-emerald); }
+
+    .entry-name {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 5px;
     }
-    .store-banner-badge {
-      width: 50px;
-      height: 50px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+    .entry-meta {
       display: flex;
       align-items: center;
-      justify-content: center;
-      color: #e4c1ff;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-sub-dark);
+    }
+    .meta-tag {
+      background: var(--tag-bg);
+      padding: 3px 8px;
+      border-radius: 2px;
+      font-weight: 700;
+    }
+    .entry-enter {
+      background: var(--panel-white);
+      color: var(--text-on-white);
+      border: 1px solid var(--border-dark);
+      font-size: 12px;
+      font-weight: 900;
+      padding: 7px 12px;
+      border-radius: 2px;
+      flex-shrink: 0;
     }
 
-    /* 分区标题 */
-    .section-title {
+    /* ==================== 单任务专属作战界面容器 ==================== */
+    .mission-box {
+      background: var(--panel-dark);
+      border: 1px solid var(--border-dark);
+      border-top: 4px solid var(--ak-blue);
+      border-radius: 3px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow-tile);
+      margin-bottom: 14px;
+    }
+    .mission-box.red-top { border-top-color: var(--ak-red); }
+    .mission-box.emerald-top { border-top-color: var(--ak-emerald); }
+
+    .mission-header-tag {
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin: 20px 4px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .section-title-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-    .section-title.pos { color: var(--emerald); }
-    .section-title.neg { color: var(--crimson); }
-    .section-title.neutral { color: var(--subtext); }
-
-    /* 卡片列表与行 */
-    .card-list {
-      background: var(--surface);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 12px;
-    }
-    .row {
-      position: relative;
-      display: flex;
-      align-items: center;
-      padding: 15px 16px;
-      gap: 14px;
-      border-bottom: 1px solid var(--border);
-      transition: background-color 0.2s var(--ease-out);
-    }
-    .row:last-child { border-bottom: none; }
-    .row:hover { background: var(--surface-hover); }
-
-    .row-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      border: 1px solid transparent;
-    }
-    .bg-cyan {
-      background: var(--cyan-dim);
-      color: var(--cyan);
-      border-color: rgba(35, 201, 255, 0.22);
-    }
-    .bg-crimson {
-      background: var(--crimson-dim);
-      color: var(--crimson);
-      border-color: rgba(255, 51, 85, 0.22);
-    }
-    .bg-violet {
-      background: var(--violet-dim);
-      color: var(--violet);
-      border-color: rgba(180, 92, 255, 0.22);
-    }
-
-    .row-info { flex: 1; min-width: 0; }
-    .row-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 5px;
-      word-break: break-word;
-      letter-spacing: -0.01em;
-    }
-    .row-sub {
-      font-size: 12px;
-      color: var(--subtext);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      align-items: center;
-    }
-    .tag {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 2px 8px;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: 600;
-    }
-    .pts-pos { color: var(--emerald); font-weight: 700; }
-    .pts-neg { color: var(--crimson); font-weight: 700; }
-    .pts-cost { color: var(--amber); font-weight: 700; }
-    .pts-reward { color: var(--violet); font-weight: 700; }
-
-    /* 健身训练专区样式（Set卡片） */
-    .gym-set-expand {
-      background: rgba(19, 24, 36, 0.5);
-      border-top: 1px solid var(--border);
-      padding: 12px 16px 15px;
-      display: none;
-    }
-    .gym-set-expand.active {
-      display: block;
-    }
-    .gym-set-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .gym-set-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-    .gym-set-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .gym-set-checkbox {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--cyan);
-      cursor: pointer;
-    }
-    .gym-set-val {
-      font-size: 12px;
-      color: var(--subtext);
-    }
-    .gym-indicator-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 12px;
-      font-size: 12px;
-      color: var(--subtext);
-    }
-    .gym-bpm {
-      color: var(--crimson);
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    /* 丝滑动作按钮 */
-    .action-btn {
-      border: none;
-      border-radius: 11px;
-      padding: 9px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #fff;
-      cursor: pointer;
-      flex-shrink: 0;
-      letter-spacing: 0.02em;
-      transition: transform 0.16s var(--ease-spring), filter 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
-    }
-    .action-btn:hover { filter: brightness(1.08); }
-    .action-btn:active { transform: scale(0.93); }
-    .btn-cyan {
-      background: linear-gradient(135deg, var(--cyan), #0077ff);
-      box-shadow: 0 6px 16px rgba(0, 119, 255, 0.32);
-    }
-    .btn-crimson {
-      background: linear-gradient(135deg, var(--crimson), #c9183c);
-      box-shadow: 0 6px 16px rgba(255, 51, 85, 0.28);
-    }
-    .btn-violet {
-      background: linear-gradient(135deg, var(--violet), #7c3aed);
-      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.32);
-    }
-    .btn-disabled {
-      background: var(--surface-2);
-      color: var(--subtext);
-      border: 1px solid var(--border);
-      opacity: 0.6;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
-    .btn-disabled:active { transform: none; }
-
-    .del-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      border: none;
-      background: transparent;
-      color: var(--subtext);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out), transform 0.14s var(--ease-spring);
-    }
-    .del-btn:hover {
-      background: var(--crimson-dim);
-      color: var(--crimson);
-    }
-    .del-btn:active { transform: scale(0.88); }
-
-    /* 悬浮毛玻璃胶囊底部导航栏 */
-    .tab-bar-wrap {
-      position: fixed;
-      bottom: calc(14px + env(safe-area-inset-bottom));
-      left: 16px;
-      right: 16px;
-      display: flex;
-      justify-content: center;
-      z-index: 100;
-      pointer-events: none;
-    }
-    .tab-bar {
-      pointer-events: auto;
-      width: 100%;
-      max-width: 420px;
-      background: var(--surface-elevated);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid var(--border-strong);
-      border-radius: 22px;
-      display: flex;
-      padding: 6px;
-      gap: 4px;
-      box-shadow: var(--shadow-float);
-    }
-    .tab-item {
-      position: relative;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      background: transparent;
-      border: none;
-      border-radius: 16px;
-      color: var(--subtext);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 8px 0;
-      transition: color 0.2s var(--ease-out), background-color 0.22s var(--ease-out), transform 0.16s var(--ease-spring);
-    }
-    .tab-item:active { transform: scale(0.93); }
-    .tab-item.active {
-      color: var(--cyan);
-      background: var(--cyan-dim);
-    }
-
-    /* 通用弹窗 */
-    .modal-mask {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 8, 14, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 200;
-      padding: 20px;
-      opacity: 0;
-      transition: opacity 0.2s var(--ease-out);
-    }
-    .modal-mask.show {
-      display: flex;
-      opacity: 1;
-    }
-    .modal {
-      background: var(--surface-solid);
-      border: 1px solid var(--border-strong);
-      width: 100%;
-      max-width: 390px;
-      max-height: 88vh;
-      overflow-y: auto;
-      border-radius: 24px;
-      padding: 24px;
-      box-shadow: var(--shadow-float);
-      transform: translateY(18px) scale(0.96);
-      transition: transform 0.26s var(--ease-spring);
-    }
-    .modal-mask.show .modal {
-      transform: translateY(0) scale(1);
-    }
-    .modal h2 {
-      margin: 0 0 14px;
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-    }
-    .form-group { margin-bottom: 14px; }
-    .form-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--subtext);
+      color: var(--ak-blue);
       margin-bottom: 6px;
     }
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
+    .mission-h1 {
+      font-size: 26px;
+      font-weight: 900;
+      margin: 0 0 8px;
+      line-height: 1.2;
     }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 3px var(--cyan-dim);
-    }
-    .form-row-3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-    }
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 20px;
-    }
-    .modal-btn {
-      flex: 1;
-      padding: 13px 14px;
-      border-radius: 13px;
-      border: 1px solid transparent;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.16s var(--ease-spring), filter 0.16s var(--ease-out);
-    }
-    .modal-btn:active { transform: scale(0.95); }
-    .btn-cancel {
-      background: var(--surface-2);
-      color: var(--text);
-      border-color: var(--border);
-    }
-    .btn-confirm {
-      background: linear-gradient(135deg, var(--cyan), #0077ff);
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(0, 119, 255, 0.28);
-    }
-    .btn-danger {
-      background: var(--crimson-dim);
-      color: var(--crimson);
-      border-color: rgba(255, 51, 85, 0.28);
+    .mission-desc {
+      font-size: 13px;
+      color: var(--text-sub-dark);
+      line-height: 1.55;
+      margin: 0;
     }
 
-    /* 全屏专注/娱乐计时遮罩（带环形进度仪表盘） */
-    .timer-overlay {
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(circle at 50% 30%, rgba(35, 201, 255, 0.16), transparent 60%),
-        var(--bg);
-      z-index: 250;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: calc(48px + env(safe-area-inset-top)) 24px calc(40px + env(safe-area-inset-bottom));
-      text-align: center;
-    }
-    .timer-overlay.show { display: flex; }
-    .timer-dial-wrap {
+    /* 计时仪表盘（单任务专属页内） */
+    .dial-wrap {
       position: relative;
-      width: 260px;
-      height: 260px;
+      width: 230px;
+      height: 230px;
+      margin: 18px auto;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 10px 0;
     }
-    .timer-ring {
+    .dial-svg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       transform: rotate(-90deg);
     }
-    .timer-ring-track {
+    .dial-track { fill: none; stroke: var(--border-dark); stroke-width: 7; }
+    .dial-prog {
       fill: none;
-      stroke: var(--border);
-      stroke-width: 6;
+      stroke: var(--ak-blue);
+      stroke-width: 7;
+      stroke-linecap: butt;
+      transition: stroke-dashoffset 0.8s linear, stroke 0.25s;
     }
-    .timer-ring-progress {
-      fill: none;
-      stroke: var(--cyan);
-      stroke-width: 6;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.8s linear, stroke 0.3s var(--ease-out);
-      filter: drop-shadow(0 0 8px rgba(35, 201, 255, 0.45));
-    }
-    .timer-ring-progress.reward-stroke {
-      stroke: var(--violet);
-      filter: drop-shadow(0 0 8px rgba(180, 92, 255, 0.45));
-    }
-    .timer-ring-progress.overtime-stroke {
-      stroke: var(--crimson);
-      filter: drop-shadow(0 0 8px rgba(255, 51, 85, 0.5));
-    }
-    .timer-dial-inner {
-      position: relative;
+    .dial-inner {
+      text-align: center;
       z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
     }
-    .timer-clock {
-      font-size: 56px;
-      font-weight: 800;
-      letter-spacing: -0.04em;
+    .dial-time {
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
       line-height: 1;
     }
-    .timer-clock.overtime { color: var(--crimson); }
-    .timer-status {
-      margin-top: 12px;
-      font-size: 12px;
-      color: var(--subtext);
-      max-width: 200px;
-      line-height: 1.45;
-    }
-    .timer-btn-group {
-      width: 100%;
-      max-width: 340px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .dial-hint {
+      font-size: 11px;
+      color: var(--text-sub-dark);
+      margin-top: 8px;
+      max-width: 160px;
     }
 
-    /* 三星结算面板 */
-    .star-display {
+    /* 组数与阶梯选项 */
+    .set-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .set-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--row-bg);
+      border: 1px solid var(--border-dark);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .set-row.checked {
+      background: rgba(0, 152, 220, 0.14);
+      border-color: var(--ak-blue);
+    }
+    .set-row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+    .set-box {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--text-sub-dark);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin: 12px 0 6px;
-    }
-    .star-slot {
-      width: 36px;
-      height: 36px;
-      color: var(--border-strong);
-      transition: transform 0.24s var(--ease-spring), color 0.2s var(--ease-out);
-    }
-    .star-slot.lit {
-      color: var(--amber);
-      transform: scale(1.14);
-      filter: drop-shadow(0 0 10px rgba(255, 184, 0, 0.5));
-    }
-    .star-pts-preview {
-      text-align: center;
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--emerald);
-      margin-bottom: 16px;
-    }
-    .star-option {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 13px 14px;
-      border-radius: 14px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
-      cursor: pointer;
-      transition: border-color 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
-    }
-    .star-option:hover:not(.locked) { border-color: var(--cyan); }
-    .star-option.locked { opacity: 0.5; cursor: not-allowed; }
-    .star-option input {
-      width: 19px;
-      height: 19px;
-      margin-top: 2px;
-      accent-color: var(--cyan);
+      font-size: 13px;
+      font-weight: 900;
       flex-shrink: 0;
     }
-    .star-opt-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
-    .star-opt-desc { font-size: 12px; color: var(--subtext); line-height: 1.45; }
-
-    .empty-state {
-      text-align: center;
-      padding: 46px 20px;
-      color: var(--subtext);
-      font-size: 13px;
-      line-height: 1.65;
+    .set-row.checked .set-box {
+      background: var(--ak-blue);
+      border-color: var(--ak-blue);
+      color: #fff;
     }
+
+    /* 阶梯档位卡片 */
+    .tier-card {
+      padding: 15px 16px;
+      background: var(--row-bg);
+      border: 1px solid var(--border-dark);
+      border-left: 4px solid var(--text-sub-dark);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .tier-card.selected {
+      background: rgba(0, 152, 220, 0.16);
+      border-color: var(--ak-blue);
+      border-left-width: 6px;
+    }
+
+    /* 战术按钮 */
+    .tac-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 2px;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s var(--ease-out);
+    }
+    .tac-btn:active { transform: scale(0.97); }
+    .tac-btn-blue { background: var(--ak-blue); color: #fff; }
+    .tac-btn-white { background: var(--panel-white); color: var(--text-on-white); border: 1px solid var(--border-strong); }
+    .tac-btn-red { background: var(--ak-red); color: #fff; }
+    .tac-btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-sub-dark);
+      margin-top: 10px;
+    }
+    .tac-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* 表单控件 */
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub-dark);
+      margin-bottom: 6px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 2px;
+      border: 1px solid var(--border-strong);
+      background: var(--input-bg);
+      color: var(--text-on-dark);
+      font-size: 14px;
+      outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--ak-blue);
+    }
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* 弹窗 */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 11, 0.8);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 18px;
+    }
+    .modal-mask.show { display: flex; }
+    .modal-box {
+      background: var(--panel-dark);
+      border: 1px solid var(--border-strong);
+      border-top: 4px solid var(--ak-blue);
+      width: 100%;
+      max-width: 400px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 3px;
+      padding: 20px;
+    }
+
     .toast {
       position: fixed;
-      top: calc(16px + env(safe-area-inset-top));
+      top: calc(14px + env(safe-area-inset-top));
       left: 50%;
-      transform: translateX(-50%) translateY(-90px);
-      background: var(--surface-elevated);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--panel-white);
+      color: var(--text-on-white);
+      border-left: 4px solid var(--ak-blue);
       padding: 10px 18px;
-      border-radius: 99px;
+      border-radius: 2px;
       font-size: 13px;
-      font-weight: 700;
-      box-shadow: var(--shadow-float);
-      z-index: 300;
-      transition: transform 0.28s var(--ease-spring);
-      pointer-events: none;
+      font-weight: 800;
+      box-shadow: var(--shadow-tile);
+      z-index: 500;
+      transition: transform 0.24s var(--ease-out);
       white-space: nowrap;
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
@@ -918,1440 +714,47 @@
 </head>
 <body>
 
-  <div id="color-wipe" class="color-wipe"></div>
-
-  <!-- 统一几何 SVG 图标库 -->
-  <svg aria-hidden="true" style="position:fixed;width:0;height:0;overflow:hidden;">
-    <defs>
-      <g id="ic-plus" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-        <line x1="12" y1="5" x2="12" y2="19" />
-        <line x1="5" y1="12" x2="19" y2="12" />
-      </g>
-      <g id="ic-close" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-        <line x1="6" y1="6" x2="18" y2="18" />
-        <line x1="18" y1="6" x2="6" y2="18" />
-      </g>
-      <g id="ic-bolt" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2" />
-      </g>
-      <g id="ic-gamepad" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="2" y="6" width="20" height="12" rx="4" />
-        <line x1="8" y1="10" x2="8" y2="14" />
-        <line x1="6" y1="12" x2="10" y2="12" />
-        <circle cx="15.5" cy="11" r="1" fill="currentColor" stroke="none" />
-        <circle cx="17.5" cy="13" r="1" fill="currentColor" stroke="none" />
-      </g>
-      <g id="ic-ledger" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="5" y="3" width="14" height="18" rx="2" />
-        <line x1="9" y1="8" x2="15" y2="8" />
-        <line x1="9" y1="12" x2="15" y2="12" />
-        <line x1="9" y1="16" x2="12.5" y2="16" />
-      </g>
-      <g id="ic-target" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="8" />
-        <circle cx="12" cy="12" r="4" />
-        <line x1="12" y1="2" x2="12" y2="5" />
-        <line x1="12" y1="19" x2="12" y2="22" />
-        <line x1="2" y1="12" x2="5" y2="12" />
-        <line x1="19" y1="12" x2="22" y2="12" />
-      </g>
-      <g id="ic-timer" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="13" r="8" />
-        <line x1="12" y1="9" x2="12" y2="13" />
-        <line x1="12" y1="13" x2="15" y2="15" />
-        <line x1="9.5" y1="2.5" x2="14.5" y2="2.5" />
-      </g>
-      <g id="ic-alert" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 3L2.5 20h19L12 3z" />
-        <line x1="12" y1="9" x2="12" y2="14" />
-        <circle cx="12" cy="17.2" r="1" fill="currentColor" stroke="none" />
-      </g>
-      <g id="ic-crown" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 18l2-10 5 4 2-6 2 6 5-4 2 10H3z" />
-        <line x1="3" y1="20.5" x2="21" y2="20.5" />
-      </g>
-      <g id="ic-flame" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 3c2.5 3.2 5 5.4 5 9a5 5 0 0 1-10 0c0-2.4 1.3-4.3 2.5-5.6.2 1.6 1 2.4 2 2.4.5-1.8.3-4.2.5-6.2z" />
-      </g>
-      <g id="ic-contrast" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" />
-      </g>
-      <g id="ic-star-shape" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
-        <polygon points="12 2.8 14.85 8.6 21.25 9.52 16.62 14.02 17.72 20.38 12 17.38 6.28 20.38 7.38 14.02 2.75 9.52 9.15 8.6 12 2.8" />
-      </g>
-    </defs>
-  </svg>
-
+  <div id="tactical-wipe" class="tactical-wipe"></div>
   <div id="toast" class="toast"></div>
 
-  <!-- Tab 1: 每日行动 & 日程锁定 -->
-  <div id="view-actions" class="view active">
-    <div class="header">
-      <div class="header-left">
-        <span class="header-tag mono">OPS // DAILY PROTOCOL</span>
-        <h1>每日行动</h1>
-      </div>
-      <div class="header-actions">
-        <button class="icon-btn" onclick="toggleTheme(event)" title="切换日夜主题">
-          <svg class="svg-icon"><use href="#ic-contrast"></use></svg>
-        </button>
-        <button class="icon-btn" onclick="openAddActionModal()" title="新增行动/日程">
-          <svg class="svg-icon"><use href="#ic-plus"></use></svg>
-        </button>
-      </div>
-    </div>
-    <div class="container">
-      <div id="dashboard" class="dashboard"></div>
-
-      <!-- 封锁型时段锁定看板 -->
-      <div id="schedule-lock-banner" class="schedule-lock-banner">
-        <!-- 动态日程内容 -->
-      </div>
-
-      <!-- 细化的日程与时段行动 -->
-      <div class="section-title pos">
-        <span class="section-title-left">
-          <svg class="svg-icon-sm"><use href="#ic-target"></use></svg>
-          <span>时段锁定任务 & 自律关卡</span>
-        </span>
-      </div>
-      <div id="positive-list" class="card-list"></div>
-
-      <!-- 新增健身打卡独立专区 -->
-      <div class="section-title neutral">
-        <span class="section-title-left">
-          <svg class="svg-icon-sm"><use href="#ic-bolt"></use></svg>
-          <span>健身训练专区 // Sets 组数化打卡</span>
-        </span>
-      </div>
-      <div id="gym-list" class="card-list"></div>
-
-      <div class="section-title neg">
-        <span class="section-title-left">
-          <svg class="svg-icon-sm"><use href="#ic-alert"></use></svg>
-          <span>破戒红线 // 强制扣分</span>
-        </span>
-      </div>
-      <div id="penalty-list" class="card-list"></div>
-    </div>
-  </div>
-
-  <!-- Tab 2: 特权商店 -->
-  <div id="view-store" class="view">
-    <div class="header">
-      <div class="header-left">
-        <span class="header-tag mono" style="color:var(--violet);">REWARD // ARMORY</span>
-        <h1>特权商店</h1>
-      </div>
-      <div class="header-actions">
-        <button class="icon-btn" onclick="toggleTheme(event)" title="切换日夜主题">
-          <svg class="svg-icon"><use href="#ic-contrast"></use></svg>
-        </button>
-        <button class="icon-btn purple-accent" onclick="openAddRewardModal()" title="新增特权奖励">
-          <svg class="svg-icon"><use href="#ic-plus"></use></svg>
-        </button>
-      </div>
-    </div>
-    <div class="container">
-      <div class="store-banner">
-        <div>
-          <div style="font-size:12px; opacity:0.8; letter-spacing:0.06em;">当前可用余额</div>
-          <div id="store-balance" class="mono" style="font-size:36px; font-weight:800; margin-top:4px;">0 分</div>
-        </div>
-        <div class="store-banner-badge">
-          <svg class="svg-icon-lg"><use href="#ic-crown"></use></svg>
-        </div>
-      </div>
-
-      <div class="section-title neutral">
-        <span class="section-title-left">
-          <svg class="svg-icon-sm"><use href="#ic-gamepad"></use></svg>
-          <span>可兑换特权</span>
-        </span>
-      </div>
-      <div id="reward-list" class="card-list"></div>
-    </div>
-  </div>
-
-  <!-- Tab 3: 账本与复盘 -->
-  <div id="view-ledger" class="view">
-    <div class="header">
-      <div class="header-left">
-        <span class="header-tag mono" style="color:var(--amber);">LOG // REVIEW</span>
-        <h1>账本复盘</h1>
-      </div>
-      <div class="header-actions">
-        <button class="icon-btn" onclick="toggleTheme(event)" title="切换日夜主题">
-          <svg class="svg-icon"><use href="#ic-contrast"></use></svg>
-        </button>
-      </div>
-    </div>
-    <div class="container">
-      <div id="ledger-container"></div>
-    </div>
-  </div>
-
-  <!-- 悬浮胶囊底部导航栏 -->
-  <div class="tab-bar-wrap">
-    <nav class="tab-bar">
-      <button class="tab-item active" onclick="switchTab('actions', this, event)">
-        <svg class="svg-icon"><use href="#ic-bolt"></use></svg>
-        <span>每日行动</span>
-      </button>
-      <button class="tab-item" onclick="switchTab('store', this, event)">
-        <svg class="svg-icon"><use href="#ic-gamepad"></use></svg>
-        <span>特权商店</span>
-      </button>
-      <button class="tab-item" onclick="switchTab('ledger', this, event)">
-        <svg class="svg-icon"><use href="#ic-ledger"></use></svg>
-        <span>账本复盘</span>
-      </button>
-    </nav>
-  </div>
-
-  <!-- 全屏计时器 -->
-  <div id="timer-overlay" class="timer-overlay">
-    <div>
-      <span id="timer-badge" class="timer-badge">
-        <svg class="svg-icon-sm"><use href="#ic-timer"></use></svg>
-        <span id="timer-badge-text">专注执行中</span>
-      </span>
-      <div id="timer-title" class="timer-title">任务名称</div>
-      <div id="timer-sub" class="timer-sub">可放心锁屏专注，计时基于真实时间持续运行</div>
-    </div>
-
-    <div class="timer-dial-wrap">
-      <svg class="timer-ring" viewBox="0 0 260 260">
-        <circle class="timer-ring-track" cx="130" cy="130" r="118"></circle>
-        <circle id="timer-ring-progress" class="timer-ring-progress" cx="130" cy="130" r="118"></circle>
-      </svg>
-      <div class="timer-dial-inner">
-        <div id="timer-clock" class="timer-clock mono">00:00</div>
-        <div id="timer-status" class="timer-status"></div>
-      </div>
-    </div>
-
-    <div id="timer-btns" class="timer-btn-group"></div>
-  </div>
-
-  <!-- 时段锁定汇报弹窗 -->
-  <div id="modal-report" class="modal-mask">
-    <div class="modal">
-      <h2>时段锁定汇报</h2>
-      <p id="report-modal-desc" style="font-size:14px; color:var(--subtext); line-height:1.55; margin:0 0 14px;"></p>
-      
-      <div class="form-group">
-        <label>时段任务完成情况</label>
-        <select id="report-status">
-          <option value="success">圆满完成 🎯</option>
-          <option value="partial">部分完成（合理妥协）⏳</option>
-          <option value="fail">未完成（或偷懒/超时，需扣分自省）🚨</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label>成果/复盘汇报（写给自己的真诚说明）</label>
-        <textarea id="report-note" rows="3" placeholder="例如：上午按计划完成了专业课真题第一章，无看手机。/ 或者空闲时间用于健身与拉伸。"></textarea>
-      </div>
-
-      <div class="modal-actions">
-        <button class="modal-btn btn-cancel" onclick="closeModals()">取消</button>
-        <button class="modal-btn btn-confirm" onclick="submitScheduleReport()">提交汇报并获得积分</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 三星关卡结算弹窗 -->
-  <div id="modal-settle" class="modal-mask">
-    <div class="modal">
-      <h2 id="settle-title" style="text-align:center; margin-bottom:4px;">关卡结算</h2>
-      <div id="settle-time-info" class="mono" style="text-align:center; font-size:12px; color:var(--subtext); margin-bottom:8px;"></div>
-      <div id="settle-stars" class="star-display"></div>
-      <div id="settle-pts" class="star-pts-preview mono">+10 分</div>
-
-      <div id="settle-options"></div>
-
-      <div class="modal-actions">
-        <button class="modal-btn btn-cancel" onclick="cancelSettlement()">放弃</button>
-        <button class="modal-btn btn-confirm" onclick="confirmSettlement()">确认入账</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 新增行动 & 健身 & 时段锁定弹窗 -->
-  <div id="modal-action" class="modal-mask">
-    <div class="modal">
-      <h2>新增项目项</h2>
-      <div class="form-group">
-        <label>分类</label>
-        <select id="action-type" onchange="toggleActionFormFields()">
-          <option value="positive">自律关卡（计时 + 三星制）</option>
-          <option value="schedule">时段锁定任务（限时汇报）</option>
-          <option value="gym">健身训练（组数化打卡）</option>
-          <option value="penalty">破戒红线（直接扣分）</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>项目名称</label>
-        <input id="action-title" type="text" placeholder="例如：专业课真题刷题" />
-      </div>
-
-      <!-- 计时关卡 -->
-      <div id="positive-fields">
-        <div class="form-group">
-          <label>计时模式</label>
-          <select id="action-mode">
-            <option value="countdown">专注倒计时（走完时间才可结算）</option>
-            <option value="challenge">限时挑战（达标时长内且未超时自动得二星）</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>目标时长（分钟）</label>
-          <input id="action-duration" type="number" value="30" min="1" />
-        </div>
-        <div class="form-group">
-          <label>星级分值设置（1星 / 2星 / 3星）</label>
-          <div class="form-row-3">
-            <input id="action-p1" type="number" value="10" placeholder="1星" />
-            <input id="action-p2" type="number" value="20" placeholder="2星" />
-            <input id="action-p3" type="number" value="30" placeholder="3星" />
-          </div>
-        </div>
-      </div>
-
-      <!-- 时段锁定 -->
-      <div id="schedule-fields" style="display:none;">
-        <div class="form-group">
-          <label>时间范围 (示例: 08:00 - 12:00)</label>
-          <input id="action-schedule-time" type="text" placeholder="比如 08:00 - 12:00" />
-        </div>
-        <div class="form-group">
-          <label>通关积分 (按时汇报可得分)</label>
-          <input id="action-schedule-pts" type="number" value="15" min="1" />
-        </div>
-      </div>
-
-      <!-- 健身打卡 -->
-      <div id="gym-fields" style="display:none;">
-        <div class="form-group">
-          <label>训练总组数 (Sets)</label>
-          <input id="action-gym-sets" type="number" value="3" min="1" />
-        </div>
-        <div class="form-group">
-          <label>每组参考内容</label>
-          <input id="action-gym-desc" type="text" value="10 reps" placeholder="例如: 10 reps 或 1分钟 保持" />
-        </div>
-        <div class="form-group">
-          <label>完成奖励积分</label>
-          <input id="action-gym-pts" type="number" value="15" min="1" />
-        </div>
-      </div>
-
-      <!-- 破戒红线 -->
-      <div id="penalty-fields" style="display:none;">
-        <div class="form-group">
-          <label>扣除分值（填正整数）</label>
-          <input id="action-penalty-pts" type="number" value="30" min="1" />
-        </div>
-      </div>
-
-      <div class="modal-actions">
-        <button class="modal-btn btn-cancel" onclick="closeModals()">取消</button>
-        <button class="modal-btn btn-confirm" onclick="saveNewAction()">保存</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 新增奖励弹窗 -->
-  <div id="modal-reward" class="modal-mask">
-    <div class="modal">
-      <h2>新增特权奖励</h2>
-      <div class="form-group">
-        <label>奖励名称</label>
-        <input id="reward-title" type="text" placeholder="例如：看一集动漫" />
-      </div>
-      <div class="form-group">
-        <label>所需积分</label>
-        <input id="reward-cost" type="number" value="40" min="1" />
-      </div>
-      <div class="form-group">
-        <label>限时分钟数（填 0 表示无倒计时）</label>
-        <input id="reward-duration" type="number" value="30" min="0" />
-      </div>
-      <div class="form-group">
-        <label>提示语（选填）</label>
-        <input id="reward-hint" type="text" placeholder="例如：看完立刻关掉手机" />
-      </div>
-      <div class="modal-actions">
-        <button class="modal-btn btn-cancel" onclick="closeModals()">取消</button>
-        <button class="modal-btn btn-confirm" style="background:linear-gradient(135deg, var(--violet), #7c3aed);" onclick="saveNewReward()">保存</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 兑换成功弹窗 -->
-  <div id="modal-redeem" class="modal-mask">
-    <div class="modal">
-      <h2>已获得合法娱乐特权</h2>
-      <p id="redeem-msg" style="font-size:15px; line-height:1.6; margin:0 0 12px;"></p>
-      <div id="redeem-hint" style="background:var(--surface-2); border:1px solid var(--border); padding:13px; border-radius:12px; font-size:13px; color:var(--subtext); line-height:1.55;"></div>
-      <div id="redeem-actions" class="modal-actions"></div>
-    </div>
-  </div>
-
-  <script>
-    const STORAGE_KEY = 'kaoyan_discipline_pwa_v2';
-    const THEME_KEY = 'kaoyan_discipline_theme';
-    const RING_CIRCUMFERENCE = 2 * Math.PI * 118;
-
-    const DEFAULT_DATA = {
-      actions: [
-        // 1. 时段锁定任务 (新增)
-        { id: 'sc1', title: '上午自律锁定', startHour: 8, endHour: 12, rangeStr: '08:00 - 12:00', points: 15, type: 'schedule', iconType: 'timer' },
-        { id: 'sc2', title: '下午攻坚锁定', startHour: 14, endHour: 18, rangeStr: '14:00 - 18:00', points: 15, type: 'schedule', iconType: 'timer' },
-        { id: 'sc3', title: '晚上复盘锁定', startHour: 19, endHour: 22, rangeStr: '19:00 - 22:00', points: 15, type: 'schedule', iconType: 'timer' },
-
-        // 2. 健身训练专区 (新增 组数 Set 模式)
-        { id: 'gym1', title: '杠铃卧推/推胸', totalSets: 3, setDesc: '10 reps', completedSets: [], heartRate: 128, points: 15, type: 'gym', iconType: 'bolt' },
-        { id: 'gym2', title: '有氧训练 (跑步机/单车)', totalSets: 1, setDesc: '30 mins 保持', completedSets: [], heartRate: 142, points: 20, type: 'gym', iconType: 'bolt' },
-
-        // 3. 原有计时关卡
-        {
-          id: 'a1', title: '背诵英语单词', type: 'positive', iconType: 'target',
-          mode: 'challenge', durationMin: 30,
-          starPoints: [10, 15, 25],
-          starDesc: ['背完今日目标词数', '至少达到目标时长一半（15 分钟）且 30 分钟内完成（系统自动判定）', '完成今日新词与旧词复习']
-        },
-        {
-          id: 'a2', title: '考研深度专注', type: 'positive', iconType: 'timer',
-          mode: 'countdown', durationMin: 60,
-          starPoints: [15, 25, 35],
-          starDesc: ['坚持走完 60 分钟专注', '全程未看手机 / 未分心', '攻克了一个难点或完成复盘笔记']
-        },
-
-        // 4. 原有破戒红线
-        { id: 'p1', title: '未兑换偷玩游戏', points: -50, type: 'penalty', iconType: 'gamepad' },
-        { id: 'p2', title: '手游清日常超时', points: -25, type: 'penalty', iconType: 'timer' },
-        { id: 'p3', title: '端游上头多打一局', points: -80, type: 'penalty', iconType: 'flame' }
-      ],
-      rewards: [
-        { id: 'r1', title: '手游清日常（鸣潮/明日方舟）', cost: 20, durationMin: 20, hint: '清完体力立刻下线，不要刷社区攻略。', iconType: 'gamepad' },
-        { id: 'r2', title: 'Dota / 英雄联盟 匹配 1 局', cost: 60, durationMin: 45, hint: '本局结束无论输赢请立刻退出客户端。', iconType: 'bolt' },
-        { id: 'r3', title: '周末无罪恶感畅玩 2 小时', cost: 150, durationMin: 120, hint: '尽情享受合法娱乐时间，到点收心。', iconType: 'crown' },
-        { id: 'r4', title: '买杯喜欢喝的饮料 / 零食', cost: 40, durationMin: 0, hint: '奖励辛苦学习的自己，开心享用吧。', iconType: 'target' }
-      ],
-      logs: [],
-      activeTimer: null
-    };
-
-    let state = loadState();
-    let timerInterval = null;
-    let pendingSettlement = null;
-    let reportingScheduleId = null;
-
-    // 默认时段定义（保底用于计算当前处于哪一个自律时段）
-    const LOCKDOWN_PERIODS = [
-      { start: 8, end: 12, label: "上午自律锁定", range: "08:00 - 12:00" },
-      { start: 14, end: 18, label: "下午攻坚锁定", range: "14:00 - 18:00" },
-      { start: 19, end: 22, label: "晚上复盘锁定", range: "19:00 - 22:00" }
-    ];
-
-    (function initTheme() {
-      const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
-      document.documentElement.setAttribute('data-theme', savedTheme);
-      const ring = document.getElementById('timer-ring-progress');
-      if (ring) {
-        ring.style.strokeDasharray = `${RING_CIRCUMFERENCE}`;
-        ring.style.strokeDashoffset = '0';
-      }
-    })();
-
-    function triggerColorWipe(ev, color, onCovered) {
-      const wipe = document.getElementById('color-wipe');
-      if (!wipe || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        if (onCovered) onCovered();
-        return;
-      }
-
-      const clickX = (ev && typeof ev.clientX === 'number' && ev.clientX > 0)
-        ? Math.min(100, Math.max(0, Math.round((ev.clientX / window.innerWidth) * 100)))
-        : 50;
-      const offset = Math.round((clickX - 50) * 0.22);
-
-      wipe.className = 'color-wipe';
-      wipe.style.background = color;
-      wipe.style.opacity = '1';
-      wipe.style.clipPath = `polygon(${offset}% 100%, ${24 + offset}% 100%, ${6 + offset}% 100%, ${-18 + offset}% 100%)`;
-
-      void wipe.offsetWidth;
-
-      wipe.classList.add('expanding');
-      wipe.style.clipPath = 'polygon(-15% 115%, 115% 115%, 115% -15%, -15% -15%)';
-
-      setTimeout(() => {
-        if (onCovered) onCovered();
-        wipe.classList.remove('expanding');
-        wipe.classList.add('fading');
-        wipe.style.opacity = '0';
-        setTimeout(() => {
-          wipe.className = 'color-wipe';
-          wipe.style.clipPath = 'polygon(0% 100%, 0% 100%, 0% 100%, 0% 100%)';
-        }, 200);
-      }, 155);
-    }
-
-    function toggleTheme(ev) {
-      const current = document.documentElement.getAttribute('data-theme') || 'dark';
-      const next = current === 'dark' ? 'light' : 'dark';
-      const wipeColor = next === 'dark' ? '#0b101b' : '#dfe7f2';
-      triggerColorWipe(ev, wipeColor, () => {
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem(THEME_KEY, next);
-      });
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          // 确保新特性属性存在，做热更新
-          if (parsed.actions) {
-            parsed.actions.forEach(a => {
-              if (a.type === 'gym' && !a.completedSets) {
-                a.completedSets = [];
-              }
-            });
-          }
-          return parsed;
-        }
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_DATA));
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderAll();
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    function getIconHref(iconType, fallback = 'target') {
-      const allowed = ['plus', 'close', 'bolt', 'gamepad', 'ledger', 'target', 'timer', 'alert', 'crown', 'flame', 'contrast'];
-      const key = allowed.includes(iconType) ? iconType : fallback;
-      return `#ic-${key}`;
-    }
-
-    function renderSvg(iconType, cls = 'svg-icon', fallback = 'target') {
-      return `<svg class="${cls}"><use href="${getIconHref(iconType, fallback)}"></use></svg>`;
-    }
-
-    function getDayKey(ts) {
-      const d = new Date(ts);
-      return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
-    }
-
-    function getTotalPoints() {
-      return state.logs.reduce((sum, l) => sum + l.delta, 0);
-    }
-
-    function getTodayNetPoints() {
-      const todayKey = getDayKey(Date.now());
-      return state.logs.filter(l => getDayKey(l.ts) === todayKey).reduce((sum, l) => sum + l.delta, 0);
-    }
-
-    function getStreakDays() {
-      const posDays = new Set(state.logs.filter(l => l.type === 'positive' || l.type === 'schedule').map(l => getDayKey(l.ts)));
-      if (posDays.size === 0) return 0;
-      const d = new Date();
-      d.setHours(0, 0, 0, 0);
-      if (!posDays.has(getDayKey(d.getTime()))) {
-        d.setDate(d.getDate() - 1);
-        if (!posDays.has(getDayKey(d.getTime()))) return 0;
-      }
-      let streak = 0;
-      while (posDays.has(getDayKey(d.getTime()))) {
-        streak++;
-        d.setDate(d.getDate() - 1);
-      }
-      return streak;
-    }
-
-    function getTodayTriggerCount(itemId) {
-      const todayKey = getDayKey(Date.now());
-      return state.logs.filter(l => l.itemId === itemId && getDayKey(l.ts) === todayKey).length;
-    }
-
-    let toastTimer;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
-    }
-
-    // ==================== 计时器核心逻辑 ====================
-
-    function startActionTimer(actionId, ev) {
-      const action = state.actions.find(a => a.id === actionId);
-      if (!action) return;
-
-      const wipeColor = action.mode === 'challenge' ? '#0077ff' : '#0891b2';
-      triggerColorWipe(ev, wipeColor, () => {
-        state.activeTimer = {
-          kind: 'action',
-          itemId: action.id,
-          startTime: Date.now(),
-          durationSec: (action.durationMin || 30) * 60
-        };
-        saveState();
-        openTimerOverlay();
-      });
-    }
-
-    function startRewardTimer(rewardId, ev) {
-      const reward = state.rewards.find(r => r.id === rewardId);
-      if (!reward || !reward.durationMin) return;
-
-      triggerColorWipe(ev, '#7c3aed', () => {
-        closeModals();
-        state.activeTimer = {
-          kind: 'reward',
-          itemId: reward.id,
-          startTime: Date.now(),
-          durationSec: reward.durationMin * 60
-        };
-        saveState();
-        openTimerOverlay();
-      });
-    }
-
-    function formatClock(sec) {
-      const abs = Math.max(0, Math.floor(Math.abs(sec)));
-      const m = String(Math.floor(abs / 60)).padStart(2, '0');
-      const s = String(abs % 60).padStart(2, '0');
-      return (sec < 0 ? '+' : '') + `${m}:${s}`;
-    }
-
-    function openTimerOverlay() {
-      if (!state.activeTimer) return;
-      const el = document.getElementById('timer-overlay');
-      el.classList.toggle('reward-bg', state.activeTimer.kind === 'reward');
-      el.classList.add('show');
-      updateTimerUI();
-      clearInterval(timerInterval);
-      timerInterval = setInterval(updateTimerUI, 1000);
-    }
-
-    function hideTimerOverlay() {
-      document.getElementById('timer-overlay').classList.remove('show');
-    }
-
-    function updateTimerUI() {
-      const t = state.activeTimer;
-      if (!t) {
-        clearInterval(timerInterval);
-        hideTimerOverlay();
-        return;
-      }
-
-      const elapsedSec = Math.floor((Date.now() - t.startTime) / 1000);
-      const remainSec = t.durationSec - elapsedSec;
-      const progressRatio = Math.min(1, Math.max(0, remainSec / t.durationSec));
-
-      const ringEl = document.getElementById('timer-ring-progress');
-      const badge = document.getElementById('timer-badge');
-      const badgeText = document.getElementById('timer-badge-text');
-      const titleEl = document.getElementById('timer-title');
-      const subEl = document.getElementById('timer-sub');
-      const clockEl = document.getElementById('timer-clock');
-      const statusEl = document.getElementById('timer-status');
-      const btnsEl = document.getElementById('timer-btns');
-
-      if (ringEl) {
-        const offset = remainSec < 0 ? 0 : RING_CIRCUMFERENCE * (1 - progressRatio);
-        ringEl.style.strokeDashoffset = `${offset}`;
-        ringEl.className = 'timer-ring-progress'
-          + (t.kind === 'reward' ? ' reward-stroke' : '')
-          + (remainSec < 0 ? ' overtime-stroke' : '');
-      }
-
-      if (t.kind === 'action') {
-        const action = state.actions.find(a => a.id === t.itemId);
-        if (!action) { abandonTimer(true); return; }
-
-        badge.className = 'timer-badge';
-        badgeText.textContent = action.mode === 'challenge' ? '限时挑战模式' : '专注倒计时模式';
-        titleEl.textContent = action.title;
-        subEl.textContent = '可放心锁屏专注，计时基于真实时间持续运行';
-
-        if (action.mode === 'countdown') {
-          if (remainSec > 0) {
-            clockEl.className = 'timer-clock mono';
-            clockEl.textContent = formatClock(remainSec);
-            statusEl.textContent = '倒计时走完后解锁三星结算';
-            btnsEl.innerHTML = `
-              <button class="modal-btn btn-disabled" disabled>倒计时进行中...</button>
-              <button class="modal-btn btn-danger" onclick="abandonTimer()">放弃本次（不计分）</button>
-            `;
-          } else {
-            clockEl.className = 'timer-clock mono';
-            clockEl.textContent = '00:00';
-            statusEl.textContent = '专注时间已完成，点击结算！';
-            btnsEl.innerHTML = `
-              <button class="modal-btn btn-confirm" onclick="finishActionTimer(event)">进入三星结算</button>
-            `;
-          }
-        } else {
-          const minRequiredSec = Math.floor(t.durationSec * 0.5);
-          if (remainSec >= 0) {
-            clockEl.className = 'timer-clock mono';
-            clockEl.textContent = formatClock(remainSec);
-            statusEl.textContent = elapsedSec >= minRequiredSec
-              ? '已达有效时长且未超时，可获 2 星加成'
-              : `满 ${Math.ceil(minRequiredSec / 60)} 分钟后解锁 2 星效率判定`;
-          } else {
-            clockEl.className = 'timer-clock mono overtime';
-            clockEl.textContent = formatClock(remainSec);
-            statusEl.textContent = '已超过目标时间（本次无效率二星）';
-          }
-          btnsEl.innerHTML = `
-            <button class="modal-btn btn-confirm" onclick="finishActionTimer(event)">已完成，进入三星结算</button>
-            <button class="modal-btn btn-danger" onclick="abandonTimer()">放弃本次（不计分）</button>
-          `;
-        }
-      } else {
-        const reward = state.rewards.find(r => r.id === t.itemId);
-        if (!reward) { abandonTimer(true); return; }
-
-        badge.className = 'timer-badge reward-mode';
-        badgeText.textContent = '合法娱乐倒计时';
-        titleEl.textContent = reward.title;
-        subEl.textContent = reward.hint || '到点请立刻收手，回归学习';
-
-        if (remainSec > 0) {
-          clockEl.className = 'timer-clock mono';
-          clockEl.textContent = formatClock(remainSec);
-          statusEl.textContent = '享受你的合法奖励时间';
-          btnsEl.innerHTML = `
-            <button class="modal-btn btn-confirm" style="background:linear-gradient(135deg, var(--violet), #7c3aed);" onclick="finishRewardTimer(event)">我已收手，结束娱乐</button>
-          `;
-        } else {
-          clockEl.className = 'timer-clock mono overtime';
-          clockEl.textContent = formatClock(remainSec);
-          statusEl.textContent = '娱乐时间已到，请立刻退出游戏';
-          btnsEl.innerHTML = `
-            <button class="modal-btn btn-confirm" style="background:linear-gradient(135deg, var(--emerald), #059669);" onclick="finishRewardTimer(event)">准时收手，返回学习</button>
-            <button class="modal-btn btn-danger" onclick="overtimePenalty()">我超时了（诚实扣 25 分）</button>
-          `;
-        }
-      }
-    }
-
-    function abandonTimer(silent = false) {
-      if (!silent && !confirm('确定放弃本次执行吗？放弃后不会获得积分。')) return;
-      state.activeTimer = null;
-      clearInterval(timerInterval);
-      hideTimerOverlay();
-      saveState();
-    }
-
-    function finishRewardTimer(ev) {
-      triggerColorWipe(ev, '#059669', () => {
-        state.activeTimer = null;
-        clearInterval(timerInterval);
-        hideTimerOverlay();
-        saveState();
-        showToast('干得漂亮，欢迎回到学习状态');
-      });
-    }
-
-    function overtimePenalty() {
-      state.activeTimer = null;
-      clearInterval(timerInterval);
-      hideTimerOverlay();
-      state.logs.unshift({
-        id: 'log_' + Date.now(),
-        itemId: 'overtime',
-        title: '游戏特权超时惩罚',
-        delta: -25,
-        ts: Date.now(),
-        type: 'penalty'
-      });
-      saveState();
-      showToast('超时已扣 25 分，立刻收心');
-    }
-
-    // ==================== 锁定日程汇报 ====================
-
-    function getCurrentTimeLockInfo() {
-      const d = new Date();
-      const currentHour = d.getHours();
-      
-      // 按小时检索我们当前处于哪一个自律时段内
-      for (const p of LOCKDOWN_PERIODS) {
-        if (currentHour >= p.start && currentHour < p.end) {
-          const remainMins = (p.end * 60) - (currentHour * 60 + d.getMinutes());
-          const hrs = Math.floor(remainMins / 60);
-          const mins = remainMins % 60;
-          return {
-            active: true,
-            label: p.label,
-            range: p.range,
-            remainStr: hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`
-          };
-        }
-      }
-      return {
-        active: false,
-        label: "空闲/自由时段",
-        range: "当前为非锁定区",
-        remainStr: "--"
-      };
-    }
-
-    function openReportScheduleModal(id) {
-      const item = state.actions.find(a => a.id === id);
-      if (!item) return;
-      reportingScheduleId = id;
-
-      document.getElementById('report-modal-desc').innerHTML = `
-        您当前正在对<b>「${escapeHtml(item.title)} (${item.rangeStr})」</b>进行阶段锁定汇报。<br>
-        这是对抗懈怠的硬核机制，请对自己的付出或空闲进行诚实的自我诊断。
-      `;
-      document.getElementById('report-status').value = 'success';
-      document.getElementById('report-note').value = '';
-      openModalById('modal-report');
-    }
-
-    function submitScheduleReport() {
-      const id = reportingScheduleId;
-      const item = state.actions.find(a => a.id === id);
-      if (!item) return;
-
-      const reportVal = document.getElementById('report-status').value;
-      const note = document.getElementById('report-note').value.trim() || "按计划完成。";
-      let delta = item.points;
-      let label = `${item.title} 汇报 [完成]`;
-
-      if (reportVal === 'fail') {
-        delta = -15; // 破戒惩罚
-        label = `${item.title} 锁定失败 (扣分)`;
-      } else if (reportVal === 'partial') {
-        delta = Math.ceil(item.points * 0.5);
-        label = `${item.title} 汇报 [部分妥协]`;
-      }
-
-      state.logs.unshift({
-        id: 'log_' + Date.now() + Math.random().toString(36).slice(2, 5),
-        itemId: item.id,
-        title: `${label} - ${note}`,
-        delta: delta,
-        ts: Date.now(),
-        type: delta >= 0 ? 'schedule' : 'penalty'
-      });
-
-      closeModals();
-      saveState();
-      showToast(delta >= 0 ? `时段汇报完成！积分 +${delta}` : `自我警示扣分 ${delta}`);
-    }
-
-    function reportScheduleFail(id) {
-      if (!confirm('确定将此自律时段判定为【锁定失败（扣15分）】吗？')) return;
-      const item = state.actions.find(a => a.id === id);
-      if (!item) return;
-
-      state.logs.unshift({
-        id: 'log_' + Date.now() + Math.random().toString(36).slice(2, 5),
-        itemId: item.id,
-        title: `${item.title} 锁定超时未汇报/失败 (破戒惩罚)`,
-        delta: -15,
-        ts: Date.now(),
-        type: 'penalty'
-      });
-
-      saveState();
-      showToast(`锁定失败惩罚 积分 -15`);
-    }
-
-    // ==================== 健身打卡逻辑 (新增) ====================
-
-    function toggleGymSet(gymId, setIndex) {
-      const item = state.actions.find(a => a.id === gymId);
-      if (!item) return;
-
-      if (!item.completedSets) item.completedSets = [];
-      const alreadyIdx = item.completedSets.indexOf(setIndex);
-
-      if (alreadyIdx !== -1) {
-        item.completedSets.splice(alreadyIdx, 1);
-      } else {
-        item.completedSets.push(setIndex);
-      }
-      saveState();
-    }
-
-    function isGymSetCompleted(item, idx) {
-      return item.completedSets && item.completedSets.includes(idx);
-    }
-
-    function toggleGymExpand(gymId) {
-      const el = document.getElementById(`gym-expand-${gymId}`);
-      if (el) {
-        el.classList.toggle('active');
-      }
-    }
-
-    function submitGymRecord(gymId) {
-      const item = state.actions.find(a => a.id === gymId);
-      if (!item) return;
-
-      const finishCount = (item.completedSets || []).length;
-      if (finishCount < item.totalSets) {
-        if (!confirm(`您还有未完成的组数 (${finishCount}/${item.totalSets})，确定要直接结算吗？`)) return;
-      }
-
-      state.logs.unshift({
-        id: 'log_' + Date.now() + Math.random().toString(36).slice(2, 5),
-        itemId: item.id,
-        title: `健身训练：${item.title} 完成 ${finishCount} 组 (BPM: ${item.heartRate || 120})`,
-        delta: item.points,
-        ts: Date.now(),
-        type: 'positive'
-      });
-
-      // 结算后清空打卡状态
-      item.completedSets = [];
-      saveState();
-      showToast(`训练提交成功！自律积分 +${item.points}`);
-    }
-
-    // ==================== 三星关卡结算逻辑 ====================
-
-    function finishActionTimer(ev) {
-      const t = state.activeTimer;
-      if (!t) return;
-      const action = state.actions.find(a => a.id === t.itemId);
-      if (!action) return;
-
-      const elapsedSec = Math.floor((Date.now() - t.startTime) / 1000);
-      const minRequiredSec = Math.floor(t.durationSec * 0.5);
-      const withinTime = elapsedSec >= minRequiredSec && elapsedSec <= t.durationSec;
-
-      triggerColorWipe(ev, '#d97706', () => {
-        state.activeTimer = null;
-        clearInterval(timerInterval);
-        hideTimerOverlay();
-        saveState();
-
-        pendingSettlement = { action, elapsedSec, withinTime };
-        openSettlementModal();
-      });
-    }
-
-    function openSettlementModal() {
-      const { action, elapsedSec, withinTime } = pendingSettlement;
-      const mins = Math.max(1, Math.round(elapsedSec / 60));
-      document.getElementById('settle-title').textContent = action.title;
-      document.getElementById('settle-time-info').textContent = `ELAPSED // 约 ${mins} 分钟`;
-
-      const isChallenge = action.mode === 'challenge';
-      const s2Locked = isChallenge && !withinTime;
-      const s2Checked = isChallenge ? withinTime : true;
-
-      const optsHtml = `
-        <label class="star-option">
-          <input type="checkbox" id="chk-s1" checked disabled />
-          <div>
-            <div class="star-opt-title">1 星 // 保底通关</div>
-            <div class="star-opt-desc">${escapeHtml(action.starDesc[0])}</div>
-          </div>
-        </label>
-        <label class="star-option ${s2Locked ? 'locked' : ''}">
-          <input type="checkbox" id="chk-s2" ${s2Checked ? 'checked' : ''} ${isChallenge ? 'disabled' : ''} onchange="updateSettlementPreview()" />
-          <div>
-            <div class="star-opt-title">2 星 // 效率与质量进阶</div>
-            <div class="star-opt-desc">${escapeHtml(action.starDesc[1])}${s2Locked ? '（未达有效时长或已超时，未达成）' : ''}</div>
-          </div>
-        </label>
-        <label class="star-option">
-          <input type="checkbox" id="chk-s3" onchange="updateSettlementPreview()" />
-          <div>
-            <div class="star-opt-title">3 星 // 完美通关</div>
-            <div class="star-opt-desc">${escapeHtml(action.starDesc[2])}</div>
-          </div>
-        </label>
-      `;
-      document.getElementById('settle-options').innerHTML = optsHtml;
-      updateSettlementPreview();
-      openModalById('modal-settle');
-    }
-
-    function getCurrentStarCount() {
-      let stars = 1;
-      if (document.getElementById('chk-s2')?.checked) stars++;
-      if (document.getElementById('chk-s3')?.checked) stars++;
-      return stars;
-    }
-
-    function updateSettlementPreview() {
-      if (!pendingSettlement) return;
-      const stars = getCurrentStarCount();
-      const pts = pendingSettlement.action.starPoints[stars - 1];
-      const slots = [1, 2, 3].map(i =>
-        `<svg class="star-slot ${i <= stars ? 'lit' : ''}"><use href="#ic-star-shape"></use></svg>`
-      ).join('');
-      document.getElementById('settle-stars').innerHTML = slots;
-      document.getElementById('settle-pts').textContent = `+${pts} 分`;
-    }
-
-    function cancelSettlement() {
-      pendingSettlement = null;
-      closeModals();
-    }
-
-    function confirmSettlement() {
-      if (!pendingSettlement) return;
-      const { action } = pendingSettlement;
-      const stars = getCurrentStarCount();
-      const pts = action.starPoints[stars - 1];
-
-      state.logs.unshift({
-        id: 'log_' + Date.now() + Math.random().toString(36).slice(2, 5),
-        itemId: action.id,
-        title: `${action.title} [${stars}★]`,
-        delta: pts,
-        ts: Date.now(),
-        type: 'positive'
-      });
-
-      pendingSettlement = null;
-      closeModals();
-      saveState();
-      showToast(`${stars} 星结算完成，积分 +${pts}`);
-    }
-
-    // ==================== 常规与新增逻辑 ====================
-
-    function triggerPenalty(id) {
-      const item = state.actions.find(a => a.id === id);
-      if (!item) return;
-      state.logs.unshift({
-        id: 'log_' + Date.now() + Math.random().toString(36).slice(2, 5),
-        itemId: item.id,
-        title: item.title,
-        delta: item.points,
-        ts: Date.now(),
-        type: 'penalty'
-      });
-      saveState();
-      showToast(`破戒扣分 ${item.points}`);
-    }
-
-    function deleteAction(id) {
-      if (!confirm('确定删除这个项目吗？')) return;
-      state.actions = state.actions.filter(a => a.id !== id);
-      saveState();
-    }
-
-    function redeemReward(id) {
-      const reward = state.rewards.find(r => r.id === id);
-      if (!reward || getTotalPoints() < reward.cost) return;
-
-      state.logs.unshift({
-        id: 'log_' + Date.now() + Math.random().toString(36).slice(2, 5),
-        itemId: reward.id,
-        title: `兑换：${reward.title}`,
-        delta: -reward.cost,
-        ts: Date.now(),
-        type: 'reward'
-      });
-      saveState();
-
-      document.getElementById('redeem-msg').textContent = `已成功兑换「${reward.title}」，扣除 ${reward.cost} 分。`;
-      document.getElementById('redeem-hint').textContent = `提示：${reward.hint || '请合理控制娱乐时间'}`;
-
-      const actEl = document.getElementById('redeem-actions');
-      if (reward.durationMin > 0) {
-        actEl.innerHTML = `
-          <button class="modal-btn btn-cancel" onclick="closeModals()">稍后再玩</button>
-          <button class="modal-btn btn-confirm" style="background:var(--violet);" onclick="startRewardTimer('${reward.id}', event)">开启 ${reward.durationMin} 分钟倒计时</button>
-        `;
-      } else {
-        actEl.innerHTML = `
-          <button class="modal-btn btn-confirm" style="background:var(--violet);" onclick="closeModals()">开心享用</button>
-        `;
-      }
-      openModalById('modal-redeem');
-    }
-
-    function deleteReward(id) {
-      if (!confirm('确定删除这个奖励项吗？')) return;
-      state.rewards = state.rewards.filter(r => r.id !== id);
-      saveState();
-    }
-
-    function deleteLog(id) {
-      if (!confirm('删除此条记录将自动回滚对应积分，确定删除？')) return;
-      state.logs = state.logs.filter(l => l.id !== id);
-      saveState();
-      showToast('已撤销并回滚积分');
-    }
-
-    function openModalById(id) {
-      const mask = document.getElementById(id);
-      mask.style.display = 'flex';
-      requestAnimationFrame(() => mask.classList.add('show'));
-    }
-
-    function openAddActionModal() {
-      document.getElementById('action-title').value = '';
-      document.getElementById('action-type').value = 'positive';
-      toggleActionFormFields();
-      openModalById('modal-action');
-    }
-
-    function toggleActionFormFields() {
-      const val = document.getElementById('action-type').value;
-      
-      document.getElementById('positive-fields').style.display = val === 'positive' ? 'block' : 'none';
-      document.getElementById('schedule-fields').style.display = val === 'schedule' ? 'block' : 'none';
-      document.getElementById('gym-fields').style.display = val === 'gym' ? 'block' : 'none';
-      document.getElementById('penalty-fields').style.display = val === 'penalty' ? 'block' : 'none';
-    }
-
-    function saveNewAction() {
-      const title = document.getElementById('action-title').value.trim();
-      const type = document.getElementById('action-type').value;
-      if (!title) return;
-
-      if (type === 'positive') {
-        const mode = document.getElementById('action-mode').value;
-        const durationMin = Math.max(1, parseInt(document.getElementById('action-duration').value, 10) || 30);
-        const p1 = Math.max(1, parseInt(document.getElementById('action-p1').value, 10) || 10);
-        const p2 = Math.max(p1, parseInt(document.getElementById('action-p2').value, 10) || 20);
-        const p3 = Math.max(p2, parseInt(document.getElementById('action-p3').value, 10) || 30);
-        const halfMin = Math.ceil(durationMin * 0.5);
-
-        state.actions.push({
-          id: 'act_' + Date.now(),
-          title, type: 'positive', iconType: 'target',
-          mode, durationMin,
-          starPoints: [p1, p2, p3],
-          starDesc: [
-            `完成基本目标（${durationMin} 分钟）`,
-            mode === 'challenge' ? `至少达到 ${halfMin} 分钟且在 ${durationMin} 分钟内完成（自动判定）` : '全程专注未分心',
-            '高质量完成并做好复盘总结'
-          ]
-        });
-      } else if (type === 'schedule') {
-        const rangeStr = document.getElementById('action-schedule-time').value.trim() || '自设时段';
-        const pts = Math.max(1, parseInt(document.getElementById('action-schedule-pts').value, 10) || 15);
-        state.actions.push({
-          id: 'scd_' + Date.now(),
-          title, rangeStr, points: pts, type: 'schedule', iconType: 'timer'
-        });
-      } else if (type === 'gym') {
-        const totalSets = Math.max(1, parseInt(document.getElementById('action-gym-sets').value, 10) || 3);
-        const setDesc = document.getElementById('action-gym-desc').value.trim() || '10 reps';
-        const pts = Math.max(1, parseInt(document.getElementById('action-gym-pts').value, 10) || 15);
-        state.actions.push({
-          id: 'gym_' + Date.now(),
-          title, totalSets, setDesc, completedSets: [], heartRate: 120 + Math.floor(Math.random() * 25), points: pts, type: 'gym', iconType: 'bolt'
-        });
-      } else {
-        const pts = Math.max(1, parseInt(document.getElementById('action-penalty-pts').value, 10) || 30);
-        state.actions.push({
-          id: 'pen_' + Date.now(),
-          title, points: -pts, type: 'penalty', iconType: 'alert'
-        });
-      }
-      closeModals();
-      saveState();
-    }
-
-    function openAddRewardModal() {
-      document.getElementById('reward-title').value = '';
-      document.getElementById('reward-cost').value = '40';
-      document.getElementById('reward-duration').value = '30';
-      document.getElementById('reward-hint').value = '';
-      openModalById('modal-reward');
-    }
-
-    function saveNewReward() {
-      const title = document.getElementById('reward-title').value.trim();
-      const cost = Math.max(1, parseInt(document.getElementById('reward-cost').value, 10) || 20);
-      const durationMin = Math.max(0, parseInt(document.getElementById('reward-duration').value, 10) || 0);
-      const hint = document.getElementById('reward-hint').value.trim() || '请合理控制娱乐时间，到点收心。';
-      if (!title) return;
-
-      state.rewards.push({
-        id: 'rew_' + Date.now(),
-        title, cost, durationMin, hint, iconType: 'crown'
-      });
-      closeModals();
-      saveState();
-    }
-
-    function closeModals() {
-      document.querySelectorAll('.modal-mask').forEach(m => {
-        m.classList.remove('show');
-        setTimeout(() => {
-          if (!m.classList.contains('show')) m.style.display = 'none';
-        }, 200);
-      });
-    }
-
-    function switchTab(name, btn, ev) {
-      if (btn.classList.contains('active')) return;
-      const tabColors = {
-        actions: '#0077ff',
-        store: '#7c3aed',
-        ledger: '#d97706'
-      };
-      triggerColorWipe(ev, tabColors[name] || '#0077ff', () => {
-        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-        document.getElementById('view-' + name).classList.add('active');
-        document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
-        btn.classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'auto' });
-      });
-    }
-
-    function formatTime(ts) {
-      const d = new Date(ts);
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      const h = String(d.getHours()).padStart(2, '0');
-      const min = String(d.getMinutes()).padStart(2, '0');
-      return `${m}-${day} ${h}:${min}`;
-    }
-
-    function renderAll() {
-      const total = getTotalPoints();
-      const todayNet = getTodayNetPoints();
-      const streak = getStreakDays();
-      const isOverdrawn = total < 0;
-
-      const dashEl = document.getElementById('dashboard');
-      dashEl.className = 'dashboard' + (isOverdrawn ? ' overdrawn' : '');
-      dashEl.innerHTML = `
-        <div class="dash-top">
-          <div>
-            <div class="dash-label">当前可用积分</div>
-            <div class="dash-points mono">${total}</div>
-          </div>
-          <div class="dash-right">
-            <div class="streak-pill mono">
-              ${renderSvg('flame', 'svg-icon-sm', 'flame')}
-              <span>连续自律 ${streak} 天</span>
-            </div>
-            <div class="today-net mono">今日净赚 ${todayNet >= 0 ? '+' + todayNet : todayNet}</div>
-          </div>
-        </div>
-        ${isOverdrawn ? `
-          <div class="overdraw-alert">
-            ${renderSvg('alert', 'svg-icon-sm', 'alert')}
-            <span>积分透支，需优先完成学习偿还</span>
-          </div>
-        ` : ''}
-      `;
-
-      // 渲染顶部日程状态横幅
-      const schedBanner = document.getElementById('schedule-lock-banner');
-      const lockInfo = getCurrentTimeLockInfo();
-      if (lockInfo.active) {
-        schedBanner.style.display = 'flex';
-        schedBanner.innerHTML = `
-          <div class="schedule-lock-left">
-            <span class="schedule-lock-title">${renderSvg('alert', 'svg-icon-sm', 'alert')} 时间块锁定中</span>
-            <span class="schedule-lock-curr">${lockInfo.label}</span>
-            <span class="schedule-lock-time">${lockInfo.range}</span>
-          </div>
-          <div class="schedule-lock-warn">
-            <span>距离汇报截止</span>
-            <span>${lockInfo.remainStr}</span>
-          </div>
-        `;
-      } else {
-        schedBanner.style.display = 'flex';
-        schedBanner.style.background = 'linear-gradient(135deg, #101524 0%, #152233 100%)';
-        schedBanner.style.borderColor = 'var(--border)';
-        schedBanner.innerHTML = `
-          <div class="schedule-lock-left">
-            <span class="schedule-lock-title" style="color:var(--emerald)">${renderSvg('bolt', 'svg-icon-sm', 'bolt')} 自由活动区</span>
-            <span class="schedule-lock-curr">空闲/自由时段</span>
-            <span class="schedule-lock-time">目前无锁定日程限制</span>
-          </div>
-          <div style="font-size:12px; color:var(--subtext); text-align:right;">
-            可进行自由申报<br>或健身训练 🏋️‍♂️
-          </div>
-        `;
-      }
-
-      // 自律与锁定日程列表
-      const positiveHtml = state.actions.filter(a => a.type === 'positive' || a.type === 'schedule').map(a => {
-        const count = getTodayTriggerCount(a.id);
-        const isSchedule = a.type === 'schedule';
-        const subTag = isSchedule ? `锁定 ${a.rangeStr}` : (a.mode === 'challenge' ? `限时 ${a.durationMin}m` : `专注 ${a.durationMin}m`);
-        const pStr = isSchedule ? `+${a.points} 分` : `+${a.starPoints[0]}~${a.starPoints[2]} 分`;
-        
-        // 动作按钮
-        const actBtn = isSchedule 
-          ? `<button class="action-btn btn-violet" onclick="openReportScheduleModal('${a.id}')">汇报</button>
-             <button class="action-btn btn-crimson" style="padding: 9px 10px; margin-left: 4px;" onclick="reportScheduleFail('${a.id}')" title="锁定失败罚分">失败</button>`
-          : `<button class="action-btn btn-cyan" onclick="startActionTimer('${a.id}', event)">开始</button>`;
-
-        return `
-          <div class="row">
-            <div class="row-icon bg-cyan">${renderSvg(a.iconType, 'svg-icon', 'target')}</div>
-            <div class="row-info">
-              <div class="row-title">${escapeHtml(a.title)}</div>
-              <div class="row-sub">
-                <span class="tag mono" style="${isSchedule ? 'border-color:var(--violet); color:var(--violet);' : ''}">${subTag}</span>
-                <span class="${isSchedule ? 'pts-reward' : 'pts-pos'} mono">${pStr}</span>
-                ${count > 0 ? `<span class="mono">今日 ${count} 次</span>` : ''}
-              </div>
-            </div>
-            <div style="display:flex; align-items:center;">
-              ${actBtn}
-            </div>
-            <button class="del-btn" onclick="deleteAction('${a.id}')" title="删除">
-              ${renderSvg('close', 'svg-icon-sm', 'close')}
-            </button>
-          </div>
-        `;
-      }).join('');
-      document.getElementById('positive-list').innerHTML = positiveHtml || '<div class="empty-state">暂无行动与日程锁定</div>';
-
-      // 健身训练专区列表
-      const gymHtml = state.actions.filter(a => a.type === 'gym').map(a => {
-        const count = getTodayTriggerCount(a.id);
-        const compCount = (a.completedSets || []).length;
-        
-        // 生成 Set 子列表
-        let setLi = '';
-        for (let i = 0; i < a.totalSets; i++) {
-          const done = isGymSetCompleted(a, i);
-          setLi += `
-            <div class="gym-set-item">
-              <label class="gym-set-left">
-                <input type="checkbox" class="gym-set-checkbox" ${done ? 'checked' : ''} onchange="toggleGymSet('${a.id}', ${i})" />
-                <span>Set ${i + 1}</span>
-              </label>
-              <span class="gym-set-val">${a.setDesc}</span>
-            </div>
-          `;
-        }
-
-        return `
-          <div class="row" style="flex-direction:column; align-items:stretch; padding-bottom: 0;">
-            <div style="display:flex; align-items:center; gap:14px; padding-bottom: 12px;">
-              <div class="row-icon bg-cyan" onclick="toggleGymExpand('${a.id}')" style="cursor:pointer;" title="展开组数">${renderSvg('bolt', 'svg-icon', 'bolt')}</div>
-              <div class="row-info" onclick="toggleGymExpand('${a.id}')" style="cursor:pointer;">
-                <div class="row-title">${escapeHtml(a.title)}</div>
-                <div class="row-sub">
-                  <span class="tag mono">${a.totalSets}组 (完成 ${compCount}/${a.totalSets})</span>
-                  <span class="pts-pos mono">+${a.points} 分</span>
-                </div>
-              </div>
-              <button class="action-btn btn-cyan" onclick="submitGymRecord('${a.id}')">打卡</button>
-              <button class="del-btn" onclick="deleteAction('${a.id}')" title="删除">
-                ${renderSvg('close', 'svg-icon-sm', 'close')}
-              </button>
-            </div>
-            
-            <div id="gym-expand-${a.id}" class="gym-set-expand active">
-              <div class="gym-set-list">
-                ${setLi}
-              </div>
-              <div class="gym-indicator-bar">
-                <span class="gym-bpm">❤️ 测定/目标心率: ${a.heartRate || 120} bpm</span>
-                <span>展开详细组数直接点按复选框</span>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-      document.getElementById('gym-list').innerHTML = gymHtml || '<div class="empty-state">暂无健身训练</div>';
-
-      const negHtml = state.actions.filter(a => a.type === 'penalty').map(a => {
-        const count = getTodayTriggerCount(a.id);
-        return `
-          <div class="row">
-            <div class="row-icon bg-crimson">${renderSvg(a.iconType, 'svg-icon', 'alert')}</div>
-            <div class="row-info">
-              <div class="row-title">${escapeHtml(a.title)}</div>
-              <div class="row-sub">
-                <span class="pts-neg mono">${a.points} 分</span>
-                ${count > 0 ? `<span class="mono">今日 ${count} 次</span>` : ''}
-              </div>
-            </div>
-            <button class="action-btn btn-crimson" onclick="triggerPenalty('${a.id}')">扣分</button>
-            <button class="del-btn" onclick="deleteAction('${a.id}')" title="删除">
-              ${renderSvg('close', 'svg-icon-sm', 'close')}
-            </button>
-          </div>
-        `;
-      }).join('');
-      document.getElementById('penalty-list').innerHTML = negHtml || '<div class="empty-state">暂无破戒红线</div>';
-
-      document.getElementById('store-balance').textContent = `${total} 分`;
-      const rewardHtml = state.rewards.map(r => {
-        const canAfford = total >= r.cost;
-        return `
-          <div class="row">
-            <div class="row-icon bg-violet">${renderSvg(r.iconType, 'svg-icon', 'crown')}</div>
-            <div class="row-info">
-              <div class="row-title">${escapeHtml(r.title)}</div>
-              <div class="row-sub">
-                <span class="pts-cost mono">消耗 ${r.cost} 分</span>
-                ${r.durationMin > 0 ? `<span class="tag mono">限 ${r.durationMin} 分钟</span>` : ''}
-              </div>
-            </div>
-            <button class="action-btn ${canAfford ? 'btn-violet' : 'btn-disabled'}" ${canAfford ? '' : 'disabled'} onclick="redeemReward('${r.id}')">兑换</button>
-            <button class="del-btn" onclick="deleteReward('${r.id}')" title="删除">
-              ${renderSvg('close', 'svg-icon-sm', 'close')}
-            </button>
-          </div>
-        `;
-      }).join('');
-      document.getElementById('reward-list').innerHTML = rewardHtml || '<div class="empty-state">暂无奖励项</div>';
-
-      const ledgerEl = document.getElementById('ledger-container');
-      if (state.logs.length === 0) {
-        ledgerEl.innerHTML = '<div class="empty-state">暂无积分流水<br>完成计时、时段汇报或健身打卡后将显示在这里</div>';
-      } else {
-        const rows = state.logs.map(l => {
-          const cls = l.delta > 0 ? 'pts-pos' : 'pts-neg';
-          const sign = l.delta > 0 ? '+' : '';
-          return `
-            <div class="row">
-              <div class="row-info">
-                <div class="row-title">${escapeHtml(l.title)}</div>
-                <div class="row-sub mono">${formatTime(l.ts)}</div>
-              </div>
-              <div class="${cls} mono" style="font-size:16px;">${sign}${l.delta}</div>
-              <button class="del-btn" onclick="deleteLog('${l.id}')" title="撤销">
-                ${renderSvg('close', 'svg-icon-sm', 'close')}
-              </button>
-            </div>
-          `;
-        }).join('');
-        ledgerEl.innerHTML = `<div class="card-list">${rows}</div><p style="font-size:12px; color:var(--subtext); text-align:center; margin-top:12px;">点击右侧关闭按钮可撤销误操作并自动回滚积分</p>`;
-      }
-    }
-
-    renderAll();
-    if (state.activeTimer) {
-      openTimerOverlay();
-    }
-  </script>
-</body>
-</html>
+  <!-- 几何矢量图标库 -->
+  <svg aria-hidden="true" style="position:fixed;width:0;height:0;overflow:hidden;">
+    <defs>
+      <g id="ic-terminal" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="4" width="18" height="14" rx="1"/>
+        <line x1="8" y1="21" x2="16" y2="21"/>
+        <line x1="12" y1="18" x2="12" y2="21"/>
+        <polyline points="7 9 10 12 7 15"/>
+        <line x1="12" y1="15" x2="17" y2="15"/>
+      </g>
+      <g id="ic-target" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="8"/>
+        <circle cx="12" cy="12" r="3"/>
+        <line x1="12" y1="2" x2="12" y2="5"/>
+        <line x1="12" y1="19" x2="12" y2="22"/>
+      </g>
+      <g id="ic-gym" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="6" y1="7" x2="6" y2="17"/>
+        <line x1="18" y1="7" x2="18" y2="17"/>
+        <line x1="3" y1="9" x2="3" y2="15"/>
+        <line x1="21" y1="9" x2="21" y2="15"/>
+        <line x1="6" y1="12" x2="18" y2="12"/>
+      </g>
+      <g id="ic-store" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 7h12l1 13H5L6 7z"/>
+        <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+      </g>
+      <g id="ic-alert" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="12 3 2 20 22 20 12 3"/>
+        <line x1="12" y1="9" x2="12" y2="14"/>
+        <circle cx="12" cy="17.5" r="0.8" fill="currentColor"/>
+      </g>
+      <g id="ic-ledger" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="4" y="3" width="16" height="18" rx="1"/>
+        <line x1="8" y1="8" x2="16" y2="8"/>
+        <line x1="8" y1="12" x2="16" y2="12"/>
+        <line x1="8" y1="16" x2="13" y2="16"/>
+      </g>
+      <g id="ic-gear" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0
