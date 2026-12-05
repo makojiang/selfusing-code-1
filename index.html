@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="罗德岛终端" />
-  <title>RHODES // 考研自律终端 V7.1</title>
+  <title>RHODES // 考研自律终端 V7.2</title>
   <style>
     :root,
     [data-theme="dark"] {
@@ -413,7 +413,7 @@
       font-weight: 900;
     }
 
-    /* 极简任务条目（点击进入单任务专属页） */
+    /* 极简任务条目 */
     .entry-list {
       display: flex;
       flex-direction: column;
@@ -446,6 +446,7 @@
     .entry-meta {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
       font-size: 12px;
       color: var(--text-sub-dark);
@@ -465,6 +466,100 @@
       padding: 7px 12px;
       border-radius: 2px;
       flex-shrink: 0;
+    }
+
+    /* ==================== 总量统计查询窗口样式 ==================== */
+    .seg-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .seg-btn {
+      padding: 11px 12px;
+      border-radius: 2px;
+      border: 1px solid var(--border-dark);
+      background: var(--panel-dark);
+      color: var(--text-sub-dark);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--ak-blue);
+      border-color: var(--ak-blue);
+      color: #fff;
+    }
+    .filter-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .filter-chip {
+      padding: 7px 4px;
+      border-radius: 2px;
+      border: 1px solid var(--border-dark);
+      background: var(--panel-dark);
+      color: var(--text-sub-dark);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .filter-chip.active {
+      background: var(--panel-white);
+      color: var(--text-on-white);
+      border-color: var(--panel-white);
+    }
+    .stats-overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .stats-mini-box {
+      background: var(--panel-dark);
+      border: 1px solid var(--border-dark);
+      border-top: 3px solid var(--ak-blue);
+      border-radius: 2px;
+      padding: 12px 14px;
+    }
+    .stats-card {
+      background: var(--panel-dark);
+      border: 1px solid var(--border-dark);
+      border-left: 4px solid var(--ak-blue);
+      border-radius: 3px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-tile);
+    }
+    .stats-card.red-accent { border-left-color: var(--ak-red); }
+    .stats-card.amber-accent { border-left-color: var(--ak-amber); }
+    .stats-card.done-accent { border-left-color: var(--ak-emerald); }
+    .stats-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .stats-count-big {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--ak-blue);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .stats-bar-track {
+      height: 5px;
+      background: var(--tag-bg);
+      border-radius: 1px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+    .stats-bar-fill {
+      height: 100%;
+      background: var(--ak-blue);
+      transition: width 0.25s var(--ease-out);
     }
 
     /* ==================== 单任务专属作战界面容器 ==================== */
@@ -500,7 +595,7 @@
       margin: 0;
     }
 
-    /* 计时仪表盘（单任务专属页内） */
+    /* 计时仪表盘 */
     .dial-wrap {
       position: relative;
       width: 230px;
@@ -792,7 +887,7 @@
     </div>
 
     <div class="lobby-brand">
-      <div class="lobby-brand-title mono">RHODES TERMINAL // <span>V7.1</span></div>
+      <div class="lobby-brand-title mono">RHODES TERMINAL // <span>V7.2</span></div>
       <div id="lobby-clock" class="lobby-brand-title mono">--:--</div>
     </div>
 
@@ -861,7 +956,7 @@
           <svg class="tile-watermark"><use href="#ic-ledger"></use></svg>
           <div>
             <div class="tile-title-sm">账本<br>复盘</div>
-            <div class="tile-en mono">// LOG</div>
+            <div class="tile-en mono">// STATS</div>
           </div>
         </div>
 
@@ -1092,18 +1187,21 @@
     let missionTick = null;
     let overdueQueueItem = null;
 
+    // 账本复盘：统计查询窗口状态
+    let ledgerTab = 'stats'; // 'stats' | 'logs'
+    let statsRange = 'all';  // 'all' | '30d' | '7d' | 'today'
+    let statsKeyword = '';
+
     (function init() {
       const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
       document.documentElement.setAttribute('data-theme', savedTheme);
       updateLobby();
 
-      // 每 10 秒刷新大厅状态并自动触发到点逾期弹窗
       setInterval(() => {
         updateLobby();
         checkOverdueSchedules();
       }, 10000);
 
-      // 若之前正在执行计时任务或处于待结算状态，直接恢复
       if (state.activeTimer) {
         if (state.activeTimer.kind === 'action') {
           openMission(state.activeTimer.itemId, 'study', true);
@@ -1122,7 +1220,6 @@
           const parsed = JSON.parse(raw);
           if (!parsed.actions) parsed.actions = [];
 
-          // 兼容旧版数据：补齐 gym_sets 与旧自定义 schedule 的 startHour/endHour
           parsed.actions.forEach(a => {
             if (a.type === 'gym') a.type = 'gym_sets';
             if (a.type === 'gym_sets' && !a.completedSets) a.completedSets = [];
@@ -1184,6 +1281,11 @@
     function getDayKey(ts) {
       const d = new Date(ts);
       return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+    }
+
+    function formatShortTime(ts) {
+      const d = new Date(ts);
+      return `${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
     }
 
     function getTotalPoints() {
@@ -1404,6 +1506,138 @@
       });
     }
 
+    // ==================== 总量统计计算与渲染 ====================
+    function switchLedgerTab(tab) {
+      ledgerTab = tab;
+      renderCategory('ledger');
+    }
+
+    function setStatsRange(range) {
+      statsRange = range;
+      renderCategory('ledger');
+    }
+
+    function onStatsSearch(val) {
+      statsKeyword = val;
+      renderStatsResults();
+    }
+
+    function resolveItemMeta(log) {
+      const act = state.actions.find(a => a.id === log.itemId);
+      if (act) {
+        const map = {
+          positive: { label: '考研专注', accent: '' },
+          gym_sets: { label: '力量训练', accent: 'done-accent' },
+          gym_cardio: { label: '有氧阶梯', accent: 'done-accent' },
+          schedule: { label: '时段锁定', accent: '' },
+          penalty: { label: '破戒红线', accent: 'red-accent' }
+        };
+        const m = map[act.type] || { label: '行动', accent: '' };
+        return { name: act.title, catLabel: m.label, accent: m.accent };
+      }
+      const rew = state.rewards.find(r => r.id === log.itemId);
+      if (rew) {
+        return { name: rew.title, catLabel: '特权兑换', accent: 'amber-accent' };
+      }
+      // 兼容已删除项目或旧日志
+      const cleanName = String(log.title || '未命名项目')
+        .replace(/^(健身训练：|有氧阶梯：|破戒红线：|兑换特权：|兑换：)/, '')
+        .replace(/\s*\[.*?\].*$/, '')
+        .replace(/\s*\(.*?\)$/, '')
+        .trim();
+      if (log.type === 'penalty') return { name: cleanName, catLabel: '破戒红线', accent: 'red-accent' };
+      if (log.type === 'reward') return { name: cleanName, catLabel: '特权兑换', accent: 'amber-accent' };
+      return { name: cleanName, catLabel: '历史项目', accent: '' };
+    }
+
+    function renderStatsResults() {
+      const wrap = document.getElementById('stats-results-wrap');
+      if (!wrap) return;
+
+      const now = Date.now();
+      const todayKey = getDayKey(now);
+      const filteredLogs = state.logs.filter(l => {
+        if (statsRange === 'today') return getDayKey(l.ts) === todayKey;
+        if (statsRange === '7d') return (now - l.ts) <= 7 * 86400 * 1000;
+        if (statsRange === '30d') return (now - l.ts) <= 30 * 86400 * 1000;
+        return true;
+      });
+
+      const groups = new Map();
+      filteredLogs.forEach(l => {
+        const meta = resolveItemMeta(l);
+        const key = l.itemId || meta.name;
+        if (!groups.has(key)) {
+          groups.set(key, {
+            key,
+            name: meta.name,
+            catLabel: meta.catLabel,
+            accent: meta.accent,
+            count: 0,
+            totalDelta: 0,
+            lastTs: l.ts
+          });
+        }
+        const g = groups.get(key);
+        g.count += 1;
+        g.totalDelta += l.delta;
+        if (l.ts > g.lastTs) g.lastTs = l.ts;
+      });
+
+      const kw = statsKeyword.trim().toLowerCase();
+      let list = Array.from(groups.values()).filter(g =>
+        !kw || g.name.toLowerCase().includes(kw) || g.catLabel.toLowerCase().includes(kw)
+      );
+      list.sort((a, b) => b.count - a.count || b.lastTs - a.lastTs);
+
+      const totalExecs = list.reduce((s, g) => s + g.count, 0);
+      const totalNet = list.reduce((s, g) => s + g.totalDelta, 0);
+      const maxCount = list.length ? list[0].count : 1;
+
+      if (!list.length) {
+        wrap.innerHTML = `<div style="text-align:center; padding:42px 16px; color:var(--text-sub-dark); font-size:13px;">当前筛选条件下暂无执行记录</div>`;
+        return;
+      }
+
+      wrap.innerHTML = `
+        <div class="stats-overview">
+          <div class="stats-mini-box">
+            <div style="font-size:11px; color:var(--text-sub-dark); font-weight:700;">累计执行总次数</div>
+            <div class="mono" style="font-size:26px; font-weight:900; margin-top:4px;">${totalExecs} <span style="font-size:12px; font-weight:700;">次</span></div>
+          </div>
+          <div class="stats-mini-box" style="border-top-color:${totalNet >= 0 ? 'var(--ak-emerald)' : 'var(--ak-red)'};">
+            <div style="font-size:11px; color:var(--text-sub-dark); font-weight:700;">累计净积分</div>
+            <div class="mono" style="font-size:26px; font-weight:900; margin-top:4px; color:${totalNet >= 0 ? 'var(--ak-emerald)' : 'var(--ak-red)'};">${totalNet >= 0 ? '+' : ''}${totalNet}</div>
+          </div>
+        </div>
+        <div class="entry-list">
+          ${list.map(g => {
+            const pct = Math.max(8, Math.round((g.count / maxCount) * 100));
+            const deltaColor = g.totalDelta >= 0 ? 'var(--ak-emerald)' : 'var(--ak-red)';
+            const barColor = g.accent === 'red-accent' ? 'var(--ak-red)' : (g.accent === 'amber-accent' ? 'var(--ak-amber)' : 'var(--ak-blue)');
+            return `
+              <div class="stats-card ${g.accent}">
+                <div class="stats-card-top">
+                  <div>
+                    <div class="entry-name" style="margin-bottom:4px;">${escapeHtml(g.name)}</div>
+                    <div class="entry-meta mono">
+                      <span class="meta-tag">${g.catLabel}</span>
+                      <span style="color:${deltaColor}; font-weight:800;">${g.totalDelta >= 0 ? '+' : ''}${g.totalDelta} 分</span>
+                      <span>最近 ${formatShortTime(g.lastTs)}</span>
+                    </div>
+                  </div>
+                  <div class="stats-count-big mono" style="color:${barColor};">${g.count}<span style="font-size:12px; margin-left:2px;">次</span></div>
+                </div>
+                <div class="stats-bar-track">
+                  <div class="stats-bar-fill" style="width:${pct}%; background:${barColor};"></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
     // ==================== 二级分类列表 ====================
     function renderCategory(cat) {
       const codeEl = document.getElementById('cat-code');
@@ -1528,32 +1762,56 @@
           <button class="tac-btn tac-btn-ghost" style="margin-top:16px;" onclick="openAddModal('penalty')">+ 新增破戒红线</button>
         `;
       } else if (cat === 'ledger') {
-        codeEl.textContent = 'SECTOR 06 // LOG';
-        titleEl.textContent = '账本复盘与回滚';
-        if (!state.logs.length) {
-          bodyEl.innerHTML = `<div style="text-align:center; padding:48px 16px; color:var(--text-sub-dark); font-size:13px;">暂无积分流水记录</div>`;
-        } else {
+        codeEl.textContent = 'SECTOR 06 // STATS & LOG';
+        titleEl.textContent = '账本复盘与总量统计';
+
+        const tabBarHtml = `
+          <div class="seg-bar">
+            <button class="seg-btn ${ledgerTab === 'stats' ? 'active' : ''}" onclick="switchLedgerTab('stats')">总量统计查询</button>
+            <button class="seg-btn ${ledgerTab === 'logs' ? 'active' : ''}" onclick="switchLedgerTab('logs')">流水明细 (${state.logs.length})</button>
+          </div>
+        `;
+
+        if (ledgerTab === 'stats') {
           bodyEl.innerHTML = `
-            <div class="entry-list">
-              ${state.logs.map(l => {
-                const d = new Date(l.ts);
-                const tStr = `${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
-                const pos = l.delta >= 0;
-                return `
-                  <div class="entry-card ${pos ? '' : 'red-accent'}" style="cursor:default;">
-                    <div>
-                      <div class="entry-name" style="font-size:15px;">${escapeHtml(l.title)}</div>
-                      <div class="entry-meta mono">${tStr}</div>
-                    </div>
-                    <div style="display:flex; align-items:center; gap:10px;">
-                      <span class="mono" style="font-size:16px; font-weight:900; color:${pos ? 'var(--ak-emerald)' : 'var(--ak-red)'};">${pos ? '+' : ''}${l.delta}</span>
-                      <button onclick="deleteLog('${l.id}')" style="background:transparent; border:1px solid var(--border-strong); color:var(--text-sub-dark); padding:4px 8px; border-radius:2px; font-size:11px; cursor:pointer;">撤销</button>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
+            ${tabBarHtml}
+            <div class="filter-row">
+              <button class="filter-chip ${statsRange === 'all' ? 'active' : ''}" onclick="setStatsRange('all')">全部</button>
+              <button class="filter-chip ${statsRange === '30d' ? 'active' : ''}" onclick="setStatsRange('30d')">近30天</button>
+              <button class="filter-chip ${statsRange === '7d' ? 'active' : ''}" onclick="setStatsRange('7d')">近7天</button>
+              <button class="filter-chip ${statsRange === 'today' ? 'active' : ''}" onclick="setStatsRange('today')">今日</button>
             </div>
+            <div class="form-group" style="margin-bottom:12px;">
+              <input id="stats-search-input" type="text" value="${escapeHtml(statsKeyword)}" oninput="onStatsSearch(this.value)" placeholder="输入项目名称或分类快速查询..." />
+            </div>
+            <div id="stats-results-wrap"></div>
           `;
+          renderStatsResults();
+        } else {
+          if (!state.logs.length) {
+            bodyEl.innerHTML = `${tabBarHtml}<div style="text-align:center; padding:48px 16px; color:var(--text-sub-dark); font-size:13px;">暂无积分流水记录</div>`;
+          } else {
+            bodyEl.innerHTML = `
+              ${tabBarHtml}
+              <div class="entry-list">
+                ${state.logs.map(l => {
+                  const pos = l.delta >= 0;
+                  return `
+                    <div class="entry-card ${pos ? '' : 'red-accent'}" style="cursor:default;">
+                      <div>
+                        <div class="entry-name" style="font-size:15px;">${escapeHtml(l.title)}</div>
+                        <div class="entry-meta mono">${formatShortTime(l.ts)}</div>
+                      </div>
+                      <div style="display:flex; align-items:center; gap:10px;">
+                        <span class="mono" style="font-size:16px; font-weight:900; color:${pos ? 'var(--ak-emerald)' : 'var(--ak-red)'};">${pos ? '+' : ''}${l.delta}</span>
+                        <button onclick="deleteLog('${l.id}')" style="background:transparent; border:1px solid var(--border-strong); color:var(--text-sub-dark); padding:4px 8px; border-radius:2px; font-size:11px; cursor:pointer;">撤销</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `;
+          }
         }
       } else if (cat === 'settings') {
         codeEl.textContent = 'SECTOR 07 // SYSTEM';
@@ -1886,7 +2144,6 @@
       const elapsed = Math.floor((Date.now() - t.startTime) / 1000);
       const withinTime = elapsed >= Math.floor(t.durationSec * 0.5) && elapsed <= t.durationSec;
 
-      // 保持 activeTimer 锁定并标记为待结算，防刷新/误触丢分
       t.settling = true;
       t.settledElapsed = elapsed;
       t.settledWithinTime = withinTime;
